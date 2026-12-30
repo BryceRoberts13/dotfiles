@@ -1,0 +1,600 @@
+{
+  "animationsEnabled" : true,
+  "appRules" : [
+    {
+      "assignToWorkspace" : "1",
+      "bundleId" : "company.thebrowser.dia",
+      "id" : "C21156B1-0224-4998-97E3-8F4FA65B9F3B",
+      "minHeight" : 420,
+      "minWidth" : 500
+    },
+    {
+      "assignToWorkspace" : "4",
+      "bundleId" : "com.spotify.client",
+      "id" : "2DE9390B-0DB4-4D0C-9ABA-06F76F1D4EA9",
+      "minHeight" : 600,
+      "minWidth" : 800
+    },
+    {
+      "assignToWorkspace" : "3",
+      "bundleId" : "com.mitchellh.ghostty",
+      "id" : "7876C9EF-437E-4D4F-9C27-B1B02F4AABCE",
+      "minHeight" : 48,
+      "minWidth" : 90
+    },
+    {
+      "assignToWorkspace" : "4",
+      "bundleId" : "com.apple.MobileSMS",
+      "id" : "552FB77D-BF0E-4737-90A6-B5BC6986C579",
+      "minHeight" : 320,
+      "minWidth" : 660
+    },
+    {
+      "assignToWorkspace" : "2",
+      "bundleId" : "org.alacritty",
+      "id" : "884DDFB5-4CA0-4857-8418-094A40773DFE",
+      "minWidth" : 1000
+    },
+    {
+      "assignToWorkspace" : "2",
+      "bundleId" : "com.todesktop.230313mzl4w4u92",
+      "id" : "2D83A715-ED1E-4C8C-9740-DF7368CE24E8"
+    },
+    {
+      "assignToWorkspace" : "1",
+      "bundleId" : "ai.perplexity.comet",
+      "id" : "10C4A26A-C50F-4669-A2DE-6E411A6D96E3",
+      "minWidth" : 1000
+    },
+    {
+      "assignToWorkspace" : "4",
+      "bundleId" : "com.apple.clock",
+      "id" : "F9371B36-22C6-491B-A9DC-F5ECF0093DFB"
+    },
+    {
+      "assignToWorkspace" : "4",
+      "bundleId" : "com.apple.MobileSMS",
+      "id" : "E358A780-A9C3-4EF0-AB3B-DBFF6D125C08"
+    },
+    {
+      "assignToWorkspace" : "4",
+      "bundleId" : "com.apple.MobileSMS",
+      "id" : "37F9D4E6-63FE-4A99-AD39-6AF881FAC68B"
+    },
+    {
+      "assignToWorkspace" : "3",
+      "bundleId" : "com.apple.finder",
+      "id" : "A1BF4B17-4DC2-4E9C-9157-DC6A428A068D"
+    }
+  ],
+  "appearanceMode" : "dark",
+  "borderColorAlpha" : 1,
+  "borderColorBlue" : 0.979300037944676,
+  "borderColorGreen" : 1,
+  "borderColorRed" : 0.08458520228437894,
+  "borderWidth" : 5,
+  "bordersEnabled" : false,
+  "commandPaletteLastMode" : "windows",
+  "defaultLayoutType" : "niri",
+  "dwindleDefaultSplitRatio" : 1,
+  "dwindleMoveToRootStable" : true,
+  "dwindleSingleWindowAspectRatio" : "4:3",
+  "dwindleSmartSplit" : false,
+  "dwindleSplitWidthMultiplier" : 1,
+  "dwindleUseGlobalGaps" : true,
+  "focusFollowsMouse" : false,
+  "focusFollowsWindowToMonitor" : false,
+  "gapSize" : 4,
+  "gestureFingerCount" : 3,
+  "gestureInvertDirection" : true,
+  "hiddenBarIsCollapsed" : true,
+  "hotkeyBindings" : [
+    {
+      "binding" : "Option+B",
+      "id" : "switchWorkspace.0"
+    },
+    {
+      "binding" : "Option+Shift+B",
+      "id" : "moveToWorkspace.0"
+    },
+    {
+      "binding" : "Option+C",
+      "id" : "switchWorkspace.1"
+    },
+    {
+      "binding" : "Option+Shift+C",
+      "id" : "moveToWorkspace.1"
+    },
+    {
+      "binding" : "Option+D",
+      "id" : "switchWorkspace.2"
+    },
+    {
+      "binding" : "Option+Shift+D",
+      "id" : "moveToWorkspace.2"
+    },
+    {
+      "binding" : "Option+M",
+      "id" : "switchWorkspace.3"
+    },
+    {
+      "binding" : "Option+Shift+M",
+      "id" : "moveToWorkspace.3"
+    },
+    {
+      "binding" : "Option+5",
+      "id" : "switchWorkspace.4"
+    },
+    {
+      "binding" : "Option+Shift+5",
+      "id" : "moveToWorkspace.4"
+    },
+    {
+      "binding" : "Option+6",
+      "id" : "switchWorkspace.5"
+    },
+    {
+      "binding" : "Option+Shift+6",
+      "id" : "moveToWorkspace.5"
+    },
+    {
+      "binding" : "Option+7",
+      "id" : "switchWorkspace.6"
+    },
+    {
+      "binding" : "Option+Shift+7",
+      "id" : "moveToWorkspace.6"
+    },
+    {
+      "binding" : "Option+8",
+      "id" : "switchWorkspace.7"
+    },
+    {
+      "binding" : "Option+Shift+8",
+      "id" : "moveToWorkspace.7"
+    },
+    {
+      "binding" : "Option+9",
+      "id" : "switchWorkspace.8"
+    },
+    {
+      "binding" : "Option+Shift+9",
+      "id" : "moveToWorkspace.8"
+    },
+    {
+      "binding" : "Control+Option+Tab",
+      "id" : "workspaceBackAndForth"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "switchWorkspace.next"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "switchWorkspace.previous"
+    },
+    {
+      "binding" : "Option+H",
+      "id" : "focus.left"
+    },
+    {
+      "binding" : "Option+J",
+      "id" : "focus.down"
+    },
+    {
+      "binding" : "Option+K",
+      "id" : "focus.up"
+    },
+    {
+      "binding" : "Option+L",
+      "id" : "focus.right"
+    },
+    {
+      "binding" : "Option+Tab",
+      "id" : "focusPrevious"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "focusDownOrLeft"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "focusUpOrRight"
+    },
+    {
+      "binding" : "Control+Option+Shift+Up Arrow",
+      "id" : "moveWindowToWorkspaceUp"
+    },
+    {
+      "binding" : "Control+Option+Shift+Down Arrow",
+      "id" : "moveWindowToWorkspaceDown"
+    },
+    {
+      "binding" : "Control+Option+Shift+Page Up",
+      "id" : "moveColumnToWorkspaceUp"
+    },
+    {
+      "binding" : "Control+Option+Shift+Page Down",
+      "id" : "moveColumnToWorkspaceDown"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.0"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.1"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.2"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.3"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.4"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.5"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.6"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.7"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveColumnToWorkspace.8"
+    },
+    {
+      "binding" : "Option+Shift+H",
+      "id" : "move.left"
+    },
+    {
+      "binding" : "Option+Shift+J",
+      "id" : "move.down"
+    },
+    {
+      "binding" : "Option+Shift+K",
+      "id" : "move.up"
+    },
+    {
+      "binding" : "Option+Shift+L",
+      "id" : "move.right"
+    },
+    {
+      "binding" : "Control+Command+Tab",
+      "id" : "focusMonitorNext"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "focusMonitorPrevious"
+    },
+    {
+      "binding" : "Control+Command+`",
+      "id" : "focusMonitorLast"
+    },
+    {
+      "binding" : "Option+Return",
+      "id" : "toggleFullscreen"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "toggleNativeFullscreen"
+    },
+    {
+      "binding" : "Control+Option+Shift+Left Arrow",
+      "id" : "moveColumn.left"
+    },
+    {
+      "binding" : "Control+Option+Shift+Right Arrow",
+      "id" : "moveColumn.right"
+    },
+    {
+      "binding" : "Option+T",
+      "id" : "toggleColumnTabbed"
+    },
+    {
+      "binding" : "Option+Home",
+      "id" : "focusColumnFirst"
+    },
+    {
+      "binding" : "Option+End",
+      "id" : "focusColumnLast"
+    },
+    {
+      "binding" : "Control+Option+1",
+      "id" : "focusColumn.0"
+    },
+    {
+      "binding" : "Control+Option+2",
+      "id" : "focusColumn.1"
+    },
+    {
+      "binding" : "Control+Option+3",
+      "id" : "focusColumn.2"
+    },
+    {
+      "binding" : "Control+Option+4",
+      "id" : "focusColumn.3"
+    },
+    {
+      "binding" : "Control+Option+5",
+      "id" : "focusColumn.4"
+    },
+    {
+      "binding" : "Control+Option+6",
+      "id" : "focusColumn.5"
+    },
+    {
+      "binding" : "Control+Option+7",
+      "id" : "focusColumn.6"
+    },
+    {
+      "binding" : "Control+Option+8",
+      "id" : "focusColumn.7"
+    },
+    {
+      "binding" : "Control+Option+9",
+      "id" : "focusColumn.8"
+    },
+    {
+      "binding" : "Option+.",
+      "id" : "cycleColumnWidthForward"
+    },
+    {
+      "binding" : "Option+,",
+      "id" : "cycleColumnWidthBackward"
+    },
+    {
+      "binding" : "Option+Shift+F",
+      "id" : "toggleColumnFullWidth"
+    },
+    {
+      "binding" : "Control+Option+B",
+      "id" : "balanceSizes"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "moveToRoot"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "toggleSplit"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "swapSplit"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeGrow.left"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeGrow.right"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeGrow.up"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeGrow.down"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeShrink.left"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeShrink.right"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeShrink.up"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "resizeShrink.down"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "preselect.left"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "preselect.right"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "preselect.up"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "preselect.down"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "preselectClear"
+    },
+    {
+      "binding" : "Control+Option+Space",
+      "id" : "openCommandPalette"
+    },
+    {
+      "binding" : "Option+Shift+R",
+      "id" : "raiseAllFloatingWindows"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "rescueOffscreenWindows"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "toggleFocusedWindowFloating"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "assignFocusedWindowToScratchpad"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "toggleScratchpadWindow"
+    },
+    {
+      "binding" : "Control+Option+M",
+      "id" : "openMenuAnywhere"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "toggleWorkspaceBarVisibility"
+    },
+    {
+      "binding" : "Unassigned",
+      "id" : "toggleHiddenBar"
+    },
+    {
+      "binding" : "Option+`",
+      "id" : "toggleQuakeTerminal"
+    },
+    {
+      "binding" : "Option+Shift+W",
+      "id" : "toggleWorkspaceLayout"
+    },
+    {
+      "binding" : "Option+Shift+O",
+      "id" : "toggleOverview"
+    }
+  ],
+  "hotkeysEnabled" : true,
+  "ipcEnabled" : true,
+  "monitorBarSettings" : [
+    {
+      "enabled" : true,
+      "id" : "1FB8A4EA-4222-41E0-B50E-9D3785E4BD51",
+      "monitorDisplayId" : 2,
+      "monitorName" : "LG FULL HD",
+      "showFloatingWindows" : true,
+      "showLabels" : true,
+      "xOffset" : 0
+    }
+  ],
+  "monitorDwindleSettings" : [
+
+  ],
+  "monitorNiriSettings" : [
+
+  ],
+  "monitorOrientationSettings" : [
+
+  ],
+  "mouseWarpAxis" : "vertical",
+  "mouseWarpMargin" : 1,
+  "mouseWarpMonitorOrder" : [
+    "LG FULL HD",
+    "Built-in Retina Display"
+  ],
+  "moveMouseToFocusedWindow" : false,
+  "niriAlwaysCenterSingleColumn" : false,
+  "niriCenterFocusedColumn" : "never",
+  "niriColumnWidthPresets" : [
+    0.5,
+    0.66,
+    1
+  ],
+  "niriDefaultColumnWidth" : 0.66,
+  "niriInfiniteLoop" : true,
+  "niriMaxVisibleColumns" : 2,
+  "niriMaxWindowsPerColumn" : 3,
+  "niriSingleWindowAspectRatio" : "4:3",
+  "outerGapBottom" : 0,
+  "outerGapLeft" : 0,
+  "outerGapRight" : 0,
+  "outerGapTop" : 0,
+  "preventSleepEnabled" : false,
+  "quakeTerminalAnimationDuration" : 0.2,
+  "quakeTerminalAutoHide" : false,
+  "quakeTerminalEnabled" : true,
+  "quakeTerminalHeightPercent" : 50,
+  "quakeTerminalMonitorMode" : "focusedWindow",
+  "quakeTerminalOpacity" : 1,
+  "quakeTerminalPosition" : "center",
+  "quakeTerminalUseCustomFrame" : false,
+  "quakeTerminalWidthPercent" : 50,
+  "scrollGestureEnabled" : false,
+  "scrollModifierKey" : "optionShift",
+  "scrollSensitivity" : 5,
+  "statusBarShowAppNames" : false,
+  "statusBarShowWorkspaceName" : false,
+  "statusBarUseWorkspaceId" : false,
+  "updateChecksEnabled" : true,
+  "version" : 4,
+  "workspaceBarAccentColorAlpha" : 1,
+  "workspaceBarAccentColorBlue" : -1,
+  "workspaceBarAccentColorGreen" : -1,
+  "workspaceBarAccentColorRed" : -1,
+  "workspaceBarBackgroundOpacity" : 0.15000000000000002,
+  "workspaceBarDeduplicateAppIcons" : false,
+  "workspaceBarEnabled" : true,
+  "workspaceBarHeight" : 20,
+  "workspaceBarHideEmptyWorkspaces" : true,
+  "workspaceBarLabelFontSize" : 12,
+  "workspaceBarNotchAware" : false,
+  "workspaceBarPosition" : "overlappingMenuBar",
+  "workspaceBarReserveLayoutSpace" : false,
+  "workspaceBarShowFloatingWindows" : true,
+  "workspaceBarShowLabels" : true,
+  "workspaceBarTextColorAlpha" : 1,
+  "workspaceBarTextColorBlue" : -1,
+  "workspaceBarTextColorGreen" : -1,
+  "workspaceBarTextColorRed" : -1,
+  "workspaceBarWindowLevel" : "status",
+  "workspaceBarXOffset" : -220,
+  "workspaceBarYOffset" : 0,
+  "workspaceConfigurations" : [
+    {
+      "displayName" : "B",
+      "id" : "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
+      "layoutType" : "niri",
+      "monitorAssignment" : {
+        "type" : "main"
+      },
+      "name" : "1"
+    },
+    {
+      "displayName" : "C",
+      "id" : "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
+      "layoutType" : "niri",
+      "monitorAssignment" : {
+        "type" : "secondary"
+      },
+      "name" : "2"
+    },
+    {
+      "displayName" : "D",
+      "id" : "BEB842B5-E894-4791-9FD1-397C3CDD3538",
+      "layoutType" : "niri",
+      "monitorAssignment" : {
+        "type" : "secondary"
+      },
+      "name" : "3"
+    },
+    {
+      "displayName" : "M",
+      "id" : "248AA883-2261-4D45-943C-79C0E46A232B",
+      "layoutType" : "niri",
+      "monitorAssignment" : {
+        "type" : "main"
+      },
+      "name" : "4"
+    }
+  ]
+}

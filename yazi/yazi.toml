@@ -1,0 +1,23 @@
+# https://yazi-rs.github.io/docs/configuration/yazi
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+# macOS + Alacritty: Chafa-only previews (no Überzug++ in this dotfiles stack).
+
+# Edit opener: text/* and other preset “edit” rules go to nvim (see yazi-default [open].rules)
+# Play opener: audio/video go to mpv instead of macOS `open` (QuickTime).
+[opener]
+edit = [
+	{ run = "nvim %s", desc = "nvim", for = "unix", block = true },
+]
+play = [
+	{ run = "/opt/homebrew/bin/mpv %s", desc = "mpv", for = "macos", orphan = true },
+	{ run = "mediainfo %s1; echo 'Press enter to exit'; read _", block = true, desc = "Show media info", for = "unix" },
+]
+
+[preview]
+max_width = 2048
+max_height = 2048
+wrap = "no"
+tab_size = 4
+# Chafa-only tuning (better downscale / cache quality; slower than defaults)
+image_filter = "lanczos3"
+image_quality = 85

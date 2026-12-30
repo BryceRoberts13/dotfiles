@@ -1,0 +1,20 @@
+#!/bin/sh
+# Prefer session "main", else attach to any session, else create "main".
+# Calls Homebrew tmux explicitly so this file can replace "tmux" on PATH.
+set -eu
+if [ -x /opt/homebrew/bin/tmux ]; then
+	_real=/opt/homebrew/bin/tmux
+elif [ -x /usr/local/bin/tmux ]; then
+	_real=/usr/local/bin/tmux
+else
+	echo "tmux: install tmux (Homebrew) or set TMUX_REAL" >&2
+	exit 127
+fi
+
+if [ "$#" -eq 0 ]; then
+	"$_real" attach-session -t main -c "${HOME:-/}" 2>/dev/null \
+		|| "$_real" attach-session -c "${HOME:-/}" 2>/dev/null \
+		|| "$_real" new-session -c "${HOME:-/}" -s main
+else
+	exec "$_real" "$@"
+fi

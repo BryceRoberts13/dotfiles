@@ -1,0 +1,76 @@
+name: Bootstrap
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  bootstrap:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run bootstrap in isolated HOME
+        run: |
+          export HOME="$RUNNER_TEMP/bootstrap-test"
+          mkdir -p "$HOME"
+          cd "$GITHUB_WORKSPACE"
+          bash bootstrap.sh
+
+      - name: Verify symlinks
+        run: |
+          export HOME="$RUNNER_TEMP/bootstrap-test"
+          test -L "$HOME/.config" || (echo ".config is not a symlink" && exit 1)
+          test -d "$HOME/.config" || (echo ".config is not accessible" && exit 1)
+          # Verify dir symlinks for migrated configs that exist in repo
+          for name in continue doppler copilot claude gemini vim p10k yarn; do
+            if [[ -d "$HOME/.config/$name" ]]; then
+              test -L "$HOME/.$name" || (echo "Expected symlink ~/.$name" && exit 1)
+            fi
+          done
+          # Verify file symlinks (when source exists in repo)
+          [[ ! -f "$HOME/.config/p10k/.p10k.zsh" ]] || test -L "$HOME/.p10k.zsh" || exit 1
+          [[ ! -f "$HOME/.config/yarn/.yarnrc" ]] || test -L "$HOME/.yarnrc" || exit 1
+          [[ ! -f "$HOME/.config/vim/vimrc" ]] || test -L "$HOME/.vimrc" || exit 1
+          echo "Bootstrap verification passed"
+
+  bootstrap-with-existing-config:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run bootstrap with pre-existing config (backup + git migration)
+        run: |
+          export HOME="$RUNNER_TEMP/bootstrap-existing-test"
+          mkdir -p "$HOME"
+          # Create fake ~/.config to test backup
+          mkdir -p "$HOME/.config/old-app"
+          echo "old-config" > "$HOME/.config/old-app/settings"
+          # Create ~/.gitconfig to test XDG migration
+          echo "[user] name = Test" > "$HOME/.gitconfig"
+          cd "$GITHUB_WORKSPACE"
+          bash bootstrap.sh
+
+      - name: Verify backup and git migration
+        run: |
+          export HOME="$RUNNER_TEMP/bootstrap-existing-test"
+          set -e
+          # Backup: old .config should be moved to .config.backup.YYYYMMDD
+          backup_dir=$(ls -d "$HOME"/.config.backup.[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] 2>/dev/null | head -1)
+          [[ -n "$backup_dir" && -d "$backup_dir" ]] || (echo "Expected .config.backup.YYYYMMDD" && exit 1)
+          [[ -f "$backup_dir/old-app/settings" ]] || (echo "Backup should contain old-app/settings" && exit 1)
+          # .config should now be symlink to repo
+          test -L "$HOME/.config" || (echo ".config is not a symlink" && exit 1)
+          # Git migration: ~/.gitconfig should be backed up and removed
+          git_backup=$(ls "$HOME"/.gitconfig.backup.[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] 2>/dev/null | head -1)
+          [[ -n "$git_backup" && -f "$git_backup" ]] || (echo "Expected .gitconfig.backup.YYYYMMDD" && exit 1)
+          [[ ! -f "$HOME/.gitconfig" ]] || (echo ".gitconfig should be removed" && exit 1)
+          echo "Backup and git migration verification passed"

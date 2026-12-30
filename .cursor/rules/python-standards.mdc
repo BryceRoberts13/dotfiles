@@ -1,0 +1,9 @@
+---
+globs: **/*.py
+alwaysApply: false
+---
+# Python workflow
+
+- Run Python files with `uv` (for example: `uv run path/to/file.py`)
+- Use `ruff` for formatting checks
+- Use `pytest` for tests

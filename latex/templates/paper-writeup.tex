@@ -1,0 +1,90 @@
+% Paper Writeup Template for Bryce Roberts
+\documentclass[11pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{natbib}
+
+% --- Page Setup ---
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Bryce Roberts}
+\chead{[Paper Title]}
+\rhead{\today}
+\cfoot{\thepage}
+
+% --- Theorem Environments ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% --- Document ---
+\title{[Paper Title]}
+\author{Bryce Roberts}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Your abstract goes here. Summarize the main contribution, methodology, and findings in 150--250 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Introduce the problem and motivation. State your main contributions. Outline the structure of the paper.
+
+\section{Background and Related Work}
+\label{sec:background}
+
+Survey relevant prior work and necessary background. Use citations: \citet{author2020} showed that\ldots; recent work \citep{smith2021} has extended this.
+
+\section{Method}
+\label{sec:method}
+
+Describe your approach, model, or experimental setup.
+
+\section{Results}
+\label{sec:results}
+
+Present your main results. Include figures and tables as needed:
+
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{figure.pdf}
+    \caption{Caption for your figure.}
+    \label{fig:main}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Interpret the results, discuss limitations, and suggest future work.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarize the key takeaways and contributions.
+
+% --- Bibliography ---
+% Create a .bib file (e.g., refs.bib) and uncomment below:
+% \bibliographystyle{plainnat}
+% \bibliography{refs}
+
+\end{document}

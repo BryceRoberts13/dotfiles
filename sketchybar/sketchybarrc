@@ -1,0 +1,144 @@
+#!/bin/bash
+# SketchyBar entrypoint. CONFIG_DIR is set by SketchyBar when sourcing; fall back for manual runs.
+export CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+WM_DIR="$CONFIG_DIR/wm"
+
+# Shared popup chrome (parent items)
+POP=(
+  popup.background.color=0xee313244
+  popup.background.corner_radius=10
+  popup.background.padding_left=14
+  popup.background.padding_right=14
+  popup.background.padding_top=10
+  popup.background.padding_bottom=10
+  popup.y_offset=6
+  popup.height=22
+)
+
+##### Bar #####
+sketchybar --bar position=top height=38 blur_radius=30 color=0xcc1e1e2e sticky=on padding_left=12 padding_right=12
+
+##### Defaults (macOS system fonts — no Nerd Font dependency) #####
+default=(
+  padding_left=6
+  padding_right=6
+  icon.font="Helvetica Neue:Bold:13.0"
+  label.font="Helvetica Neue:Semibold:13.0"
+  icon.color=0xffcdd6f4
+  label.color=0xffcdd6f4
+  background.height=28
+)
+sketchybar --default "${default[@]}"
+
+##### Left: AeroSpace workspace (WM seam) #####
+sketchybar --add item aerospace_workspace left \
+  --set aerospace_workspace \
+    icon.drawing=off \
+    label="—" \
+    label.padding_left=8 \
+    update_freq=2 \
+    script="$WM_DIR/aerospace.sh"
+
+##### Center: focused app + Alacritty window context #####
+sketchybar --add item front_app center \
+  --set front_app icon.drawing=off \
+    script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+sketchybar --add item alacritty_ctx center \
+  --set alacritty_ctx \
+    drawing=off \
+    icon.drawing=off \
+    script="$PLUGIN_DIR/alacritty_ctx.sh" \
+    update_freq=2 \
+    click_script="$PLUGIN_DIR/alacritty_click.sh" \
+    "${POP[@]}" \
+    popup.align=center \
+  --subscribe alacritty_ctx front_app_switched
+
+sketchybar --add item alacritty_ctx.0 popup.alacritty_ctx --set alacritty_ctx.0 \
+  icon.drawing=off width=520 label.font="Helvetica Neue:Semibold:12.0"
+sketchybar --add item alacritty_ctx.1 popup.alacritty_ctx --set alacritty_ctx.1 \
+  icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item alacritty_ctx.2 popup.alacritty_ctx --set alacritty_ctx.2 \
+  icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item alacritty_ctx.3 popup.alacritty_ctx --set alacritty_ctx.3 \
+  icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+
+##### Right: Wi‑Fi, audio devices, volume, battery, clock (clock outermost) #####
+sketchybar --add item wifi right \
+  --set wifi \
+    icon.drawing=off \
+    update_freq=15 \
+    script="$PLUGIN_DIR/wifi.sh" \
+    click_script="$PLUGIN_DIR/wifi_click.sh" \
+    "${POP[@]}" \
+    popup.align=right
+
+sketchybar --add item wifi.0 popup.wifi --set wifi.0 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item wifi.1 popup.wifi --set wifi.1 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item wifi.2 popup.wifi --set wifi.2 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item wifi.3 popup.wifi --set wifi.3 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+
+sketchybar --add item audio_io right \
+  --set audio_io \
+    icon.drawing=off \
+    update_freq=20 \
+    script="$PLUGIN_DIR/audio_io.sh" \
+    click_script="$PLUGIN_DIR/audio_click.sh" \
+    "${POP[@]}" \
+    popup.align=right
+
+sketchybar --add item audio_io.0 popup.audio_io --set audio_io.0 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:10.0"
+sketchybar --add item audio_io.1 popup.audio_io --set audio_io.1 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:10.0"
+sketchybar --add item audio_io.2 popup.audio_io --set audio_io.2 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:10.0"
+sketchybar --add item audio_io.3 popup.audio_io --set audio_io.3 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:10.0"
+
+sketchybar --add item volume right \
+  --set volume \
+    icon.drawing=off \
+    script="$PLUGIN_DIR/volume.sh" \
+    click_script="$PLUGIN_DIR/volume_click.sh" \
+    "${POP[@]}" \
+    popup.align=right \
+  --subscribe volume volume_change
+
+sketchybar --add item volume.0 popup.volume --set volume.0 icon.drawing=off width=420 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item volume.1 popup.volume --set volume.1 icon.drawing=off width=420 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item volume.2 popup.volume --set volume.2 icon.drawing=off width=420 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item volume.open popup.volume --set volume.open \
+  icon.drawing=off \
+  width=420 \
+  label.font="Helvetica Neue:Semibold:12.0" \
+  label="Open Sound settings…" \
+  click_script="$PLUGIN_DIR/open_sound.sh"
+
+sketchybar --add item battery right \
+  --set battery \
+    icon.drawing=off \
+    update_freq=120 \
+    script="$PLUGIN_DIR/battery.sh" \
+    click_script="$PLUGIN_DIR/battery_click.sh" \
+    "${POP[@]}" \
+    popup.align=right \
+  --subscribe battery system_woke power_source_change
+
+sketchybar --add item battery.0 popup.battery --set battery.0 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item battery.1 popup.battery --set battery.1 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item battery.2 popup.battery --set battery.2 icon.drawing=off width=520 label.font="Helvetica Neue:Regular:11.0"
+
+sketchybar --add item clock right \
+  --set clock \
+    update_freq=1 \
+    icon.drawing=off \
+    script="$PLUGIN_DIR/clock.sh" \
+    click_script="$PLUGIN_DIR/clock_click.sh" \
+    "${POP[@]}" \
+    popup.align=right
+
+sketchybar --add item clock.0 popup.clock --set clock.0 icon.drawing=off width=420 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item clock.1 popup.clock --set clock.1 icon.drawing=off width=420 label.font="Helvetica Neue:Regular:11.0"
+sketchybar --add item clock.2 popup.clock --set clock.2 icon.drawing=off width=420 label.font="Helvetica Neue:Regular:11.0"
+
+sketchybar --update

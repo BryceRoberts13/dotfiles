@@ -1,0 +1,24 @@
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+
+# Drag / drop *bridges* (spec: docs/superpowers/specs/2026-04-12-yazi-drag-drop-design.md)
+# ,O = reveal in Finder (selected → multi open -R; else hovered %h)
+# ,I = import path from clipboard into CWD (ditto)
+
+[[mgr.prepend_keymap]]
+on = [ ",", "O" ]
+for = "macos"
+run = """shell -- bash -c 'files=(%s); if (( ${#files[@]} > 0 )); then for p in "${files[@]}"; do open -R "$p"; done; else open -R %h; fi'"""
+desc = "Reveal in Finder (drag out via Finder)"
+
+[[mgr.prepend_keymap]]
+on = [ ",", "I" ]
+for = "macos"
+run = """shell -- bash -c 'src=$(/usr/bin/pbpaste | /usr/bin/head -n1); [ -n "$src" ] && [ -e "$src" ] && ditto "$src" .'"""
+desc = "Import clipboard path into CWD (ditto)"
+
+# Optional: install with `brew install ripdrag` — macOS stability mixed; uncomment if you want it.
+# [[mgr.prepend_keymap]]
+# on = [ ",", "D" ]
+# for = "macos"
+# run = "shell -- ripdrag %s"
+# desc = "Ripdrag drag-out (optional)"

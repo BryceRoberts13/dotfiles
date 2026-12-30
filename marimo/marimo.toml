@@ -1,0 +1,64 @@
+[language_servers.pylsp]
+enable_pydocstyle = false
+enable_mypy = true
+enable_flake8 = false
+enable_pyflakes = false
+enable_pylint = false
+enable_ruff = true
+enabled = true
+
+[completion]
+activate_on_typing = true
+copilot = false
+
+[display]
+dataframes = "rich"
+default_table_page_size = 10
+default_table_max_columns = 50
+default_width = "medium"
+theme = "light"
+cell_output = "above"
+reference_highlighting = false
+code_editor_font_size = 14
+
+[save]
+autosave = "after_delay"
+autosave_delay = 1000
+format_on_save = false
+
+[snippets]
+custom_paths = []
+include_default_snippets = true
+
+[keymap]
+preset = "default"
+destructive_delete = true
+
+[keymap.overrides]
+
+[server]
+browser = "default"
+follow_symlink = false
+
+[package_management]
+manager = "pip"
+
+[runtime]
+output_max_bytes = 8000000
+watcher_on_save = "lazy"
+reactive_tests = true
+on_cell_change = "autorun"
+default_sql_output = "auto"
+auto_instantiate = true
+default_auto_download = []
+std_stream_max_bytes = 1000000
+auto_reload = "off"
+
+[formatting]
+line_length = 79
+
+[ai]
+rules = ""
+mode = "manual"
+
+[experimental]

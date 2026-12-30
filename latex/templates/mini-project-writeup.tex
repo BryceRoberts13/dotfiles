@@ -1,0 +1,76 @@
+% Mini-Project Writeup Template for Bryce Roberts
+\documentclass[11pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{minted}
+\usepackage{xcolor}
+
+% --- Page Setup ---
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Bryce Roberts}
+\chead{[Project Name]}
+\rhead{\today}
+\cfoot{\thepage}
+
+% --- Minted Setup ---
+% Note: Compile with -shell-escape for minted
+\usemintedstyle{friendly}
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+
+% --- Document ---
+\title{[Project Name]}
+\author{Bryce Roberts}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+\label{sec:overview}
+
+Briefly describe the project: what problem does it solve, and what is the main goal?
+
+\section{Approach}
+\label{sec:approach}
+
+Explain your high-level approach. What method or algorithm did you use? Why?
+
+\section{Implementation}
+\label{sec:implementation}
+
+Describe key implementation details. Include relevant code snippets:
+
+\begin{minted}[bgcolor=bg, frame=lines, linenos]{python}
+def main():
+    # Key logic here
+    pass
+\end{minted}
+
+\section{Results}
+\label{sec:results}
+
+Show your outputs. Include figures, tables, or screenshots:
+
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{result.png}
+    \caption{Description of your result.}
+    \label{fig:result}
+\end{figure}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarize what you built, what worked, and what you might improve.
+
+\end{document}

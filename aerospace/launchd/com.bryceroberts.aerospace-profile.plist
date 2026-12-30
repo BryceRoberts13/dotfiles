@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.bryceroberts.aerospace-profile</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/bryceroberts/.config/aerospace/switch-aerospace-profile.sh</string>
+	</array>
+	<key>StartInterval</key>
+	<integer>12</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>XDG_CONFIG_HOME</key>
+		<string>/Users/bryceroberts/.config</string>
+	</dict>
+</dict>
+</plist>

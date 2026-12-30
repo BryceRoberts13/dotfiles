@@ -1,0 +1,256 @@
+{
+  // =====================================================================
+  //  WORKBENCH / UI
+  // =====================================================================
+  "workbench.colorTheme": "Catppuccin Macchiato",
+  "workbench.iconTheme": "vscode-icons",
+  "workbench.activityBar.orientation": "horizontal",
+  "workbench.panel.defaultLocation": "bottom",
+  "workbench.panel.defaultAlignment": "left",
+  "workbench.editor.showTabs": "multiple",
+  "workbench.settings.editor": "json",
+  "workbench.editorAssociations": {
+    "*.pdf": "latex-workshop-pdf-hook",
+  },
+  "explorer.confirmDelete": false,
+  "vsicons.dontShowNewVersionMessage": true,
+
+  // =====================================================================
+  //  EDITOR (GLOBAL)
+  // =====================================================================
+  "editor.fontFamily": "Source Code Pro",
+  "editor.fontSize": 16,
+  "editor.fontWeight": "500",
+  "editor.lineNumbers": "relative",
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "on",
+  "editor.tabSize": 4,
+  "editor.formatOnSave": true,
+  "editor.quickSuggestionsDelay": 300,
+  "editor.dragAndDrop": false,
+  // =====================================================================
+  //  DEBUGGER / CONSOLE
+  // =====================================================================
+  "debug.console.fontFamily": "Source Code Pro",
+  "debug.console.fontSize": 16,
+  "debug.disassemblyView.showSourceCode": false,
+  // =====================================================================
+  //  TERMINAL
+  // =====================================================================
+  "terminal.integrated.fontFamily": "MesloLGS NF",
+  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.fontWeight": "600",
+  "terminal.integrated.defaultLocation": "editor",
+  "terminal.external.osxExec": "Alacritty.app",
+  "terminal.integrated.defaultProfile.osx": "tmux",
+  "terminal.integrated.chatAgentToolsProfile.osx": {
+    "path": "/bin/zsh",
+    "args": ["-l"],
+  },
+  "terminal.integrated.profiles.osx": {
+    "tmux": {
+      "path": "tmux",
+      "icon": "terminal-tmux",
+    },
+  },
+  "window.customTitleBarVisibility": "never",
+  // =====================================================================
+  //  EXTENSIONS: VSCodeVim (disabled; conflicts with vscode-neovim)
+  // =====================================================================
+  // "vim.easymotion": true,
+  // "vim.startInInsertMode": true,
+  // =====================================================================
+  //  EXTENSIONS: VSCode-Neovim
+  // =====================================================================
+  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
+  "vscode-neovim.neovimInitVimPaths.darwin": "/Users/bryceroberts/.config/nvim/init-w-IDE.lua",
+  "cursor-harpoon": true,
+  "cursor-harpoon.addEditor": "harpoon add",
+  "cursor-harpoon.editorQuickPick": "harpoon menu",
+  "cursor-harpoon.gotoEditor1": "harpoon 1",
+  "cursor-harpoon.gotoEditor2": "harpoon 2",
+  "cursor-harpoon.gotoEditor3": "harpoon 3",
+  "cursor-harpoon.gotoEditor4": "harpoon 4",
+  "cursor-harpoon.gotoPreviousHarpoonEditor": "harpoon prev",
+  // Cursor Harpoon command IDs are cursor-harpoon.*; init-w-IDE.lua maps <leader> keys to those commands.
+  // =====================================================================
+  //  FILES
+  // =====================================================================
+  "files.autoSave": "onFocusChange",
+  "files.exclude": {
+    "**/*.4ct": true,
+    "**/*.4tc": true,
+    "**/*.fdb_latexmk": true,
+    "**/*.idv": true,
+    "**/*.lg": true,
+    "**/*.lof": true,
+    "**/*.synctex.gz": true,
+    "**/*.synctex(busy)": true,
+    "**/*.tmp": true,
+    "**/*.xref": true,
+    "**/*.fls": true,
+    "**/*.loc": true,
+    "**/*.run.xml": true,
+    "**/*.soc": true,
+    "**/*.snm": true,
+    "**/*.blg": true,
+    "**/*-SAVE-ERROR": true,
+  },
+  // =====================================================================
+  //  GIT
+  // =====================================================================
+  "git.autofetch": true,
+  "git.openRepositoryInParentFolders": "never",
+  // =====================================================================
+  //  ZEN MODE
+  // =====================================================================
+  "zenMode.centerLayout": false,
+  "zenMode.fullScreen": false,
+  "zenMode.hideLineNumbers": false,
+  // =====================================================================
+  //  NOTEBOOKS / JUPYTER
+  // =====================================================================
+  "notebook.output.scrolling": true,
+  "notebook.formatOnSave.enabled": true,
+  "jupyter.askForKernelRestart": true,
+  "jupyter.enableScrollingForCells": true,
+  "notebook.lineNumbers": "on",
+  "notebook.scrolling.revealNextCellOnExecute": "none",
+  "notebook.codeActionsOnSave": {
+    "source.organizeImports": true,
+  },
+  // =====================================================================
+  //  LANGUAGE OVERRIDES
+  // =====================================================================
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit",
+    },
+  },
+  "[html][django-html][jinja][jinja-html]": {
+    "editor.defaultFormatter": "monosans.djlint",
+    "editor.tabSize": 2,
+  },
+  "[plaintext]": {
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off",
+    },
+  },
+  // =====================================================================
+  //  PYTHON (EXTENSIONS / ANALYSIS / TERMINAL)
+  // =====================================================================
+  "python.defaultInterpreterPath": "/usr/local/bin/python3",
+  "python.terminal.activateEnvironment": false,
+
+  // =====================================================================
+  //  MARKDOWN / MATH
+  // =====================================================================
+  "markdown.extension.math.enabled": false,
+  "mdmath.delimiters": "brackets",
+  // =====================================================================
+  //  EXTENSIONS: CMAKE / LIVESERVER / SQLTOOLS
+  // =====================================================================
+  "cmake.configureOnOpen": true,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "liveServer.settings.donotVerifyTags": true,
+  // =====================================================================
+  //  EXTENSIONS: THEME BY LANGUAGE
+  // =====================================================================
+  "theme-by-language.themes": {
+    "*": "Catppuccin Macchiato",
+  },
+  // =====================================================================
+  //  EXTENSIONS: CODE RUNNER
+  // =====================================================================
+  "code-runner.runInTerminal": true,
+  "code-runner.saveAllFilesBeforeRun": true,
+  "code-runner.fileDirectoryAsCwd": true,
+  "code-runner.preserveFocus": true,
+  "code-runner.executorMap": {
+    "javascript": "node",
+    "c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+    "zig": "zig run",
+    "cpp": "cd $dir && g++ $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+    "python": "uv run $fileNameWithoutExt:main",
+    "go": "go run",
+    "lua": "lua",
+    "typescript": "ts-node",
+    "julia": "julia",
+    "ocaml": "ocaml",
+    "applescript": "osascript",
+    "rust": "cd $dir && rustc $fileName && $dir$fileNameWithoutExt",
+    // "latex": "latexmk -synctex=1 -interaction=nonstopmode -file-line-error -pdf -outdir=%OUTDIR% %DOCFILE%",
+  },
+  // =====================================================================
+  //  EXTENSIONS: LATEX WORKSHOP
+  // =====================================================================
+  "latex-workshop.latex.env": {
+    "PATH": "/Library/TeX/texbin:/usr/bin:/bin:/usr/sbin:/sbin",
+  },
+  "latex-workshop.formatting.latex": "latexindent",
+  "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
+  // Entry files that use \input{../template} have no \documentclass in-file; default
+  // indicator would skip them and LW picks another .tex in the workspace (e.g. past-seasons).
+  "latex-workshop.latex.rootFile.indicator": "\\begin{document}",
+  "latex-workshop.latex.search.rootFiles.exclude": ["**/.output/**"],
+  // Aux and log stay in .output. The PDF opened from the explorer sits next
+  // to the .tex, and inverse search reads .synctex.gz beside that PDF, so
+  // both are copied. Do not set @out2_exts back to pdf only.
+  "latex-workshop.latex.outDir": "%DIR%/.output",
+  "latex-workshop.latex.auxDir": "%DIR%/.output",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "/Library/TeX/texbin/latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%DIR%/.output",
+        "-out2dir=%DIR%",
+        "-e",
+        "@out2_exts = qw(pdf synctex synctex.gz);",
+        "%DOC%",
+      ],
+      "env": {},
+    },
+  ],
+  "latex-workshop.latex.clean.subfolder.enabled": true,
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+  "latex-workshop.hover.preview.cursor.enabled": false,
+  "latex-workshop.hover.preview.enabled": false,
+  // =====================================================================
+  //  EXTENSIONS: PASTE IMAGE (LATEX INSERT PATTERN)
+  // =====================================================================
+  "pasteImage.path": "${currentFileDir}/images",
+  "pasteImage.insertPattern": "\\begin{center}\n\t\t\\includegraphics[width=\\linewidth]{images/${imageFileName}}\n\t\\end{center}",
+  "pasteImage.showFilePathConfirmInputBox": true,
+  "pasteImage.filePathConfirmInputBoxMode": "onlyName",
+  "pasteImage.defaultName": "${currentFileNameWithoutExt}-HH-mm-ss",
+  "pasteImage.encodePath": "none",
+  "pasteImage.basePath": "${currentFileDir}",
+  // =====================================================================
+  //  CURSOR + AI EXTENSIONS
+  // =====================================================================
+  "cursor.cpp.disabledLanguages": ["plaintext", "markdown", "scminput"],
+  "extensions.experimental.affinity": {
+    "asvetliakov.vscode-neovim": 1,
+  },
+  "workbench.statusBar.visible": false,
+  "workbench.editor.enablePreview": false,
+  "explorer.confirmDragAndDrop": false,
+  "editor.accessibilitySupport": "off",
+  "cursor.composer.usageSummaryDisplay": "always",
+  "window.autoDetectColorScheme": false,
+  "claudeCode.newLook": true,
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.lockEditorGroups": true,
+  "claudeCode.hideOnboarding": true,
+}

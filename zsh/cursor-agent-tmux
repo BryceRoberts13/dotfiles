@@ -1,0 +1,30 @@
+#!/bin/sh
+# Cursor agent integrated terminal: tmux attach-or-create per workspace folder.
+# Session name = repo folder basename (sanitize for tmux). Session survives panel close.
+# Collision if two workspaces share same basename; use distinct clone paths or rename folder.
+set -eu
+
+root=$(pwd)
+case "$root" in
+/) name="root" ;;
+*) name=$(basename "$root") ;;
+esac
+
+case "$name" in
+"" | "." | "..") name="workspace" ;;
+esac
+
+name=$(printf '%s' "$name" | LC_ALL=C tr -cd '[:alnum:]._-' | cut -c1-80)
+[ -n "$name" ] || name="workspace"
+
+if [ -x /opt/homebrew/bin/tmux ]; then _tmux=/opt/homebrew/bin/tmux
+elif [ -x /usr/local/bin/tmux ]; then _tmux=/usr/local/bin/tmux
+else
+	echo "cursor-agent-tmux: tmux missing, falling back to login zsh" >&2
+	exec /bin/zsh -l
+fi
+
+if "$_tmux" has-session -t="$name" 2>/dev/null; then
+	exec "$_tmux" attach-session -t="$name"
+fi
+exec "$_tmux" new-session -s "$name" -c "$root"

@@ -1,0 +1,2114 @@
+{
+    "profiles": [
+        {
+            "complex_modifications": {
+                "rules": [
+                    {
+                        "description": "⌘⌥⌃Space → toggle Off profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "⌘⌥⌃C → toggle League profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Cmd+Q → Hide, Cmd+Shift+Q → Quit",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": {
+                                        "mandatory": ["command", "shift"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "q",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": {
+                                        "mandatory": ["command"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "h",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "OmniWM: Option+n / Option+p — global workspace cycle (IPC; keep next/prev unassigned in OmniWM)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": {
+                                        "mandatory": ["option"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" next'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "p",
+                                    "modifiers": {
+                                        "mandatory": ["option"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" prev'" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Change caps_lock to left_option if pressed with other keys, change caps_lock to escape if pressed alone.",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_option",
+                                        "lazy": true
+                                    }
+                                ],
+                                "to_if_alone": [{ "key_code": "escape" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Change right_command+hjkl to arrow keys",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "left_arrow" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "j",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "down_arrow" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "up_arrow" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "right_arrow" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Finder: Cmd+O → open folder selection in Cursor",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.finder$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": {
+                                        "mandatory": ["command"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/open-finder-selection-in-cursor.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "devices": [
+                {
+                    "identifiers": { "is_keyboard": true },
+                    "simple_modifications": [
+                        {
+                            "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
+                            "to": [{ "key_code": "caps_lock" }]
+                        }
+                    ]
+                }
+            ],
+            "name": "Default profile",
+            "simple_modifications": [
+                {
+                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
+                    "to": [{ "key_code": "caps_lock" }]
+                }
+            ],
+            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+        },
+        {
+            "complex_modifications": {
+                "rules": [
+                    {
+                        "description": "Shift Leader (+ window management)",
+                        "manipulators": [
+                            {
+                                "description": "Tap Left Shift to activate Shift Leader mode, hold for normal shift",
+                                "from": {
+                                    "key_code": "left_shift",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 1000 },
+                                "to": [{ "key_code": "left_shift" }],
+                                "to_delayed_action": {
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "shift_leader_active",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                "to_if_alone": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "Tap Right Shift to activate Shift Leader mode, hold for normal shift",
+                                "from": {
+                                    "key_code": "right_shift",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 1000 },
+                                "to": [{ "key_code": "right_shift" }],
+                                "to_delayed_action": {
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "shift_leader_active",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                "to_if_alone": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + JK -> Maximize",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "j" },
+                                        { "key_code": "k" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "f",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + KL -> Top Right",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "k" },
+                                        { "key_code": "l" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "down_arrow",
+                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + JL -> Lower Right",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "j" },
+                                        { "key_code": "l" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "right_arrow",
+                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + JH -> Lower Left",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "j" },
+                                        { "key_code": "h" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "left_arrow",
+                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + KH -> Top Left",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "k" },
+                                        { "key_code": "h" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "up_arrow",
+                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + F + D -> Open Finder to Downloads",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "f" },
+                                        { "key_code": "d" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open ~/Downloads" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + F + G -> Open Finder to Documents",
+                                "from": {
+                                    "simultaneous": [
+                                        { "key_code": "f" },
+                                        { "key_code": "g" }
+                                    ]
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open ~/Documents" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + H -> Left Half",
+                                "from": { "key_code": "h" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "left_arrow",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + L -> Right Half",
+                                "from": { "key_code": "l" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "right_arrow",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + K -> Top Half",
+                                "from": { "key_code": "k" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "up_arrow",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + J -> Bottom Half",
+                                "from": { "key_code": "j" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "down_arrow",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + T -> Open Ghostty",
+                                "from": { "key_code": "t" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a Ghostty" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + S -> Open Spotify",
+                                "from": { "key_code": "s" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'Spotify'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Z -> Deactivate",
+                                "from": { "key_code": "z" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + O -> Deactivate",
+                                "from": { "key_code": "o" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + F -> Open Finder to Desktop",
+                                "from": { "key_code": "f" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open ~/Desktop" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + C -> Open Clock",
+                                "from": { "key_code": "c" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'Clock'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + M -> Open Messages",
+                                "from": { "key_code": "m" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'Messages'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 1 -> Deactivate",
+                                "from": { "key_code": "1" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 2 -> Desktop 2",
+                                "from": { "key_code": "2" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "2",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 3 -> Desktop 3",
+                                "from": { "key_code": "3" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "3",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 4 -> Desktop 4",
+                                "from": { "key_code": "4" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "4",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 5 -> Desktop 5",
+                                "from": { "key_code": "5" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "5",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 6 -> Desktop 6",
+                                "from": { "key_code": "6" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "6",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 7 -> Desktop 7",
+                                "from": { "key_code": "7" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "7",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 8 -> Desktop 8",
+                                "from": { "key_code": "8" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "8",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 9 -> Desktop 9",
+                                "from": { "key_code": "9" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "9",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + 0 -> Desktop 10",
+                                "from": { "key_code": "0" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "0",
+                                        "modifiers": ["left_option", "left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 1 -> Run workspace-1.sh",
+                                "from": {
+                                    "key_code": "1",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-1.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 2 -> Run workspace-2.sh",
+                                "from": {
+                                    "key_code": "2",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-2.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 3 -> Run workspace-3.sh",
+                                "from": {
+                                    "key_code": "3",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-3.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 4 -> Run workspace-4.sh",
+                                "from": {
+                                    "key_code": "4",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-4.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 5 -> Run workspace-5.sh",
+                                "from": {
+                                    "key_code": "5",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-5.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 6 -> Run workspace-6.sh",
+                                "from": {
+                                    "key_code": "6",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-6.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 7 -> Run workspace-7.sh",
+                                "from": {
+                                    "key_code": "7",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-7.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 8 -> Run workspace-8.sh",
+                                "from": {
+                                    "key_code": "8",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-8.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 9 -> Run workspace-9.sh",
+                                "from": {
+                                    "key_code": "9",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-9.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Shift + 0 -> Run workspace-10.sh",
+                                "from": {
+                                    "key_code": "0",
+                                    "modifiers": { "mandatory": ["shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-10.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + A -> Deactivate",
+                                "from": { "key_code": "a" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + B -> Deactivate",
+                                "from": { "key_code": "b" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + D -> Deactivate",
+                                "from": { "key_code": "d" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + E -> Open Zen",
+                                "from": { "key_code": "e" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'Zen'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + G -> Open Grok Build IDE",
+                                "from": { "key_code": "g" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "/Users/bryceroberts/.config/karabiner/open-cursor-ide.sh" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + I -> Deactivate",
+                                "from": { "key_code": "i" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + N -> Deactivate",
+                                "from": { "key_code": "n" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + P -> Deactivate",
+                                "from": { "key_code": "p" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Q -> Open Comet",
+                                "from": { "key_code": "q" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'Comet'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + R -> Deactivate",
+                                "from": { "key_code": "r" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + U -> Deactivate",
+                                "from": { "key_code": "u" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + V -> Open T3 Code",
+                                "from": { "key_code": "v" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'T3 Code (Beta)'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + W -> Open Helium",
+                                "from": { "key_code": "w" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    },
+                                    { "shell_command": "open -a 'Helium'" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + X -> Deactivate",
+                                "from": { "key_code": "x" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Y -> Deactivate",
+                                "from": { "key_code": "y" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Space -> Deactivate",
+                                "from": { "key_code": "spacebar" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Enter -> Deactivate",
+                                "from": { "key_code": "return_or_enter" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Escape -> Deactivate",
+                                "from": { "key_code": "escape" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Tab -> Deactivate",
+                                "from": { "key_code": "tab" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "shift_leader_active",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Shift Leader + Backspace -> Deactivate",
+                                "from": { "key_code": "delete_or_backspace" },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "shift_leader_active",
+                                            "value": 0
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ],
+                        "parameters": {
+                            "basic.simultaneous_threshold_milliseconds": 200,
+                            "basic.to_if_alone_timeout_milliseconds": 350
+                        }
+                    },
+                    {
+                        "description": "Tab: Tab if alone, Left Option if held.",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "tab",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_option",
+                                        "lazy": true
+                                    }
+                                ],
+                                "to_if_alone": [{ "key_code": "tab" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Caps Lock: Escape if alone, Left Control if held. Fn Key → Caps Lock.",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_control",
+                                        "lazy": true
+                                    }
+                                ],
+                                "to_if_alone": [{ "key_code": "escape" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "fn",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "key_code": "caps_lock" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Change right_command+hjkl to arrow keys",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "left_arrow" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "j",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "down_arrow" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "up_arrow" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": ["right_command"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "right_arrow" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "OmniWM: Option+n / Option+p — global workspace cycle (IPC; keep next/prev unassigned in OmniWM)",
+                        "enabled": false,
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": {
+                                        "mandatory": ["option"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" next'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "p",
+                                    "modifiers": {
+                                        "mandatory": ["option"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" prev'" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "⌘⌥⌃Space → toggle Off profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "⌘⌥⌃C → toggle League profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Finder: Cmd+O → open folder selection in Cursor",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.finder$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": {
+                                        "mandatory": ["command"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/open-finder-selection-in-cursor.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "name": "Shift Leader",
+            "selected": true,
+            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+        },
+        {
+            "complex_modifications": {
+                "rules": [
+                    {
+                        "description": "⌘⌥⌃Space → toggle Off profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "⌘⌥⌃C → toggle League profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "name": "Off",
+            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+        },
+        {
+            "complex_modifications": {
+                "rules": [
+                    {
+                        "description": "League: F1–F12 are function keys, not brightness, Spotlight, or media",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f1",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f1",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f2",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f2",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f3",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f3",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f4",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f4",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f5",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f5",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f6",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f6",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f7",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f7",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f8",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f8",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f9",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f9",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f10",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f10",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f11",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f11",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "system.use_fkeys_as_standard_function_keys",
+                                        "type": "variable_unless",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "f12",
+                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f12",
+                                        "modifiers": ["fn"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "⌘⌥⌃C → toggle League profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "⌘⌥⌃Space → toggle Off profile",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": ["command", "option", "control"],
+                                        "optional": []
+                                    }
+                                },
+                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "type": "basic"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "name": "League",
+            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+        }
+    ]
+}

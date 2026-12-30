@@ -1,0 +1,22 @@
+profile = "default"
+
+[profiles.default]
+leading = ["workspaces"]
+center = []
+trailing = []
+
+[profiles.default.workspaceBar]
+position = "overlappingMenuBar"
+height = 22.0
+fullWidth = false
+reserveLayoutSpace = false
+transparentBackground = false
+backgroundOpacity = 0.1
+showItemBackgrounds = true
+showAccentHighlights = true
+solidBlackBackground = false
+showLabels = true
+systemStatsButton = false
+notchMode = "moveBelowMenuBar"
+xOffset = 230.0
+yOffset = 30.0

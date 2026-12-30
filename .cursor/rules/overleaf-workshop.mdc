@@ -1,0 +1,10 @@
+---
+description: Edit Overleaf only through the Overleaf Workshop extension, never the browser
+alwaysApply: true
+---
+
+# Overleaf
+
+When asked to edit Overleaf, never open the browser. Always go through the Overleaf Workshop extension.
+
+Read and follow `~/.cursor/skills/overleaf-workshop/SKILL.md` before changing anything on overleaf.com. Do not use the IDE browser, a logged-in browser, or a pasted session cookie in the browser.

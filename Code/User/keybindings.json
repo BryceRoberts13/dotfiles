@@ -1,0 +1,230 @@
+// Place your key bindings in this file to override the defaults
+[
+    {
+        "key": "cmd+j",
+        "command": "workbench.action.togglePanel",
+        "when": "panelMaximized"
+    },
+    {
+        "key": "cmd+j",
+        "command": "runCommands",
+        "when": "!panelMaximized",
+        "args": {
+            "commands": [
+                "workbench.action.focusPanel",
+                "workbench.action.toggleMaximizedPanel"
+            ]
+        }
+    },
+    {
+        "key": "cmd+shift+j",
+        "command": "workbench.action.togglePanel"
+    },
+    {
+        "key": "cmd+enter",
+        "command": "runCommands",
+        "when": "editorTextFocus && editorLangId == latex",
+        "args": {
+            "commands": [
+                "latex-workshop.build",
+                "latex-workshop.view"
+            ]
+        }
+    },
+    {
+        "key": "cmd+enter",
+        "command": "notebook.cell.execute",
+        "when": "notebookEditorFocused"
+    },
+    {
+        "key": "cmd+shift+enter",
+        "command": "notebook.cell.executeBelow",
+        "when": "notebookEditorFocused"
+    },
+    {
+        "key": "cmd+enter",
+        "command": "code-runner.run",
+        "when": "editorTextFocus && editorLangId != latex && !notebookEditorFocused"
+    },
+    {
+        "key": "cmd+shift+v",
+        "command": "extension.pasteImage",
+        "when": "editorTextFocus && editorLangId == latex"
+    },
+    {
+        "key": "ctrl+alt+n",
+        "command": "-code-runner.run"
+    },
+    {
+        "key": "shift+cmd+enter",
+        "command": "code-runner.stop",
+        "when": "!notebookEditorFocused"
+    },
+    {
+        "key": "ctrl+alt+m",
+        "command": "-code-runner.stop"
+    },
+    {
+        "key": "alt+cmd+enter",
+        "command": "code-runner.runByLanguage"
+    },
+    {
+        "key": "ctrl+alt+j",
+        "command": "-code-runner.runByLanguage"
+    },
+    {
+        "key": "cmd+r",
+        "command": "editor.foldLevel1",
+        "when": "editorTextFocus && foldingEnabled"
+    },
+    {
+        "key": "cmd+r cmd+1",
+        "command": "-editor.foldLevel1",
+        "when": "editorTextFocus && foldingEnabled"
+    },
+    {
+        "key": "cmd+r",
+        "command": "editor.foldLevel2",
+        "when": "editorTextFocus && foldingEnabled"
+    },
+    {
+        "key": "cmd+r cmd+2",
+        "command": "-editor.foldLevel2",
+        "when": "editorTextFocus && foldingEnabled"
+    },
+    {
+        "key": "cmd+1",
+        "command": "workbench.action.openEditorAtIndex1"
+    },
+    {
+        "key": "ctrl+1",
+        "command": "-workbench.action.openEditorAtIndex1"
+    },
+    {
+        "key": "cmd+2",
+        "command": "workbench.action.openEditorAtIndex2"
+    },
+    {
+        "key": "ctrl+2",
+        "command": "-workbench.action.openEditorAtIndex2"
+    },
+    {
+        "key": "cmd+3",
+        "command": "workbench.action.openEditorAtIndex3"
+    },
+    {
+        "key": "ctrl+3",
+        "command": "-workbench.action.openEditorAtIndex3"
+    },
+    {
+        "key": "cmd+4",
+        "command": "workbench.action.openEditorAtIndex4"
+    },
+    {
+        "key": "ctrl+4",
+        "command": "-workbench.action.openEditorAtIndex4"
+    },
+    {
+        "key": "cmd+5",
+        "command": "workbench.action.openEditorAtIndex5"
+    },
+    {
+        "key": "ctrl+5",
+        "command": "-workbench.action.openEditorAtIndex5"
+    },
+    {
+        "key": "cmd+6",
+        "command": "workbench.action.openEditorAtIndex6"
+    },
+    {
+        "key": "ctrl+6",
+        "command": "-workbench.action.openEditorAtIndex6"
+    },
+    {
+        "key": "cmd+7",
+        "command": "workbench.action.openEditorAtIndex7"
+    },
+    {
+        "key": "ctrl+7",
+        "command": "-workbench.action.openEditorAtIndex7"
+    },
+    {
+        "key": "cmd+8",
+        "command": "workbench.action.openEditorAtIndex8"
+    },
+    {
+        "key": "ctrl+8",
+        "command": "-workbench.action.openEditorAtIndex8"
+    },
+    {
+        "key": "cmd+9",
+        "command": "workbench.action.openEditorAtIndex9"
+    },
+    {
+        "key": "ctrl+9",
+        "command": "-workbench.action.openEditorAtIndex9"
+    },
+    {
+        "key": "cmd+b",
+        "command": "-workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "cmd+k",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "cmd+alt+h",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "cmd+alt+l",
+        "command": "claude-vscode.editor.openLast",
+        "when": "!multipleEditorGroups"
+    },
+    {
+        "key": "cmd+alt+l",
+        "command": "runCommands",
+        "when": "multipleEditorGroups && editorPartMaximizedEditorGroup",
+        "args": {
+            "commands": [
+                "workbench.action.toggleMaximizeEditorGroup",
+                "claude-vscode.editor.openLast"
+            ]
+        }
+    },
+    {
+        "key": "cmd+alt+l",
+        "command": "runCommands",
+        "when": "multipleEditorGroups && !editorPartMaximizedEditorGroup && activeWebviewPanelId == 'claudeVSCodePanel'",
+        "args": {
+            "commands": [
+                "workbench.action.focusFirstEditorGroup",
+                "workbench.action.toggleMaximizeEditorGroup"
+            ]
+        }
+    },
+    {
+        "key": "cmd+alt+l",
+        "command": "workbench.action.toggleMaximizeEditorGroup",
+        "when": "multipleEditorGroups && !editorPartMaximizedEditorGroup && activeWebviewPanelId != 'claudeVSCodePanel'"
+    },
+    {
+        "key": "cmd+shift+alt+l",
+        "command": "claude-vscode.editor.open"
+    },
+    {
+        "key": "cmd+t",
+        "command": "claude-vscode.editor.open",
+        "when": "activeWebviewPanelId == 'claudeVSCodePanel'"
+    },
+    {
+        "key": "ctrl+h",
+        "command": "workbench.action.navigateLeft",
+        "when": "!terminalFocus"
+    },
+    {
+        "key": "ctrl+l",
+        "command": "workbench.action.navigateRight",
+        "when": "!terminalFocus"
+    }
+]

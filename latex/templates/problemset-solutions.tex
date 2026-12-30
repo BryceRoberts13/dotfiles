@@ -1,0 +1,148 @@
+% Pset Template for Bryce Roberts
+\documentclass[11pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm} % Standard math tools
+\usepackage{graphicx}                 % For images
+\usepackage{geometry}                 % Page layout
+\usepackage{fancyhdr}                 % Custom headers/footers
+\usepackage{enumitem}                 % Better lists (a, b, c...)
+\usepackage{hyperref}                 % Clickable links
+\usepackage{minted}                   % Syntax highlighting for Python/CS
+\usepackage{xcolor}                   % Colors for code blocks
+\usepackage[most]{tcolorbox}          % Boxed solutions
+
+% --- Page Setup ---
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Bryce Roberts}
+\chead{[Class] Problem Set X}
+\rhead{\today}
+\cfoot{\thepage}
+
+% --- Math/Theorem Environments ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% Custom commands for common math symbols
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\Prob}{\mathbb{P}}
+
+% --- Solution box ---
+% Put the full problem / part statement above, then wrap the writeup in solution.
+\newtcolorbox{solution}{
+  unbreakable,
+  colback=gray!6,
+  colframe=gray!55,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=10pt,
+  fonttitle=\bfseries,
+  title=Solution
+}
+
+% subpart* stays with the problem heading. subpart shares a page when it
+% fits, and otherwise moves to the next page as a whole.
+\newenvironment{subpart*}{%
+  \par
+  \begin{samepage}%
+}{%
+  \end{samepage}%
+}
+\newenvironment{subpart}{%
+  \par\filbreak
+  \begin{samepage}%
+}{%
+  \end{samepage}%
+}
+
+% --- Minted Setup (For Python) ---
+% Note: You must compile with the -shell-escape flag for minted to work
+\usemintedstyle{friendly}
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+
+\begin{document}
+
+\section*{Problem 1: [Title]}
+Full problem statement goes here (copied from the assignment).
+
+\begin{subpart*}
+\subsection*{(a)}
+Full text of part (a).
+
+\begin{solution}
+    Your solution to the first part of the problem goes here. You can use math mode naturally: $y = C + I + G + NX$.
+\end{solution}
+\end{subpart*}
+
+\begin{subpart}
+\subsection*{(b)}
+Full text of part (b). If you need to state a lemma before proving a larger point:
+
+\begin{solution}
+\begin{lemma}
+    This is a lemma stating something important for the equilibrium.
+\end{lemma}
+
+\begin{proof}
+    Here is the proof of the lemma. We use the standard \texttt{proof} environment which automatically adds the QED symbol.
+\end{proof}
+\end{solution}
+\end{subpart}
+
+\clearpage
+\section*{Problem 2: Data \& Code}
+Full problem statement. If the problem asks for a plot or an image:
+
+\begin{solution}
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.7\textwidth]{plot.png}
+    \caption{Description of the Macroeconomic trend.}
+    \label{fig:trend1}
+\end{figure}
+
+For Python simulations, you can include code blocks:
+
+\begin{minted}[bgcolor=bg, frame=lines, linenos]{python}
+def calculate_equilibrium(y, c, i):
+    """Simple macro calculation."""
+    return y - (c + i)
+\end{minted}
+\end{solution}
+
+\clearpage
+\section*{Problem 3: Logical Breakdown}
+When a problem has many sub-parts, \texttt{enumitem} is your friend for the prompt:
+
+\begin{enumerate}[label=(\alph*)]
+    \item First sub-part prompt.
+    \item Second sub-part prompt.
+    \item Third sub-part with a bit more math:
+          \[ \sum_{i=1}^{n} X_i = \bar{X} \cdot n \]
+\end{enumerate}
+
+\begin{solution}
+    Write the solutions here, or split into separate \texttt{solution} boxes per part.
+\end{solution}
+
+\end{document}

@@ -1,0 +1,23 @@
+---
+description: When referring to an object, name enough detail to identify exactly which one
+alwaysApply: true
+---
+
+# Name the object
+
+When you mention an object, add enough description that the reader can pick it out without guessing. A bare label is not enough if more than one thing could fit it.
+
+Identify it by the cue that actually distinguishes it: the figure or equation it sits in, its position, its role, or a visible feature.
+
+```text
+Bad:  the tree
+Good: the tree in Figure 1, the one whose root is the empty word
+
+Bad:  that node
+Good: the left child of the root in the coupling diagram on slide 4
+
+Bad:  the sum
+Good: the sum over paths of length n in equation (3)
+```
+
+Do this in chat and in anything you write (prose, slides, comments). If a short name is already unique in the sentence, do not pile on extra description.

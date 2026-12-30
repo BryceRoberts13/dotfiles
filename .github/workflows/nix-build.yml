@@ -1,0 +1,23 @@
+name: Nix Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  nix-build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Nix
+        run: |
+          curl -sSf -L https://install.determinate.systems/nix | sh -s -- install --no-confirm
+
+      - name: Build nix-darwin config
+        run: |
+          source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+          nix build .#darwinConfigurations.simple.system
+        working-directory: nix-darwin

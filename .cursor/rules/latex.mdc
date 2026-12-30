@@ -1,0 +1,15 @@
+---
+description: LaTeX build instructions - use latex-workshop.build when building
+globs: "**/*.tex"
+alwaysApply: false
+---
+
+# LaTeX Build
+
+When you need to build or compile LaTeX files, use the **latex-workshop.build** command.
+
+- Do not suggest running `pdflatex`, `xelatex`, or other LaTeX compilers directly in the terminal.
+- Instead, instruct the user to run the `latex-workshop.build` command (e.g., via Command Palette: "LaTeX Workshop: Build LaTeX project" or Cmd+Enter when in a .tex file).
+- If you are able to trigger commands, use `latex-workshop.build` to build the project.
+
+Cmd+Enter on a solutions file writes aux and log under `.output`, and copies the PDF and its `.synctex.gz` next to the `.tex`. Inverse search only works when that SyncTeX file sits beside the PDF you click. Do not change `@out2_exts` back to `pdf` only. A file in `problems/` whose first line is `% !LW recipe = pset-problems` writes its PDF and SyncTeX together into the parent `.output` and does not copy a PDF beside that `.tex`.

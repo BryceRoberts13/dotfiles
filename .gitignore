@@ -1,0 +1,154 @@
+# macOS
+.DS_Store
+aerospace/.last-aerospace-profile
+
+# Editor data (contains API keys in History)
+Cursor/User/globalStorage/
+Cursor/User/workspaceStorage/
+Cursor/User/History/
+Antigravity/User/globalStorage/
+Antigravity/User/workspaceStorage/
+Antigravity/User/History/
+
+# Neovim (local log)
+.nvimlog
+nvim.log
+
+# Privacy: machine-specific app inventories & personal launchers
+workspaces/all_applications.txt
+workspaces/installed_apps.txt
+workspaces/running_apps.txt
+workspaces/workspace-*.sh
+
+# Auth / sensitive
+zsh/secrets.zsh
+gh/hosts.yml
+configstore/
+doppler/.doppler.yaml
+continue/config.json
+gemini/settings.json
+
+# Large binaries / caches / local DBs
+raycast/extensions/
+zed/conversations/
+zed/prompts/
+xbuild/pkgconfig-cache-2.xml
+uv/uv-receipt.json
+yarn/.yarnrc
+github-copilot/versions.json
+
+# Plugin/themes that are git submodules (avoid nested .git)
+alacritty/themes/
+tmux/plugins/*/
+NvChad/
+AstroNvim/
+kickstart/
+
+# Karabiner backups (machine-specific timestamps)
+karabiner/automatic_backups/
+
+# Consolidated config dirs (session/state/sensitive)
+continue/.diffs/
+continue/.migrations/
+continue/.utils/
+continue/index/
+continue/dev_data/
+doppler/fallback/
+claude/statsig/
+claude/backups/
+claude/projects/
+claude/shell-snapshots/
+claude/todos/
+claude/telemetry/
+claude/cache/
+copilot/history-session-state/
+copilot/logs/
+gemini/google_accounts.json
+gemini/oauth_creds.json
+gemini/google_account_id
+gemini/antigravity/
+gemini/antigravity-browser-profile/
+gemini/antigravity-backup/
+gemini/antigravity-ide/
+gemini/jetski-standalone-oauth-token
+gemini/config/node_modules/
+gemini/config/projects/
+gemini/config/config.json
+gemini/config/.migrated
+
+# Nix-darwin build artifacts and git metadata
+nix-darwin/result
+nix-darwin/.git.bak
+gemini/history/
+gemini/tmp/
+gemini/trustedFolders.json
+gemini/user_id
+gemini/installation_id
+gemini/settings.json.orig
+vim/undodir/
+continue/sessions/
+continue/out/
+
+# Git worktrees (isolated dev branches)
+.worktrees/
+
+# Planning docs drafts
+docs/plans/
+
+# LaTeX build artifacts
+latex/**/build/
+latex/**/.output/
+latex/**/*.pdf
+latex/**/*.synctex.gz
+latex/**/*.aux
+latex/**/*.log
+latex/**/*.fdb_latexmk
+latex/**/*.fls
+
+# VS Code (Code dir) — editor state
+Code/User/globalStorage/
+Code/User/workspaceStorage/
+Code/User/History/
+
+# herdr runtime (logs, sessions)
+herdr/herdr-server.log
+herdr/herdr-client.log
+herdr/session.json
+herdr/release-notes.json
+herdr/.plugins.lock
+
+# OmniWM backup
+omniwm/settings.toml.pre-restore
+omniwm/settings.toml.pre-v5
+
+# Codex local state
+.codex/
+
+# Local editor backups
+Antigravity/User/backup-before-cursor-port-*/
+
+# Claude / Copilot / Gemini machine state (sessions, caches, binaries)
+claude/.last-cleanup
+claude/ide/
+claude/sessions/
+claude/plugins/
+claude/rm-guard/
+claude/skills/.trash/
+claude/skills/synced/
+claude/remote-settings.json
+claude/remote-settings.json.*
+claude/policy-limits.json
+claude/policy-limits.json.signature.json
+claude/policy-limits.json.stamp.json
+copilot/command-history-state.json
+copilot/config.json
+copilot/ide/
+copilot/installed-plugins.lock
+copilot/session-state/
+gemini/bin/
+gemini/logs/
+gemini/projects.json
+gemini/state.json
+gemini/config/mcp_config.json
+gemini/config/.remote_plugin_sync_state.lock
+gemini/config/remote_plugin_sync_state.json

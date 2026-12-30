@@ -1,0 +1,17 @@
+theme = coolnight
+
+font-family = FiraCode Nerd Font Mono
+font-size = 17
+adjust-cell-height = 22%
+
+background-opacity = 1.00
+background-blur-radius = 20
+
+# Tmux root binds C-0/C-9 (session switch) need CSI u; Ghostty ctrl+digit sends legacy bytes
+keybind = ctrl+digit_9=csi:57;5u
+keybind = ctrl+digit_0=csi:48;5u
+
+# Super+K → private CSI sequence for nvim Neo-tree toggle.
+keybind = super+k=csi:999;203u
+# Super+Alt+H → Neo-tree toggle (matches Cursor cmd+alt+h).
+keybind = super+alt+h=csi:999;204u

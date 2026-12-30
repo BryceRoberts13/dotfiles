@@ -1,0 +1,6 @@
+# Appended to aerospace.base.toml when the profile script selects “docked”.
+# Tune monitor targets: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
+
+[workspace-to-monitor-force-assignment]
+B = 'secondary'
+T = 'main'
