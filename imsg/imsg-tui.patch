@@ -1,0 +1,1064 @@
+diff --git a/contacts.go b/contacts.go
+index 7137c77..1443ead 100644
+--- a/contacts.go
++++ b/contacts.go
+@@ -19,7 +19,7 @@ func NewContactStore() (*ContactStore, error) {
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	dir := filepath.Join(configDir, ".config", "imsg-tui")
++	dir := filepath.Join(configDir, ".local", "share", "imsg-tui")
+ 	path := filepath.Join(dir, "contacts.json")
+ 
+ 	cs := &ContactStore{
+@@ -34,17 +34,10 @@ func NewContactStore() (*ContactStore, error) {
+ 		}
+ 	}
+ 
+-	// Then overlay with user's contacts.json (takes priority)
++	// Then your own corrections from contacts.json, if you made one (takes priority)
+ 	data, err := os.ReadFile(path)
+ 	if err != nil {
+ 		if os.IsNotExist(err) {
+-			if err := os.MkdirAll(dir, 0755); err != nil {
+-				return nil, fmt.Errorf("create config dir: %w", err)
+-			}
+-			// Save the system contacts we found
+-			if err := cs.Save(); err != nil {
+-				return nil, fmt.Errorf("write contacts: %w", err)
+-			}
+ 			return cs, nil
+ 		}
+ 		return nil, fmt.Errorf("read contacts: %w", err)
+@@ -62,45 +55,22 @@ func NewContactStore() (*ContactStore, error) {
+ 		}
+ 	}
+ 	for k, v := range userContacts {
+-		cs.Contacts[k] = v
++		cs.Contacts[handleKey(k)] = v
+ 	}
+ 
+ 	return cs, nil
+ }
+ 
+ func (cs *ContactStore) Resolve(identifier string) string {
+-	if name, ok := cs.Contacts[identifier]; ok {
++	if name, ok := cs.Contacts[handleKey(identifier)]; ok {
+ 		return name
+ 	}
+-	// Try normalized phone lookup (strip formatting differences)
+-	normalized := normalizePhone(identifier)
+-	for k, v := range cs.Contacts {
+-		if normalizePhone(k) == normalized {
+-			return v
+-		}
+-	}
+ 	return identifier
+ }
+ 
+ func (cs *ContactStore) IsKnown(identifier string) bool {
+-	if _, ok := cs.Contacts[identifier]; ok {
+-		return true
+-	}
+-	normalized := normalizePhone(identifier)
+-	for k := range cs.Contacts {
+-		if normalizePhone(k) == normalized {
+-			return true
+-		}
+-	}
+-	return false
+-}
+-
+-func (cs *ContactStore) Save() error {
+-	data, err := json.MarshalIndent(cs.Contacts, "", "  ")
+-	if err != nil {
+-		return err
+-	}
+-	return os.WriteFile(cs.path, data, 0644)
++	_, ok := cs.Contacts[handleKey(identifier)]
++	return ok
+ }
+ 
+ // normalizePhone strips everything except digits from a phone number,
+@@ -120,98 +90,119 @@ func normalizePhone(phone string) string {
+ 	return s
+ }
+ 
+-// loadSystemContacts reads the macOS Contacts (AddressBook) database
+-// and returns a map of phone/email -> "First Last".
++// loadSystemContacts reads every macOS Contacts database (iCloud, Google, local)
++// and returns a map of phone/email -> name.
+ func loadSystemContacts() (map[string]string, error) {
+ 	home, err := os.UserHomeDir()
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-
+-	// Find the AddressBook database
+ 	abDir := filepath.Join(home, "Library", "Application Support", "AddressBook")
+-	var dbPath string
+-
+-	// Check Sources/*/AddressBook-v22.abcddb first (newer macOS)
+-	sourcesDir := filepath.Join(abDir, "Sources")
+-	entries, err := os.ReadDir(sourcesDir)
+-	if err == nil {
+-		for _, e := range entries {
+-			candidate := filepath.Join(sourcesDir, e.Name(), "AddressBook-v22.abcddb")
+-			if _, err := os.Stat(candidate); err == nil {
+-				dbPath = candidate
+-				break
+-			}
+-		}
++	if p := os.Getenv("IMSG_TUI_ADDRESSBOOK"); p != "" { // for testing on a copy
++		abDir = p
+ 	}
++	paths, _ := filepath.Glob(filepath.Join(abDir, "Sources", "*", "AddressBook-v22.abcddb"))
++	paths = append([]string{filepath.Join(abDir, "AddressBook-v22.abcddb")}, paths...)
+ 
+-	// Fallback to direct path
+-	if dbPath == "" {
+-		candidate := filepath.Join(abDir, "AddressBook-v22.abcddb")
+-		if _, err := os.Stat(candidate); err == nil {
+-			dbPath = candidate
++	contacts := make(map[string]string)
++	found := false
++	for _, p := range paths {
++		if _, err := os.Stat(p); err != nil {
++			continue
++		}
++		db, err := sql.Open("sqlite3", p+"?mode=ro")
++		if err != nil {
++			continue
+ 		}
++		found = true
++		readHandles(db, "ZABCDPHONENUMBER", "ZFULLNUMBER", contacts)
++		readHandles(db, "ZABCDEMAILADDRESS", "ZADDRESS", contacts)
++		db.Close()
+ 	}
+-
+-	if dbPath == "" {
++	if !found {
+ 		return nil, fmt.Errorf("AddressBook database not found")
+ 	}
++	return contacts, nil
++}
+ 
+-	db, err := sql.Open("sqlite3", dbPath+"?mode=ro")
++func readHandles(db *sql.DB, table, column string, contacts map[string]string) {
++	rows, err := db.Query(`
++		SELECT x.` + column + `, r.ZNICKNAME, r.ZFIRSTNAME, r.ZLASTNAME, r.ZORGANIZATION
++		FROM ` + table + ` x
++		JOIN ZABCDRECORD r ON r.Z_PK = x.ZOWNER
++		WHERE x.` + column + ` IS NOT NULL`)
+ 	if err != nil {
+-		return nil, fmt.Errorf("open AddressBook: %w", err)
++		return
++	}
++	defer rows.Close()
++	for rows.Next() {
++		var handle string
++		var nick, first, last, org sql.NullString
++		if err := rows.Scan(&handle, &nick, &first, &last, &org); err != nil {
++			continue
++		}
++		name := nick.String
++		if name == "" {
++			name = buildName(first, last)
++		}
++		if name == "" {
++			name = org.String
++		}
++		key := handleKey(handle)
++		if name == "" || key == "" {
++			continue
++		}
++		if _, taken := contacts[key]; !taken {
++			contacts[key] = name
++		}
+ 	}
+-	defer db.Close()
++}
+ 
+-	contacts := make(map[string]string)
++// handleKey puts a phone number or email in one comparable form.
++func handleKey(handle string) string {
++	if strings.Contains(handle, "@") {
++		return strings.ToLower(strings.TrimSpace(handle))
++	}
++	return normalizePhone(handle)
++}
+ 
+-	// Load phone numbers
+-	phoneRows, err := db.Query(`
+-		SELECT p.ZFULLNUMBER, r.ZFIRSTNAME, r.ZLASTNAME
+-		FROM ZABCDPHONENUMBER p
+-		JOIN ZABCDRECORD r ON r.Z_PK = p.ZOWNER
+-		WHERE p.ZFULLNUMBER IS NOT NULL
+-	`)
+-	if err == nil {
+-		defer phoneRows.Close()
+-		for phoneRows.Next() {
+-			var phone string
+-			var first, last sql.NullString
+-			if err := phoneRows.Scan(&phone, &first, &last); err != nil {
+-				continue
+-			}
+-			name := buildName(first, last)
+-			if name != "" && phone != "" {
+-				// Store with + prefix as iMessage uses E.164
+-				normalized := "+" + normalizeToE164(phone)
+-				contacts[normalized] = name
+-			}
++// GroupName names an unnamed group after its members, like Messages does.
++func (cs *ContactStore) GroupName(members []string) string {
++	var full []string
++	seen := make(map[string]bool)
++	for _, h := range members {
++		n := cs.Resolve(h)
++		if !seen[n] {
++			seen[n] = true
++			full = append(full, n)
+ 		}
+ 	}
+-
+-	// Load email addresses
+-	emailRows, err := db.Query(`
+-		SELECT e.ZADDRESS, r.ZFIRSTNAME, r.ZLASTNAME
+-		FROM ZABCDEMAILADDRESS e
+-		JOIN ZABCDRECORD r ON r.Z_PK = e.ZOWNER
+-		WHERE e.ZADDRESS IS NOT NULL
+-	`)
+-	if err == nil {
+-		defer emailRows.Close()
+-		for emailRows.Next() {
+-			var email string
+-			var first, last sql.NullString
+-			if err := emailRows.Scan(&email, &first, &last); err != nil {
+-				continue
+-			}
+-			name := buildName(first, last)
+-			if name != "" && email != "" {
+-				contacts[strings.ToLower(email)] = name
+-			}
++	first := func(n string) string {
++		if f := strings.Fields(n); len(f) > 0 && cs.isName(n) {
++			return f[0]
+ 		}
++		return n
++	}
++	count := make(map[string]int)
++	for _, n := range full {
++		count[strings.ToLower(first(n))]++
++	}
++	var out []string
++	for _, n := range full {
++		if count[strings.ToLower(first(n))] > 1 {
++			out = append(out, n) // two people share a first name
++		} else {
++			out = append(out, first(n))
++		}
++	}
++	if len(out) > 3 {
++		return fmt.Sprintf("%s +%d", strings.Join(out[:3], ", "), len(out)-3)
+ 	}
++	return strings.Join(out, ", ")
++}
+ 
+-	return contacts, nil
++func (cs *ContactStore) isName(s string) bool {
++	return !strings.HasPrefix(s, "+") && !strings.Contains(s, "@")
+ }
+ 
+ func buildName(first, last sql.NullString) string {
+@@ -224,19 +215,3 @@ func buildName(first, last sql.NullString) string {
+ 	}
+ 	return strings.Join(parts, " ")
+ }
+-
+-// normalizeToE164 converts a phone number to digits with country code.
+-func normalizeToE164(phone string) string {
+-	var digits strings.Builder
+-	for _, r := range phone {
+-		if r >= '0' && r <= '9' {
+-			digits.WriteRune(r)
+-		}
+-	}
+-	s := digits.String()
+-	// Assume US if 10 digits
+-	if len(s) == 10 {
+-		s = "1" + s
+-	}
+-	return s
+-}
+diff --git a/db.go b/db.go
+index ff4b0fe..aad836d 100644
+--- a/db.go
++++ b/db.go
+@@ -26,6 +26,8 @@ type Chat struct {
+ 	IsFromMe       bool
+ 	ServiceName    string
+ 	IsGroup        bool
++	GUID           string
++	Members        []string // phone numbers / emails, not including you
+ }
+ 
+ type Message struct {
+@@ -37,9 +39,11 @@ type Message struct {
+ 	HasAttach    bool
+ 	AttachType   string
+ 	Reactions    []Reaction
++	Sender       string // phone number / email, empty for your own messages
+ }
+ 
+ type Reaction struct {
++	Sender   string
+ 	Type     int  // 2000=Loved, 2001=Liked, 2002=Disliked, 2003=Laughed, 2004=Emphasized, 2005=Questioned
+ 	IsFromMe bool
+ }
+@@ -76,6 +80,9 @@ func OpenDB() (*DB, error) {
+ 		return nil, err
+ 	}
+ 	dbPath := filepath.Join(home, "Library", "Messages", "chat.db")
++	if p := os.Getenv("IMSG_TUI_DB"); p != "" { // for testing on a copy
++		dbPath = p
++	}
+ 
+ 	if _, err := os.Stat(dbPath); os.IsNotExist(err) {
+ 		return nil, fmt.Errorf("chat.db not found at %s\n\nGrant Full Disk Access to your terminal:\n  System Settings → Privacy & Security → Full Disk Access\nThen restart your terminal", dbPath)
+@@ -142,28 +149,33 @@ func (db *DB) FetchChats() ([]Chat, error) {
+ 	defer db.mu.Unlock()
+ 
+ 	query := `
++		WITH last AS (
++			SELECT c.ROWID AS cid, (
++				SELECT cmj.message_id
++				FROM chat_message_join cmj
++				JOIN message m2 ON m2.ROWID = cmj.message_id
++				WHERE cmj.chat_id = c.ROWID AND m2.item_type = 0
++				ORDER BY m2.date DESC
++				LIMIT 1
++			) AS mid
++			FROM chat c
++		)
+ 		SELECT
+ 			c.ROWID,
+-			c.chat_identifier,
+-			c.display_name,
+-			c.service_name,
+-			c.room_name,
++			c.guid,
++			COALESCE(c.chat_identifier, ''),
++			COALESCE(c.display_name, ''),
++			COALESCE(c.service_name, ''),
++			COALESCE((SELECT GROUP_CONCAT(h.id, char(10)) FROM chat_handle_join chj
++				JOIN handle h ON h.ROWID = chj.handle_id WHERE chj.chat_id = c.ROWID), ''),
+ 			m.ROWID,
+ 			m.text,
+ 			m.attributedBody,
+ 			m.is_from_me,
+ 			m.date
+-		FROM chat c
+-		JOIN chat_message_join cmj ON cmj.chat_id = c.ROWID
+-		JOIN message m ON m.ROWID = cmj.message_id
+-		WHERE m.ROWID = (
+-			SELECT cmj2.message_id
+-			FROM chat_message_join cmj2
+-			JOIN message m2 ON m2.ROWID = cmj2.message_id
+-			WHERE cmj2.chat_id = c.ROWID
+-			ORDER BY m2.date DESC
+-			LIMIT 1
+-		)
++		FROM last
++		JOIN chat c ON c.ROWID = last.cid
++		JOIN message m ON m.ROWID = last.mid
+ 		ORDER BY m.date DESC
+ 	`
+ 
+@@ -181,14 +193,17 @@ func (db *DB) FetchChats() ([]Chat, error) {
+ 		var attrBody []byte
+ 		var isFromMe int
+ 		var appleDate int64
+-		var roomName sql.NullString
++		var members string
+ 
+-		if err := rows.Scan(&c.ID, &c.ChatIdentifier, &c.DisplayName, &c.ServiceName,
+-			&roomName, &msgID, &text, &attrBody, &isFromMe, &appleDate); err != nil {
++		if err := rows.Scan(&c.ID, &c.GUID, &c.ChatIdentifier, &c.DisplayName, &c.ServiceName,
++			&members, &msgID, &text, &attrBody, &isFromMe, &appleDate); err != nil {
+ 			continue
+ 		}
+ 
+-		c.IsGroup = roomName.Valid && roomName.String != ""
++		c.IsGroup = strings.Contains(c.GUID, ";+;")
++		if members != "" {
++			c.Members = strings.Split(members, "\n")
++		}
+ 		c.IsFromMe = isFromMe == 1
+ 		c.LastMessageAt = appleTimeToTime(appleDate)
+ 
+@@ -221,10 +236,12 @@ func (db *DB) FetchMessages(chatID, limit int) ([]Message, error) {
+ 					JOIN message_attachment_join maj ON maj.attachment_id = a.ROWID
+ 					WHERE maj.message_id = m.ROWID LIMIT 1),
+ 				   ''
+-			   ) as attach_type
++			   ) as attach_type,
++			   COALESCE(h.id, '')
+ 		FROM message m
+ 		JOIN chat_message_join cmj ON cmj.message_id = m.ROWID
+-		WHERE cmj.chat_id = ?
++		LEFT JOIN handle h ON h.ROWID = m.handle_id
++		WHERE cmj.chat_id = ? AND m.item_type = 0
+ 		ORDER BY m.date DESC
+ 		LIMIT ?
+ 	`
+@@ -240,6 +257,7 @@ func (db *DB) FetchMessages(chatID, limit int) ([]Message, error) {
+ 		rtype    int
+ 		isFromMe bool
+ 		targetGUID string
++		sender   string
+ 	}
+ 
+ 	for rows.Next() {
+@@ -252,7 +270,7 @@ func (db *DB) FetchMessages(chatID, limit int) ([]Message, error) {
+ 		var assocGUID sql.NullString
+ 
+ 		if err := rows.Scan(&msg.ID, &msg.GUID, &text, &attrBody, &isFromMe, &appleDate,
+-			&hasAttach, &assocType, &assocGUID, &attachType); err != nil {
++			&hasAttach, &assocType, &assocGUID, &attachType, &msg.Sender); err != nil {
+ 			continue
+ 		}
+ 
+@@ -279,7 +297,8 @@ func (db *DB) FetchMessages(chatID, limit int) ([]Message, error) {
+ 					rtype      int
+ 					isFromMe   bool
+ 					targetGUID string
+-				}{assocType, msg.IsFromMe, guid})
++					sender     string
++				}{assocType, msg.IsFromMe, guid, msg.Sender})
+ 			}
+ 			if db.lastSeen < msg.ID {
+ 				db.lastSeen = msg.ID
+@@ -317,6 +336,7 @@ func (db *DB) FetchMessages(chatID, limit int) ([]Message, error) {
+ 			allMsgs[idx].Reactions = append(allMsgs[idx].Reactions, Reaction{
+ 				Type:     r.rtype,
+ 				IsFromMe: r.isFromMe,
++				Sender:   r.sender,
+ 			})
+ 		}
+ 	}
+@@ -338,12 +358,12 @@ func (db *DB) PollNewMessages() (map[int][]Message, error) {
+ 					JOIN message_attachment_join maj ON maj.attachment_id = a.ROWID
+ 					WHERE maj.message_id = m.ROWID LIMIT 1),
+ 				   ''
+-			   ) as attach_type
++			   ) as attach_type,
++			   COALESCE(h.id, '')
+ 		FROM message m
+ 		JOIN chat_message_join cmj ON cmj.message_id = m.ROWID
+-		JOIN chat c ON c.ROWID = cmj.chat_id
+-		WHERE m.ROWID > ?
+-		AND (c.room_name IS NULL OR c.room_name = '')
++		LEFT JOIN handle h ON h.ROWID = m.handle_id
++		WHERE m.ROWID > ? AND m.item_type = 0
+ 		ORDER BY m.date ASC
+ 	`
+ 
+@@ -363,7 +383,7 @@ func (db *DB) PollNewMessages() (map[int][]Message, error) {
+ 		var attachType string
+ 
+ 		if err := rows.Scan(&msg.ID, &text, &attrBody, &isFromMe, &appleDate,
+-			&hasAttach, &assocType, &chatID, &attachType); err != nil {
++			&hasAttach, &assocType, &chatID, &attachType, &msg.Sender); err != nil {
+ 			continue
+ 		}
+ 
+diff --git a/demo.go b/demo.go
+index 1936c4c..695766e 100644
+--- a/demo.go
++++ b/demo.go
+@@ -166,6 +166,7 @@ func seedDemoDB(conn *sql.DB) error {
+ 	schema := `
+ 		CREATE TABLE chat (
+ 			ROWID INTEGER PRIMARY KEY,
++			guid TEXT,
+ 			chat_identifier TEXT,
+ 			display_name TEXT,
+ 			service_name TEXT,
+@@ -182,7 +183,17 @@ func seedDemoDB(conn *sql.DB) error {
+ 			associated_message_type INTEGER DEFAULT 0,
+ 			associated_message_guid TEXT,
+ 			is_read INTEGER DEFAULT 1,
+-			date_read INTEGER DEFAULT 0
++			date_read INTEGER DEFAULT 0,
++			item_type INTEGER DEFAULT 0,
++			handle_id INTEGER DEFAULT 0
++		);
++		CREATE TABLE handle (
++			ROWID INTEGER PRIMARY KEY,
++			id TEXT
++		);
++		CREATE TABLE chat_handle_join (
++			chat_id INTEGER,
++			handle_id INTEGER
+ 		);
+ 		CREATE TABLE chat_message_join (
+ 			chat_id INTEGER,
+@@ -209,9 +220,9 @@ func seedDemoDB(conn *sql.DB) error {
+ 		phone := demoPhone(i)
+ 
+ 		if _, err := conn.Exec(
+-			`INSERT INTO chat (ROWID, chat_identifier, display_name, service_name, room_name)
+-			 VALUES (?, ?, ?, 'iMessage', '')`,
+-			chatID, phone, name,
++			`INSERT INTO chat (ROWID, guid, chat_identifier, display_name, service_name, room_name)
++			 VALUES (?, ?, ?, ?, 'iMessage', '')`,
++			chatID, "iMessage;-;"+phone, phone, name,
+ 		); err != nil {
+ 			return fmt.Errorf("insert chat %s: %w", name, err)
+ 		}
+diff --git a/main.go b/main.go
+index 6f19365..6c44a5d 100644
+--- a/main.go
++++ b/main.go
+@@ -9,6 +9,7 @@ import (
+ 	"sync"
+ 
+ 	tea "github.com/charmbracelet/bubbletea"
++	"github.com/jdubba1/imsg-tui/ui"
+ )
+ 
+ type UserConfig struct {
+@@ -60,7 +61,33 @@ func loadUserConfig() UserConfig {
+ 	return uc
+ }
+ 
++// saveFavorites updates only the favorites in config.json.
++func saveFavorites(favs []string) error {
++	home, err := os.UserHomeDir()
++	if err != nil {
++		return err
++	}
++	path := filepath.Join(home, ".config", "imsg-tui", "config.json")
++	cfg := make(map[string]any)
++	if data, err := os.ReadFile(path); err == nil {
++		if err := json.Unmarshal(data, &cfg); err != nil {
++			return err
++		}
++	}
++	if favs == nil {
++		favs = []string{}
++	}
++	cfg["favorites"] = favs
++	data, err := json.MarshalIndent(cfg, "", "  ")
++	if err != nil {
++		return err
++	}
++	return os.WriteFile(path, append(data, '\n'), 0600)
++}
++
+ func main() {
++	ui.LoadTheme()
++
+ 	// Check for --demo flag
+ 	demo := false
+ 	var args []string
+diff --git a/model.go b/model.go
+index 79a1723..d272382 100644
+--- a/model.go
++++ b/model.go
+@@ -108,15 +108,7 @@ func NewModel(db *DB, contacts *ContactStore, config Config) Model {
+ 	input := ui.NewInput()
+ 	input.TextInput.Placeholder = config.Placeholder
+ 
+-	// Apply custom colors
+-	if config.SentColor != "" {
+-		ui.SentPrefix = ui.SentPrefix.Foreground(lipgloss.Color(config.SentColor))
+-		ui.SentText = ui.SentText.Foreground(lipgloss.Color(config.SentColor))
+-	}
+-	if config.RecvColor != "" {
+-		ui.RecvPrefix = ui.RecvPrefix.Foreground(lipgloss.Color(config.RecvColor))
+-		ui.RecvText = ui.RecvText.Foreground(lipgloss.Color(config.RecvColor))
+-	}
++	applyCustomColors(config)
+ 
+ 	cl := ui.NewChatList()
+ 	cl.SidebarWidth = config.SidebarWidth
+@@ -130,12 +122,18 @@ func NewModel(db *DB, contacts *ContactStore, config Config) Model {
+ 		contacts:     contacts,
+ 		config:       config,
+ 		focus:        focusChatList,
+-		filter:       filterFavorites,
++		filter:       filterAll,
+ 		showHelp:     config.ShowHelp,
+ 		sidebarWidth: config.SidebarWidth,
+ 		unread:       make(map[int]bool),
+ 		drafts:       make(map[int]string),
+ 	}
++	if len(config.Favorites) > 0 {
++		m.filter = filterFavorites
++	} else { // nothing starred yet: open on recent chats
++		m.chatList.Title = "Recent"
++		m.setSidebarWidth(config.SidebarWidth + 8)
++	}
+ 	return m
+ }
+ 
+@@ -257,7 +255,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+ 				m.input.Reset()
+ 				delete(m.drafts, m.activeChatID)
+ 				chatIdx := m.chatList.Items[m.chatList.Selected].Index
+-				recipient := m.chats[chatIdx].ChatIdentifier
++				recipient, group := sendTarget(m.chats[chatIdx])
+ 				if m.config.Demo {
+ 					chatID := m.activeChatID
+ 					db := m.db
+@@ -267,7 +265,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+ 					}
+ 				}
+ 				return m, func() tea.Msg {
+-					err := SendMessage(recipient, text)
++					err := SendMessage(recipient, group, text)
+ 					return sendResultMsg{err: err}
+ 				}
+ 			}
+@@ -276,6 +274,27 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+ 				m.showHelp = !m.showHelp
+ 				return m, nil
+ 			}
++		case "f":
++			if m.focus == focusChatList && m.chatList.Cursor < len(m.chatList.Items) {
++				name := m.chatList.Items[m.chatList.Cursor].Name
++				added := m.toggleFavorite(name)
++				if m.config.Demo {
++					m.setStatus("demo: not saved")
++				} else if err := saveFavorites(m.config.Favorites); err != nil {
++					m.setStatus("couldn't save favorites: " + err.Error())
++				} else if added {
++					m.setStatus("★ " + name)
++				} else {
++					m.setStatus("removed " + name)
++				}
++				if m.filter == filterFavorites {
++					m.chatList.Items = m.chatsToItems()
++					if m.chatList.Cursor >= len(m.chatList.Items) && m.chatList.Cursor > 0 {
++						m.chatList.Cursor--
++					}
++				}
++				return m, tea.Tick(5*time.Second+100*time.Millisecond, func(time.Time) tea.Msg { return clearStatusMsg{} })
++			}
+ 		case "1":
+ 			if m.focus == focusChatList {
+ 				m.filter = filterFavorites
+@@ -299,7 +318,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+ 		case "3":
+ 			if m.focus == focusChatList {
+ 				m.filter = filterAll
+-				m.chatList.Title = "All"
++				m.chatList.Title = "Recent"
+ 				m.setSidebarWidth(m.config.SidebarWidth + 8)
+ 				m.chatList.Items = m.chatsToItems()
+ 				m.chatList.Cursor = 0
+@@ -403,6 +422,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+ 		}
+ 
+ 	case pollTickMsg:
++		if ui.ThemeChanged() { // recolor while open
++			ui.LoadTheme()
++			applyCustomColors(m.config)
++		}
+ 		m.pollDot = true
+ 		cmds = append(cmds, m.pollTick())
+ 		cmds = append(cmds, m.pollNewMessages())
+@@ -464,7 +487,7 @@ func (m Model) View() string {
+ 	if m.statusMsg != "" {
+ 		m.messageView.HelpText_ = m.statusMsg
+ 	} else if m.showHelp {
+-		m.messageView.HelpText_ = dot + " ↑↓←→  1/2/3  h  q"
++		m.messageView.HelpText_ = dot + " 1 favorites  2 contacts  3 recent  f star  esc list  q quit"
+ 	} else {
+ 		m.messageView.HelpText_ = dot
+ 	}
+@@ -557,10 +580,7 @@ func (m *Model) openChat(idx int) tea.Cmd {
+ 
+ 	chatIdx := m.chatList.Items[idx].Index
+ 	chat := m.chats[chatIdx]
+-	name := chat.DisplayName
+-	if name == "" {
+-		name = m.contacts.Resolve(chat.ChatIdentifier)
+-	}
++	name := m.chatName(chat)
+ 
+ 	// Save draft from current chat before switching
+ 	if m.activeChatID != 0 {
+@@ -633,13 +653,25 @@ func (m *Model) sendMessage() tea.Cmd {
+ 		return nil
+ 	}
+ 	chatIdx := m.chatList.Items[m.chatList.Selected].Index
+-	recipient := m.chats[chatIdx].ChatIdentifier
++	recipient, group := sendTarget(m.chats[chatIdx])
+ 	return func() tea.Msg {
+-		err := SendMessage(recipient, text)
++		err := SendMessage(recipient, group, text)
+ 		return sendResultMsg{err: err}
+ 	}
+ }
+ 
++// applyCustomColors puts sent_color and recv_color from config.json on top of the theme.
++func applyCustomColors(config Config) {
++	if config.SentColor != "" {
++		ui.SentPrefix = ui.SentPrefix.Foreground(lipgloss.Color(config.SentColor))
++		ui.SentText = ui.SentText.Foreground(lipgloss.Color(config.SentColor))
++	}
++	if config.RecvColor != "" {
++		ui.RecvPrefix = ui.RecvPrefix.Foreground(lipgloss.Color(config.RecvColor))
++		ui.RecvText = ui.RecvText.Foreground(lipgloss.Color(config.RecvColor))
++	}
++}
++
+ func (m *Model) pollTick() tea.Cmd {
+ 	return tea.Tick(m.config.PollInterval, func(t time.Time) tea.Msg {
+ 		return pollTickMsg(t)
+@@ -671,18 +703,51 @@ func (m *Model) setStatus(msg string) {
+ 	m.statusClear = time.Now().Add(5 * time.Second)
+ }
+ 
++// chatName is the group's own name, else its members, else the person.
++func (m *Model) chatName(c Chat) string {
++	if c.IsGroup {
++		if c.DisplayName != "" {
++			return c.DisplayName
++		}
++		if len(c.Members) > 0 {
++			return m.contacts.GroupName(c.Members)
++		}
++		return "Group"
++	}
++	if m.contacts.IsKnown(c.ChatIdentifier) || c.DisplayName == "" {
++		return m.contacts.Resolve(c.ChatIdentifier)
++	}
++	return c.DisplayName
++}
++
++func sendTarget(c Chat) (recipient, groupGUID string) {
++	if c.IsGroup {
++		return "", c.GUID
++	}
++	return c.ChatIdentifier, ""
++}
++
++func (m *Model) activeChat() (Chat, bool) {
++	for _, c := range m.chats {
++		if c.ID == m.activeChatID {
++			return c, true
++		}
++	}
++	return Chat{}, false
++}
++
+ func (m *Model) chatsToItems() []ui.ChatItem {
+ 	var items []ui.ChatItem
+ 	seen := make(map[string]bool) // dedupe by resolved name
+ 
+ 	for i, c := range m.chats {
+-		name := c.DisplayName
+-		if name == "" {
+-			name = m.contacts.Resolve(c.ChatIdentifier)
+-		}
++		name := m.chatName(c)
+ 
+ 		// Deduplicate: chats are sorted by recency, so first wins
+ 		lowerName := strings.ToLower(name)
++		if c.IsGroup { // different groups can share a name
++			lowerName = c.GUID
++		}
+ 		if seen[lowerName] {
+ 			continue
+ 		}
+@@ -691,7 +756,7 @@ func (m *Model) chatsToItems() []ui.ChatItem {
+ 		// Apply filter
+ 		switch m.filter {
+ 		case filterFavorites:
+-			if c.IsGroup || !m.isFavorite(name) {
++			if !m.isFavorite(name) {
+ 				continue
+ 			}
+ 		case filterContacts:
+@@ -714,6 +779,21 @@ func (m *Model) chatsToItems() []ui.ChatItem {
+ 	return items
+ }
+ 
++func (m *Model) toggleFavorite(name string) (added bool) {
++	var kept []string
++	for _, f := range m.config.Favorites {
++		if !strings.EqualFold(f, name) {
++			kept = append(kept, f)
++		}
++	}
++	added = len(kept) == len(m.config.Favorites)
++	if added {
++		kept = append(kept, name)
++	}
++	m.config.Favorites = kept
++	return added
++}
++
+ func (m *Model) isFavorite(name string) bool {
+ 	lower := strings.ToLower(name)
+ 	for _, fav := range m.config.Favorites {
+@@ -726,19 +806,27 @@ func (m *Model) isFavorite(name string) bool {
+ 
+ func (m *Model) messagesToItems(msgs []Message) []ui.MessageItem {
+ 	items := make([]ui.MessageItem, len(msgs))
++	chat, _ := m.activeChat()
+ 	for i, msg := range msgs {
+ 		var reactions []ui.ReactionItem
+ 		for _, r := range msg.Reactions {
+ 			who := m.messageView.ChatName
+ 			if r.IsFromMe {
+ 				who = "You"
++			} else if chat.IsGroup && r.Sender != "" {
++				who = m.contacts.Resolve(r.Sender)
+ 			}
+ 			reactions = append(reactions, ui.ReactionItem{
+ 				Verb: reactionVerb(r.Type),
+ 				Who:  who,
+ 			})
+ 		}
++		sender := ""
++		if chat.IsGroup && !msg.IsFromMe && msg.Sender != "" {
++			sender = m.contacts.Resolve(msg.Sender)
++		}
+ 		items[i] = ui.MessageItem{
++			Sender:     sender,
+ 			Text:       msg.Text,
+ 			IsFromMe:   msg.IsFromMe,
+ 			Timestamp:  msg.Timestamp,
+diff --git a/send.go b/send.go
+index 2dca254..6256bc7 100644
+--- a/send.go
++++ b/send.go
+@@ -6,7 +6,8 @@ import (
+ 	"strings"
+ )
+ 
+-func SendMessage(recipient, text string) error {
++// SendMessage sends to one person, or to a group when groupGUID is set.
++func SendMessage(recipient, groupGUID, text string) error {
+ 	if strings.TrimSpace(text) == "" {
+ 		return fmt.Errorf("empty message")
+ 	}
+@@ -29,6 +30,14 @@ func SendMessage(recipient, text string) error {
+ 		end tell
+ 	`, service, escapeAS(recipient), escapeAS(text))
+ 
++	if groupGUID != "" {
++		script = fmt.Sprintf(`
++			tell application "Messages"
++				send "%s" to chat id "%s"
++			end tell
++		`, escapeAS(text), escapeAS(groupGUID))
++	}
++
+ 	cmd := exec.Command("osascript", "-e", script)
+ 	output, err := cmd.CombinedOutput()
+ 	if err != nil {
+diff --git a/ui/messageview.go b/ui/messageview.go
+index 397ad40..f72e184 100644
+--- a/ui/messageview.go
++++ b/ui/messageview.go
+@@ -20,6 +20,7 @@ type MessageItem struct {
+ 	HasAttach  bool
+ 	AttachType string
+ 	Sending    bool
++	Sender     string // set in group chats
+ 	Reactions  []ReactionItem
+ }
+ 
+@@ -67,7 +68,7 @@ func (m MessageViewModel) View() string {
+ 
+ 	// Build message lines
+ 	var lines []string
+-	var lastDate string
++	var lastDate, lastSender string
+ 
+ 	for _, msg := range m.Messages {
+ 		// Date separator
+@@ -78,6 +79,14 @@ func (m MessageViewModel) View() string {
+ 			lines = append(lines, DateSeparator.Render(dateStr+" ───"))
+ 		}
+ 
++		// In groups, say who is talking when it changes
++		if msg.Sender != lastSender {
++			if msg.Sender != "" {
++				lines = append(lines, strings.Repeat(" ", 8)+SenderName.Render(msg.Sender))
++			}
++			lastSender = msg.Sender
++		}
++
+ 		timeStr := msg.Timestamp.Format("3:04pm")
+ 
+ 		var content string
+diff --git a/ui/styles.go b/ui/styles.go
+index 56244b8..bfdde89 100644
+--- a/ui/styles.go
++++ b/ui/styles.go
+@@ -2,20 +2,20 @@ package ui
+ 
+ import "github.com/charmbracelet/lipgloss"
+ 
+-// Colors matched to Kintsugi Dark theme
++// Catppuccin Mocha
+ var (
+ 	// From theme palette
+-	Fg        = lipgloss.Color("#cacac2") // foreground
+-	FgBright  = lipgloss.Color("#dddddd") // bright foreground
+-	Dim       = lipgloss.Color("#75715e") // muted/comment
+-	Red       = lipgloss.Color("#b38f8f") // palette 1
+-	Blue      = lipgloss.Color("#6c7a8a") // palette 4
+-	Orange    = lipgloss.Color("#ebcb8b") // yellow/gold accent
+-	Purple    = lipgloss.Color("#b3a3d3") // palette 5
+-	Pink      = lipgloss.Color("#d3a3d3") // bright magenta
+-	Green     = lipgloss.Color("#a3be8c") // palette 2
+-	Selection = lipgloss.Color("#393b31") // selection background
+-	Gold      = lipgloss.Color("#dbad49") // kintsugi gold accent
++	Fg        = lipgloss.Color("#cdd6f4") // foreground
++	FgBright  = lipgloss.Color("#cdd6f4") // bright foreground
++	Dim       = lipgloss.Color("#7f849c") // muted/comment
++	Red       = lipgloss.Color("#f38ba8") // palette 1
++	Blue      = lipgloss.Color("#89b4fa") // palette 4
++	Orange    = lipgloss.Color("#f9e2af") // yellow/gold accent
++	Purple    = lipgloss.Color("#cba6f7") // palette 5
++	Pink      = lipgloss.Color("#f5c2e7") // bright magenta
++	Green     = lipgloss.Color("#a6e3a1") // palette 2
++	Selection = lipgloss.Color("#313244") // selection background
++	Gold      = lipgloss.Color("#cba6f7") // mauve accent
+ 
+ 	ChatListWidth = 22
+ 
+@@ -24,7 +24,7 @@ var (
+ 			Width(ChatListWidth).
+ 			BorderRight(true).
+ 			BorderStyle(lipgloss.NormalBorder()).
+-			BorderForeground(lipgloss.Color("#2a2a28"))
++			BorderForeground(lipgloss.Color("#45475a"))
+ 
+ 	ChatItemNormal = lipgloss.NewStyle().
+ 			PaddingLeft(1).
+@@ -43,7 +43,7 @@ var (
+ 			Bold(true)
+ 
+ 	SentText = lipgloss.NewStyle().
+-			Foreground(lipgloss.Color("#8fa3b3"))
++			Foreground(lipgloss.Color("#94e2d5"))
+ 
+ 	RecvPrefix = lipgloss.NewStyle().
+ 			Foreground(FgBright).
+@@ -52,6 +52,11 @@ var (
+ 	RecvText = lipgloss.NewStyle().
+ 			Foreground(FgBright)
+ 
++	// Who is talking, in group chats
++	SenderName = lipgloss.NewStyle().
++			Foreground(Blue).
++			Bold(true)
++
+ 	ReactionText = lipgloss.NewStyle().
+ 			Foreground(Dim).
+ 			Italic(true)
+@@ -70,7 +75,7 @@ var (
+ 	InputBar = lipgloss.NewStyle().
+ 			BorderTop(true).
+ 			BorderStyle(lipgloss.NormalBorder()).
+-			BorderForeground(lipgloss.Color("#2a2a28")).
++			BorderForeground(lipgloss.Color("#45475a")).
+ 			PaddingLeft(1)
+ 
+ 	// Status
+@@ -89,7 +94,7 @@ var (
+ 		PaddingLeft(1).
+ 		BorderBottom(true).
+ 		BorderStyle(lipgloss.NormalBorder()).
+-		BorderForeground(lipgloss.Color("#2a2a28"))
++		BorderForeground(lipgloss.Color("#45475a"))
+ 
+ 	HelpText = lipgloss.NewStyle().
+ 			Foreground(Dim).
+diff --git a/ui/theme.go b/ui/theme.go
+new file mode 100644
+index 0000000..3f31bb8
+--- /dev/null
++++ b/ui/theme.go
+@@ -0,0 +1,73 @@
++package ui
++
++import (
++	"encoding/json"
++	"os"
++	"path/filepath"
++
++	"github.com/charmbracelet/lipgloss"
++)
++
++var loaded os.FileInfo
++
++// ThemeChanged reports whether the theme file changed since it was last loaded.
++func ThemeChanged() bool {
++	home, err := os.UserHomeDir()
++	if err != nil {
++		return false
++	}
++	now, err := os.Stat(filepath.Join(home, ".config", "theme", "current.json"))
++	return err == nil && (loaded == nil || !now.ModTime().Equal(loaded.ModTime()))
++}
++
++// LoadTheme recolors everything from ~/.config/theme/current.json.
++// Without that file the Mocha defaults in styles.go stay.
++func LoadTheme() {
++	home, err := os.UserHomeDir()
++	if err != nil {
++		return
++	}
++	path := filepath.Join(home, ".config", "theme", "current.json")
++	loaded, _ = os.Stat(path)
++	data, err := os.ReadFile(path)
++	if err != nil {
++		return
++	}
++	var theme struct {
++		Colors map[string]string `json:"colors"`
++	}
++	if json.Unmarshal(data, &theme) != nil {
++		return
++	}
++	for _, name := range []string{"text", "overlay1", "red", "blue", "yellow", "mauve", "pink",
++		"green", "surface0", "surface1", "teal"} {
++		if theme.Colors[name] == "" {
++			return
++		}
++	}
++	c := func(name string) lipgloss.Color { return lipgloss.Color(theme.Colors[name]) }
++
++	Fg, FgBright, Dim = c("text"), c("text"), c("overlay1")
++	Red, Blue, Orange, Purple = c("red"), c("blue"), c("yellow"), c("mauve")
++	Pink, Green, Selection, Gold = c("pink"), c("green"), c("surface0"), c("mauve")
++
++	line := c("surface1")
++	ChatListPane = ChatListPane.BorderForeground(line)
++	InputBar = InputBar.BorderForeground(line)
++	Header = Header.BorderForeground(line).Foreground(FgBright)
++	ChatItemSelected = ChatItemSelected.Background(Selection).Foreground(FgBright)
++	SentPrefix = SentPrefix.Foreground(Gold)
++	SentText = SentText.Foreground(c("teal"))
++	RecvPrefix = RecvPrefix.Foreground(FgBright)
++	RecvText = RecvText.Foreground(FgBright)
++	SenderName = SenderName.Foreground(Blue)
++	ReactionText = ReactionText.Foreground(Dim)
++	MessageTimestamp = MessageTimestamp.Foreground(Dim)
++	DateSeparator = DateSeparator.Foreground(Gold)
++	SendingIndicator = SendingIndicator.Foreground(Orange)
++	StatusLine = StatusLine.Foreground(Dim)
++	ErrorStatus = ErrorStatus.Foreground(Red)
++	HelpText = HelpText.Foreground(Dim)
++	UnreadDot = UnreadDot.Foreground(Gold)
++	PollDot = lipgloss.NewStyle().Foreground(Dim).Render("·")
++}

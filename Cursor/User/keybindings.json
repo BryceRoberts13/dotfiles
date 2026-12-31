@@ -5,11 +5,6 @@
         "command": "-workbench.action.quit"
     },
     {
-        "key": "cmd+q",
-        "command": "workbench.action.hide",
-        "when": "isMac"
-    },
-    {
         "key": "cmd+shift+q",
         "command": "workbench.action.quit",
         "when": "isMac"

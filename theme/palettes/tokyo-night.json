@@ -1,0 +1,42 @@
+{
+  "label": "Tokyo Night",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#c0caf5",
+    "flamingo": "#e6b3c0",
+    "pink": "#f0a3d0",
+    "mauve": "#bb9af7",
+    "red": "#f7768e",
+    "maroon": "#e88399",
+    "peach": "#ff9e64",
+    "yellow": "#e0af68",
+    "green": "#9ece6a",
+    "teal": "#73daca",
+    "sky": "#7dcfff",
+    "sapphire": "#2ac3de",
+    "blue": "#7aa2f7",
+    "lavender": "#b4c0f5",
+    "text": "#c0caf5",
+    "subtext1": "#a9b1d6",
+    "subtext0": "#9aa5ce",
+    "overlay2": "#828bb8",
+    "overlay1": "#6b75a0",
+    "overlay0": "#565f89",
+    "surface2": "#414868",
+    "surface1": "#343a55",
+    "surface0": "#292e42",
+    "base": "#1a1b26",
+    "mantle": "#16161e",
+    "crust": "#101014"
+  }
+}

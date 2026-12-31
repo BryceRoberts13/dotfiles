@@ -2,7 +2,7 @@
   // =====================================================================
   //  WORKBENCH / UI
   // =====================================================================
-  "workbench.colorTheme": "Catppuccin Macchiato",
+  "workbench.colorTheme": "Catppuccin Mocha",
   "workbench.iconTheme": "vscode-icons",
   "workbench.activityBar.orientation": "horizontal",
   "workbench.panel.defaultLocation": "bottom",

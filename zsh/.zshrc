@@ -1,3 +1,6 @@
+# Live animated 3D ASCII header for fresh Ghostty shells (runs before p10k instant prompt)
+[[ -f "$HOME/.config/ghostty/carve.zsh" ]] && source "$HOME/.config/ghostty/carve.zsh" && _ghostty_carve_first
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -92,3 +95,6 @@ export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
 # Added by Antigravity IDE
 export PATH="/Users/bryceroberts/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# Start live Ghostty header animation (stops cleanly on first command / resize / Ctrl-L)
+(( $+functions[_ghostty_carve_init] )) && _ghostty_carve_init

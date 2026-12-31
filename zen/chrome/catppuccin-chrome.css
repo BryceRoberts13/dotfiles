@@ -1,0 +1,130 @@
+/* Catppuccin Mauve (colors from colors.css) userChrome.css*/
+
+@media all {
+  :root {
+    --zen-colors-primary: var(--ctp-surface0) !important;
+    --zen-primary-color: var(--ctp-mauve) !important;
+    --zen-colors-secondary: var(--ctp-surface0) !important;
+    --zen-colors-tertiary: var(--ctp-mantle) !important;
+    --zen-colors-border: var(--ctp-mauve) !important;
+    --toolbarbutton-icon-fill: var(--ctp-mauve) !important;
+    --lwt-text-color: var(--ctp-text) !important;
+    --toolbar-field-color: var(--ctp-text) !important;
+    --tab-selected-textcolor: color-mix(in srgb, var(--ctp-mauve) 40%, var(--ctp-lavender)) !important;
+    --toolbar-field-focus-color: var(--ctp-text) !important;
+    --toolbar-color: var(--ctp-text) !important;
+    --newtab-text-primary-color: var(--ctp-text) !important;
+    --arrowpanel-color: var(--ctp-text) !important;
+    --arrowpanel-background: var(--ctp-base) !important;
+    --sidebar-text-color: var(--ctp-text) !important;
+    --lwt-sidebar-text-color: var(--ctp-text) !important;
+    --lwt-sidebar-background-color: var(--ctp-crust) !important;
+    --toolbar-bgcolor: var(--ctp-surface0) !important;
+    --newtab-background-color: var(--ctp-base) !important;
+    --zen-themed-toolbar-bg: var(--ctp-mantle) !important;
+    --zen-main-browser-background: var(--ctp-mantle) !important;
+    --toolbox-bgcolor-inactive: var(--ctp-mantle) !important;
+  }
+
+  #permissions-granted-icon {
+    color: var(--ctp-mantle) !important;
+  }
+
+  .sidebar-placesTree {
+    background-color: var(--ctp-base) !important;
+  }
+
+  #zen-workspaces-button {
+    background-color: var(--ctp-base) !important;
+  }
+
+  #TabsToolbar {
+    background-color: var(--ctp-mantle) !important;
+  }
+
+  .urlbar-background {
+    background-color: var(--ctp-base) !important;
+  }
+
+  .content-shortcuts {
+    background-color: var(--ctp-base) !important;
+    border-color: var(--ctp-mauve) !important;
+  }
+
+  .urlbarView-url {
+    color: var(--ctp-mauve) !important;
+  }
+
+  #zenEditBookmarkPanelFaviconContainer {
+    background: var(--ctp-crust) !important;
+  }
+
+  #zen-media-controls-toolbar {
+    & #zen-media-progress-bar {
+      &::-moz-range-track {
+        background: var(--ctp-surface0) !important;
+      }
+    }
+  }
+
+  toolbar .toolbarbutton-1 {
+    &:not([disabled]) {
+      &:is([open], [checked])
+        > :is(
+          .toolbarbutton-icon,
+          .toolbarbutton-text,
+          .toolbarbutton-badge-stack
+        ) {
+        fill: var(--ctp-crust);
+      }
+    }
+  }
+
+  .identity-color-blue {
+    --identity-tab-color: var(--ctp-blue) !important;
+    --identity-icon-color: var(--ctp-blue) !important;
+  }
+
+  .identity-color-turquoise {
+    --identity-tab-color: var(--ctp-teal) !important;
+    --identity-icon-color: var(--ctp-teal) !important;
+  }
+
+  .identity-color-green {
+    --identity-tab-color: var(--ctp-green) !important;
+    --identity-icon-color: var(--ctp-green) !important;
+  }
+
+  .identity-color-yellow {
+    --identity-tab-color: var(--ctp-yellow) !important;
+    --identity-icon-color: var(--ctp-yellow) !important;
+  }
+
+  .identity-color-orange {
+    --identity-tab-color: var(--ctp-peach) !important;
+    --identity-icon-color: var(--ctp-peach) !important;
+  }
+
+  .identity-color-red {
+    --identity-tab-color: var(--ctp-red) !important;
+    --identity-icon-color: var(--ctp-red) !important;
+  }
+
+  .identity-color-pink {
+    --identity-tab-color: var(--ctp-pink) !important;
+    --identity-icon-color: var(--ctp-pink) !important;
+  }
+
+  .identity-color-purple {
+    --identity-tab-color: var(--ctp-mauve) !important;
+    --identity-icon-color: var(--ctp-mauve) !important;
+  }
+
+  hbox#titlebar {
+    background-color: var(--ctp-mantle) !important;
+  }
+
+  #zen-appcontent-navbar-container {
+    background-color: var(--ctp-mantle) !important;
+  }
+}

@@ -1,0 +1,8 @@
+/* ---- my site: Garamond for titles, mono for everything else ---- */
+h1, h1 *,
+[data-testid="entityTitle"], [data-testid="entityTitle"] *,
+.Root__main-view h2, .Root__main-view h2 * {
+  font-family: var(--theme-text) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+}

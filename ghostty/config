@@ -1,11 +1,15 @@
-theme = coolnight
+# colors and font: set in ~/.config/theme/theme.conf
+config-file = ../theme/generated/ghostty.conf
 
-font-family = FiraCode Nerd Font Mono
-font-size = 17
-adjust-cell-height = 22%
+font-size = 18
 
-background-opacity = 1.00
-background-blur-radius = 20
+background-opacity = 0.80
+background-blur = 20
+
+window-padding-x = 14
+window-padding-y = 10
+window-padding-balance = true
+macos-titlebar-style = hidden
 
 # Tmux root binds C-0/C-9 (session switch) need CSI u; Ghostty ctrl+digit sends legacy bytes
 keybind = ctrl+digit_9=csi:57;5u

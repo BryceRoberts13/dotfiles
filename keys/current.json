@@ -1,0 +1,7 @@
+{
+  "SIDEBAR_LEFT": "cmd+opt+h",
+  "SIDEBAR_RIGHT": "cmd+opt+l",
+  "FOCUS_LEFT": "ctrl+h",
+  "FOCUS_RIGHT": "ctrl+l",
+  "TAB_SEARCH": "cmd+opt+k"
+}

@@ -1,0 +1,42 @@
+{
+  "label": "Dracula",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#f8f8f2",
+    "flamingo": "#ffb8d9",
+    "pink": "#ff79c6",
+    "mauve": "#bd93f9",
+    "red": "#ff5555",
+    "maroon": "#ff7a85",
+    "peach": "#ffb86c",
+    "yellow": "#f1fa8c",
+    "green": "#50fa7b",
+    "teal": "#7fe8d0",
+    "sky": "#8be9fd",
+    "sapphire": "#79cfee",
+    "blue": "#8fb4fa",
+    "lavender": "#d0b5fb",
+    "text": "#f8f8f2",
+    "subtext1": "#d4d6e4",
+    "subtext0": "#b6bbd4",
+    "overlay2": "#97a0c3",
+    "overlay1": "#7c88b3",
+    "overlay0": "#6272a4",
+    "surface2": "#565a73",
+    "surface1": "#44475a",
+    "surface0": "#343746",
+    "base": "#282a36",
+    "mantle": "#21222c",
+    "crust": "#191a21"
+  }
+}

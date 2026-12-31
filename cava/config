@@ -1,0 +1,19 @@
+# Music visualizer. Colors come from ~/.config/theme: run `theme apply` after changing it.
+[general]
+framerate = 60
+bar_width = 2
+bar_spacing = 1
+
+[input]
+method = coreaudio
+source = tap # listens to whatever the Mac is playing, no virtual audio device needed
+
+[output]
+channels = mono
+mono_option = average
+
+[color]
+theme = 'current'
+
+[smoothing]
+noise_reduction = 60

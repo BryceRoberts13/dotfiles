@@ -1,1 +1,26 @@
 onboarding = false
+
+# >>> theme (written by the `theme` command)
+[theme]
+name = "catppuccin"
+[theme.custom]
+accent = "#cba6f7"
+panel_bg = "#1e1e2e"
+sidebar_bg = "#1e1e2e"
+active_row_bg = "#313244"
+selection_bg = "#45475a"
+surface0 = "#313244"
+surface1 = "#45475a"
+surface_dim = "#181825"
+overlay0 = "#6c7086"
+overlay1 = "#7f849c"
+text = "#cdd6f4"
+subtext0 = "#a6adc8"
+mauve = "#cba6f7"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+red = "#f38ba8"
+blue = "#89b4fa"
+teal = "#94e2d5"
+peach = "#fab387"
+# <<< theme

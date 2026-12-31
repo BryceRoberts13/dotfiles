@@ -1,0 +1,681 @@
+#!/usr/bin/env python3
+"""One theme for everything. The setting lives in ~/.config/theme/theme.conf.
+
+  theme                 show the current theme
+  theme list            show the available themes
+  theme set <name>      change it and apply it everywhere ("macchiato" is enough)
+  theme apply           apply theme.conf again (after editing it by hand)
+  theme spotify         apply to Spotify now, even if it's playing (restarts it)
+
+  --files-only          only write files, don't touch running apps
+"""
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HOME = Path.home()
+CONFIG = HOME / ".config"
+ROOT = CONFIG / "theme"
+CONF = ROOT / "theme.conf"
+GEN = ROOT / "generated"
+SUPPORT = HOME / "Library/Application Support"
+BANNER = "Written by the `theme` command. Change the theme in ~/.config/theme/theme.conf"
+
+NEEDED = """rosewater flamingo pink mauve red maroon peach yellow green teal sky sapphire
+blue lavender text subtext1 subtext0 overlay2 overlay1 overlay0 surface2 surface1 surface0
+base mantle crust""".split()
+
+
+# ---- settings ---------------------------------------------------------------
+
+def read_conf():
+    conf = {}
+    for line in CONF.read_text().splitlines():
+        line = line.split("#")[0].strip()
+        if "=" in line:
+            key, value = line.split("=", 1)
+            conf[key.strip()] = value.strip().strip("\"'")
+    return conf
+
+
+def available():
+    return sorted(p.stem for p in (ROOT / "palettes").glob("*.json"))
+
+
+def find_theme(name):
+    names = available()
+    if name in names:
+        return name
+    hits = [n for n in names if n.endswith("-" + name.lower()) or n == name.lower()]
+    if len(hits) == 1:
+        return hits[0]
+    sys.exit(f"No theme called {name!r}. Available: {', '.join(names)}")
+
+
+def load(name):
+    theme = json.loads((ROOT / "palettes" / f"{name}.json").read_text())
+    missing = [c for c in NEEDED if not re.fullmatch(r"#[0-9a-f]{6}", theme["colors"].get(c, ""))]
+    if missing:
+        sys.exit(f"{name}.json is missing (or has a badly written) {', '.join(missing)}")
+    return {"name": name, **theme}
+
+
+# ---- helpers ----------------------------------------------------------------
+
+def write(path, text):
+    """Write only if it changed. Follows symlinks instead of replacing them."""
+    path = Path(path)
+    if path.exists() and path.read_text() == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return True
+
+
+def swap(path, pattern, value):
+    """Change one setting inside a file that belongs to you, leaving the rest alone."""
+    text = path.read_text()
+    new, n = re.subn(pattern, lambda m: m[1] + value + m[2], text, flags=re.M)
+    if n != 1:
+        raise RuntimeError(f"expected one theme line in {path}, found {n}")
+    write(path, new)
+
+
+def font(t, use):
+    """Fonts by use: mono, text (reading), or one app's own. Anything not set falls back to mono."""
+    return t["fonts"].get(use, t["fonts"]["mono"])
+
+
+def css_fonts(t, indent="  "):
+    """No fallbacks to a serif for text unless the theme has one."""
+    return (f'{indent}--theme-mono: "{font(t, "mono")}", ui-monospace, Menlo, monospace;\n'
+            f'{indent}--theme-text: "{font(t, "text")}", ' + ("Garamond, Georgia, serif;" if "text" in t["fonts"] else "monospace;"))
+
+
+def extras(t, app):
+    """Extra CSS a theme can carry for one app: extras/<name>/<app>.css"""
+    path = ROOT / "extras" / t.get("extras", t["name"]) / f"{app}.css"
+    return "\n" + path.read_text() if path.exists() else ""
+
+
+def recolor(t, c, text):
+    """Swap the Catppuccin colors in a theme file for this theme's, matching by nearest color."""
+    old = load(f"catppuccin-{t['catppuccin']}")["colors"]
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+
+    def swap_one(match):
+        if match[0] == "#000000":
+            return match[0]
+        spot = rgb(match[0])
+        name = min(old, key=lambda n: sum((a - b) ** 2 for a, b in zip(rgb(old[n]), spot)))
+        return c[name]
+    return re.sub(r"#[0-9a-fA-F]{6}", swap_one, text)
+
+
+def running(name):
+    return subprocess.run(["pgrep", "-x", name], capture_output=True).returncode == 0
+
+
+def quiet(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+
+
+def css_vars(c, prefix, indent="  "):
+    return "\n".join(f"{indent}--{prefix}-{n}: {c[n]};" for n in NEEDED)
+
+
+# ---- one function per app: write its files, then return a reload note --------
+
+def shared(t, c, live):
+    write(ROOT / "current.json", json.dumps(t, indent=2, ensure_ascii=False) + "\n")
+    lines = [f"# {BANNER}"] + [f"{n.upper()}={c[n][1:]}" for n in NEEDED]
+    write(GEN / "colors.sh", "\n".join(lines) + "\n")
+    return None
+
+
+def terminal_colors(t, c):
+    black, white, black2, white2 = ("surface1", "subtext1", "surface2", "subtext0") if t["dark"] \
+        else ("subtext1", "surface2", "subtext0", "surface1")
+    middle = [c[n] for n in ("red", "green", "yellow", "blue", "pink", "teal")]
+    return [c[black]] + middle + [c[white]], [c[black2]] + middle + [c[white2]]
+
+
+def ghostty(t, c, live):
+    normal, bright = terminal_colors(t, c)
+    lines = [f"# {BANNER}", f"background = {c['base']}", f"foreground = {c['text']}",
+             f"cursor-color = {c['rosewater']}", f"cursor-text = {c['base']}",
+             f"selection-background = {c['rosewater']}", f"selection-foreground = {c['base']}"]
+    lines += [f"palette = {i}={v}" for i, v in enumerate(normal + bright)]
+    if t.get("ghostty"):  # Ghostty ships this one
+        lines = [f"# {BANNER}", f"theme = {t['ghostty']}"]
+    lines.append(f"font-family = {font(t, 'ghostty')}")
+    write(GEN / "ghostty.conf", "\n".join(lines) + "\n")
+    if live:
+        for pid in quiet("pgrep", "-x", "ghostty").stdout.split():
+            os.kill(int(pid), signal.SIGUSR2)  # Ghostty's "reload config" signal
+    return "now"
+
+
+def alacritty(t, c, live):
+    names = "black red green yellow blue magenta cyan white".split()
+    normal, bright = terminal_colors(t, c)
+    out = [f"# {BANNER}", "[colors.primary]", f"background = '{c['base']}'", f"foreground = '{c['text']}'",
+           "[colors.cursor]", f"text = '{c['base']}'", f"cursor = '{c['rosewater']}'",
+           "[colors.selection]", f"text = '{c['base']}'", f"background = '{c['rosewater']}'"]
+    for title, values in (("normal", normal), ("bright", bright)):
+        out += [f"[colors.{title}]"] + [f"{n} = '{v}'" for n, v in zip(names, values)]
+    out += ["[font]", f"normal.family = '{font(t, 'alacritty')}'"]
+    write(GEN / "alacritty.toml", "\n".join(out) + "\n")
+    return "now"
+
+
+def tmux(t, c, live):
+    plugin = CONFIG / "tmux/plugins/catppuccin-tmux/catppuccin.tmux"
+    flavour = t["catppuccin"]
+    if t.get("custom") and plugin.exists():  # the plugin loads catppuccin-<flavour>.tmuxtheme from its own folder
+        flavour = "current"
+        roles = dict(bg="base", fg="text", cyan="sky", black="mantle", gray="surface0", magenta="mauve",
+                     pink="pink", red="red", green="green", yellow="yellow", blue="blue", orange="peach", black4="surface2")
+        write(plugin.parent / "catppuccin-current.tmuxtheme",
+              f"# {BANNER}\n" + "".join(f'thm_{k}="{c[v]}"\n' for k, v in roles.items()))
+    write(GEN / "tmux.conf", f"# {BANNER}\nset -g @catppuccin_flavour '{flavour}'\n")
+    binary = next((b for b in ("/opt/homebrew/bin/tmux", "/usr/local/bin/tmux") if Path(b).exists()), None)
+    if live and binary and plugin.exists() and quiet(binary, "list-sessions").returncode == 0:
+        quiet(binary, "source-file", str(GEN / "tmux.conf"))
+        quiet(binary, "run-shell", str(plugin))
+    return "now"
+
+
+def nvim(t, c, live):
+    return "next time you open it"  # reads current.json itself
+
+
+def messages(t, c, live):
+    return "now"  # both watch current.json themselves
+
+
+def btop(t, c, live):
+    def meter(name, a, b, z):
+        return [f'theme[{name}_start]="{c[a]}"', f'theme[{name}_mid]="{c[b]}"', f'theme[{name}_end]="{c[z]}"']
+    out = [f"# {BANNER}"] + [f'theme[{k}]="{c[v]}"' for k, v in {
+        "main_bg": "base", "main_fg": "text", "title": "text", "hi_fg": "blue",
+        "selected_bg": "surface1", "selected_fg": "blue", "inactive_fg": "overlay1",
+        "graph_text": "rosewater", "meter_bg": "surface1", "proc_misc": "rosewater",
+        "cpu_box": "mauve", "mem_box": "green", "net_box": "maroon", "proc_box": "blue",
+        "div_line": "overlay0"}.items()]
+    for m in (("temp", "green", "yellow", "red"), ("cpu", "teal", "sapphire", "lavender"),
+              ("free", "mauve", "lavender", "blue"), ("cached", "sapphire", "blue", "lavender"),
+              ("available", "peach", "maroon", "red"), ("used", "green", "teal", "sky"),
+              ("download", "peach", "maroon", "red"), ("upload", "green", "teal", "sky"),
+              ("process", "sapphire", "lavender", "mauve")):
+        out += meter(*m)
+    write(CONFIG / "btop/themes/current.theme", "\n".join(out) + "\n")
+    return "next time you open it"
+
+
+def cava(t, c, live):
+    """The music visualizer. Its bars fade from blue at the bottom to pink at the top."""
+    names = "sapphire blue lavender mauve mauve pink flamingo rosewater".split()
+    lines = [f"# {BANNER}", "[color]", "gradient = 1"]
+    lines += [f"gradient_color_{i} = '{c[n]}'" for i, n in enumerate(names, 1)]
+    write(CONFIG / "cava/themes/current", "\n".join(lines) + "\n")
+    if live and running("cava"):
+        quiet("pkill", "-USR2", "-x", "cava")  # cava's "reload colors" signal
+    return "now"
+
+
+def yazi(t, c, live):
+    """Yazi already uses the terminal's colors. This fixes its status bar, which is hard to read with them."""
+    out = [f"# {BANNER}", "[mgr]", f'cwd = {{ fg = "{c["teal"]}" }}', f'border_style = {{ fg = "{c["surface1"]}" }}', "", "[mode]"]
+    for mode, color in (("normal", "blue"), ("select", "green"), ("unset", "maroon")):
+        out += [f'{mode}_main = {{ fg = "{c["base"]}", bg = "{c[color]}", bold = true }}',
+                f'{mode}_alt = {{ fg = "{c[color]}", bg = "{c["surface0"]}" }}']
+    out += ["", "[indicator]", f'current = {{ fg = "{c["base"]}", bg = "{c["mauve"]}" }}',
+            f'parent = {{ fg = "{c["text"]}", bg = "{c["surface1"]}" }}', f'preview = {{ fg = "{c["text"]}", bg = "{c["surface1"]}" }}']
+    write(CONFIG / "yazi/theme.toml", "\n".join(out) + "\n")
+    return "next time you open it"
+
+
+def mactop(t, c, live):
+    write(CONFIG / "mactop/theme.json",
+          json.dumps({"background": c["base"], "foreground": c["text"]}, indent=2) + "\n")
+    saved = HOME / ".mactop/config.json"  # mactop's own memory of the color; it beats theme.json
+    if saved.exists():
+        data = json.loads(saved.read_text())
+        data.update(theme=c["text"], background=c["base"],
+                    custom_theme={"foreground": c["text"], "background": c["base"]})
+        write(saved, json.dumps(data, indent=2))
+    return "next time you open it"
+
+
+def herdr(t, c, live):
+    """Keeps its colors in one marked block at the end of herdr/config.toml."""
+    config = CONFIG / "herdr/config.toml"
+    start, end = "# >>> theme (written by the `theme` command)\n", "# <<< theme\n"
+    text = config.read_text() if config.exists() else ""
+    if start in text:
+        before, rest = text.split(start, 1)
+        text = before + rest.split(end, 1)[1]
+    if re.search(r"^\s*\[theme", text, flags=re.M):
+        raise RuntimeError("herdr/config.toml has its own [theme] section; remove it first")
+    roles = dict(accent="mauve", panel_bg="base", sidebar_bg="base", active_row_bg="surface0", selection_bg="surface1",
+                 surface0="surface0", surface1="surface1", surface_dim="mantle", overlay0="overlay0", overlay1="overlay1",
+                 text="text", subtext0="subtext0", mauve="mauve", green="green", yellow="yellow", red="red",
+                 blue="blue", teal="teal", peach="peach")
+    block = f'{start}[theme]\nname = "{"catppuccin" if t["dark"] else "catppuccin-latte"}"\n[theme.custom]\n'
+    block += "".join(f'{k} = "{c[v]}"\n' for k, v in roles.items()) + end
+    write(config, text.rstrip("\n") + "\n\n" + block)
+    if live and running("herdr"):
+        result = quiet(str(HOME / ".local/bin/herdr"), "server", "reload-config")
+        if result.returncode:
+            raise RuntimeError((result.stderr or result.stdout).strip()[-300:])
+    return "now"
+
+
+def browsers(t, c, live):
+    """A Chromium theme folder. You load it once by hand; see README."""
+    rgb = lambda n: [int(c[n][i:i + 2], 16) for i in (1, 3, 5)]
+    roles = dict(frame="base", frame_inactive="base", frame_incognito="mantle", frame_incognito_inactive="mantle",
+                 toolbar="surface0", toolbar_text="text", toolbar_button_icon="subtext1", bookmark_text="subtext1",
+                 tab_text="mauve", tab_background_text="subtext0", tab_background_text_inactive="overlay2",
+                 tab_background_text_incognito="subtext0", tab_background_text_incognito_inactive="overlay2",
+                 omnibox_background="base", omnibox_text="text", button_background="base",
+                 ntp_background="base", ntp_text="text", ntp_link="blue", ntp_header="surface1")
+    manifest = {"manifest_version": 3, "name": "My theme", "version": "1.0",
+                "description": "Written by the `theme` command", "theme": {"colors": {k: rgb(v) for k, v in roles.items()}}}
+    text = json.dumps(manifest, indent=2) + "\n"
+    failed = []
+    for app, folder in (("Helium", "helium"), ("Google Chrome", "chrome")):
+        folder = ROOT / "browser" / folder
+        built = folder / "Cached Theme.pak"  # the file the browser really reads when it starts
+        if write(folder / "manifest.json", text):
+            built.unlink(missing_ok=True)
+        binary = Path(f"/Applications/{app}.app/Contents/MacOS/{app}")
+        if live and binary.exists() and not built.exists() and not build_browser_theme(binary, folder):
+            failed.append(app)
+    if failed:
+        raise RuntimeError(f"couldn't build the colors for {', '.join(failed)}. Load the folder again by hand")
+    return "after you restart them"
+
+
+def build_browser_theme(binary, folder):
+    """Load the theme in a hidden throwaway browser, which leaves the finished color file in the folder."""
+    built = folder / "Cached Theme.pak"
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        read_end, write_end = os.pipe()  # our messages to the browser
+        out_read, out_write = os.pipe()  # its answers, which we don't need
+        browser = subprocess.Popen(
+            ["/bin/sh", "-c", f'exec "$@" 3<&{read_end} 4>&{out_write}', "sh", str(binary), "--headless=new",
+             f"--user-data-dir={profile}", "--remote-debugging-pipe", "--enable-unsafe-extension-debugging",
+             "--no-first-run", "--use-mock-keychain", "about:blank"],
+            pass_fds=(read_end, out_write), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        os.close(read_end), os.close(out_write)
+        try:
+            message = {"id": 1, "method": "Extensions.loadUnpacked", "params": {"path": str(folder)}}
+            os.write(write_end, json.dumps(message).encode() + b"\0")
+            size = -1
+            for _ in range(60):  # up to 15 seconds; done when the file stops growing
+                time.sleep(0.25)
+                now = built.stat().st_size if built.exists() else -1
+                if now > 0 and now == size:
+                    return True
+                size = now
+            return False
+        except BrokenPipeError:
+            return False
+        finally:
+            browser.terminate()
+            try:
+                browser.wait(5)
+            except subprocess.TimeoutExpired:
+                browser.kill()
+                browser.wait()
+            os.close(write_end), os.close(out_read)
+
+
+def bars(t, c, live):
+    if live and running("borders"):
+        quiet("borders", f"active_color=0xff{c['mauve'][1:]}", f"inactive_color=0xff{c['surface1'][1:]}")
+    if live and running("sketchybar"):
+        quiet("sketchybar", "--reload")
+    return "now"
+
+
+def omniwm(t, c, live):
+    """OmniWM's bar and its popouts. It watches both files and recolors itself."""
+    shell = CONFIG / "omniwm/shell"
+    if not shell.is_dir():
+        return "skipped"
+    roles = dict(background="base", surface="surface0", elevatedSurface="surface1", foreground="text",
+                 secondaryForeground="subtext1", mutedForeground="overlay2", border="surface1",
+                 accent="mauve", accentForeground="base", focus="mauve", shadow="crust", badge="red",
+                 success="green", warning="yellow", error="red", red="red", orange="peach", yellow="yellow",
+                 green="green", mint="green", teal="teal", cyan="sky", blue="blue", indigo="lavender",
+                 purple="mauve", pink="pink", brown="flamingo", gray="overlay1")
+    palette = "".join(f'    {role} = "{c[n]}",\n' for role, n in roles.items())
+    # the same palette twice, so the bar follows the theme whatever OmniWM's light/dark setting says
+    write(shell / "themes/my-theme.luau",
+          f"-- {BANNER}\nlocal palette = {{\n{palette}}}\nreturn {{ light = palette, dark = palette }}\n")
+    # like T3 Code: only themes with their own reading font change the font, the rest keep the Mac's
+    name = "nil"
+    if "text" in t["fonts"]:
+        name = f'"{font(t, "mono")}"'
+        # OmniWM only sees fonts in its own folder, and links don't count
+        for file in (HOME / "Library/Fonts").glob(font(t, "mono").replace(" ", "") + "-*.ttf"):
+            copy = shell / "fonts" / file.name
+            if file.stem.split("-")[1] in ("Regular", "Medium", "SemiBold") and not copy.exists():
+                copy.parent.mkdir(exist_ok=True)
+                copy.write_bytes(file.read_bytes())
+    write(shell / "lib/theme-font.luau", f"-- {BANNER}\nreturn {{ font = {name} }}\n")
+    return "now"
+
+
+def recolor_extension(t, c, folder):
+    """The extension only rebuilds its colors in an editor that's open, so do it here for closed ones."""
+    for path in (HOME / folder / "extensions").glob("catppuccin.catppuccin-vsc-[0-9]*/themes"):
+        for flavour in ("mocha", "latte"):  # the two that custom themes borrow
+            text = (ROOT / f"base/vscode-{flavour}.json").read_text()
+            if t.get("custom") and t["catppuccin"] == flavour:
+                text = recolor(t, c, text)
+            write(path / f"{flavour}.json", text)
+
+
+def editors(t, c, live):
+    for app, folder in (("Cursor", ".cursor"), ("Antigravity", ".antigravity"),
+                        ("Antigravity IDE", ".antigravity-ide"), ("Code", ".vscode")):
+        settings = SUPPORT / app / "User/settings.json"
+        if not settings.exists():
+            continue
+        swap(settings, r'^(\s*"workbench\.colorTheme"\s*:\s*")[^"]*(")', t["editors"])
+        for key, use in (("editor", "editor"), ("debug\\.console", "editor"), ("terminal\\.integrated", "editor-terminal")):
+            swap(settings, rf'^(\s*"{key}\.fontFamily"\s*:\s*")[^"]*(")', font(t, use))
+        # the Catppuccin extension accepts replacement colors; that's how custom themes get in
+        # (it leaves the built-in terminal alone, so that part is set separately)
+        text = re.sub(r'^\s*("catppuccin\.colorOverrides":|"workbench\.colorCustomizations": \{"\[Catppuccin ).*\n',
+                      "", settings.read_text(), flags=re.M)
+        if t.get("custom"):
+            lines = ['"catppuccin.colorOverrides": ' + json.dumps({t["catppuccin"]: c}) + ","]
+            if '"workbench.colorCustomizations"' not in text:  # never touch one you wrote yourself
+                names = "Black Red Green Yellow Blue Magenta Cyan White".split()
+                normal, bright = terminal_colors(t, c)
+                ansi = {f"terminal.ansi{n}": v for n, v in zip(names, normal)}
+                ansi |= {f"terminal.ansiBright{n}": v for n, v in zip(names, bright)}
+                lines.append('"workbench.colorCustomizations": ' + json.dumps({f"[{t['editors']}]": ansi}) + ",")
+            text = re.sub(r'^(\s*)("workbench\.colorTheme")',
+                          lambda m: "".join(f"{m[1]}{x}\n" for x in lines) + m[1] + m[2], text, flags=re.M)
+        write(settings, text)
+        name = "Visual Studio Code" if app == "Code" else app
+        if subprocess.run(["pgrep", "-f", f"/{name}.app/Contents/MacOS/"], capture_output=True).returncode:
+            recolor_extension(t, c, folder)
+    return "now"
+
+
+def zed(t, c, live):
+    settings = CONFIG / "zed/settings.json"
+    name = t["editors"]
+    if t.get("custom"):  # Zed picks up any theme file in zed/themes
+        source = json.loads((SUPPORT / "Zed/extensions/installed/catppuccin/themes/catppuccin-mauve.json").read_text())
+        source["themes"] = [json.loads(recolor(t, c, json.dumps(x))) for x in source["themes"] if x["name"] == name]
+        name = source["name"] = source["themes"][0]["name"] = t["label"]
+        write(CONFIG / f"zed/themes/{t['name']}.json", json.dumps(source, indent=2, ensure_ascii=False) + "\n")
+    swap(settings, r'^(\s*"dark"\s*:\s*")[^"]*(")', name)
+    swap(settings, r'^(\s*"terminal\.font_family"\s*:\s*")[^"]*(")', font(t, "editor-terminal"))
+    swap(settings, r'^(\s*"icon_theme"\s*:\s*")[^"]*(")', t["editors"])
+    return "now"
+
+
+def zen(t, c, live):
+    chrome = CONFIG / "zen/chrome"
+    # only Zen's own interface and about: pages, never websites
+    write(chrome / "colors.css", f'/* {BANNER} */\n@-moz-document url-prefix("chrome:"), url-prefix("about:") {{\n'
+          f'  :root {{\n{css_vars(c, "ctp", "    ")}\n{css_fonts(t, "    ")}\n  }}\n}}\n' + extras(t, "zen"))
+    ring = lambda r, w: f'  <circle cx="512" cy="512" r="{r}" stroke="{c["text"]}" stroke-width="{w}"/>\n'
+    write(chrome / "zen-logo.svg",
+          '<svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">\n'
+          f'  <rect width="1024" height="1024" rx="225" fill="{c["crust"]}"/>\n'
+          + ring(340, 70) + ring(224.915, 51) + ring(129.018, 31) + "</svg>\n")
+    return "after you restart Zen"
+
+
+def librewolf_profile():
+    """The LibreWolf profile this Mac actually uses, or None if LibreWolf isn't set up."""
+    root = SUPPORT / "LibreWolf"
+    ini = root / "profiles.ini"
+    if not ini.exists():
+        return None
+    text = ini.read_text()
+    match = re.search(r"^\[Install[^\]]*\]\nDefault=([^\n]+)", text, flags=re.M)
+    if not match:
+        match = re.search(r"^Path=(Profiles/[^\n]+\.default-release)$", text, flags=re.M)
+    if not match:
+        match = re.search(r"^Path=(Profiles/[^\n]+)$", text, flags=re.M)
+    if not match:
+        return None
+    profile = root / match.group(1).strip()
+    return profile if profile.is_dir() else None
+
+
+def set_pref_line(path, key, value):
+    """Change one pref("key", ...) or user_pref("key", ...) line, or add it."""
+    path = Path(path)
+    rendered = value if isinstance(value, str) and value[:1] in "\"'" else json.dumps(value)
+    if isinstance(value, bool):
+        rendered = "true" if value else "false"
+    elif isinstance(value, (int, float)):
+        rendered = str(value)
+    line_pref = f'pref("{key}", {rendered});'
+    line_user = f'user_pref("{key}", {rendered});'
+    text = path.read_text() if path.exists() else ""
+    new, n = re.subn(rf'^(?:user_)?pref\("{re.escape(key)}",\s*.*\);$',
+                     lambda m: line_user if m.group(0).startswith("user_pref") else line_pref,
+                     text, flags=re.M)
+    if n == 0:
+        addition = line_user if path.name == "user.js" else line_pref
+        new = (text.rstrip("\n") + "\n" + addition + "\n") if text else addition + "\n"
+    write(path, new)
+
+
+def librewolf(t, c, live):
+    """LibreWolf chrome, about: pages, Sidebery, and the built-in dark/light theme."""
+    profile = librewolf_profile()
+    if profile is None:
+        return "skipped"
+    chrome = profile / "chrome"
+    chrome.mkdir(exist_ok=True)
+    source = ROOT / "librewolf"
+    write(chrome / "colors.css", f'/* {BANNER} */\n@-moz-document url-prefix("chrome:"), url-prefix("about:") {{\n'
+          f'  :root {{\n{css_vars(c, "ctp", "    ")}\n{css_fonts(t, "    ")}\n  }}\n}}\n' + extras(t, "librewolf"))
+    write(chrome / "userChrome.css", (source / "userChrome.css").read_text())
+    write(chrome / "userContent.css", (source / "userContent.css").read_text())
+    sidebery = (source / "sidebery-sidebar.css").read_text()
+    sidebery = sidebery.replace("ACCENT", c["mauve"]).replace("FONT", font(t, "mono"))
+    write(chrome / "sidebery-sidebar.css", sidebery)
+    scheme = "dark" if t["dark"] else "light"
+    theme_id = "firefox-compact-dark@mozilla.org" if t["dark"] else "firefox-compact-light@mozilla.org"
+    override = 0 if t["dark"] else 1
+    managed = {
+        "name": "{3c078156-979c-498b-8990-85f7987dd929}",
+        "description": BANNER,
+        "type": "storage",
+        "data": {"sidebarCSS": sidebery, "settings": {"colorScheme": scheme}},
+    }
+    for folder in (SUPPORT / "LibreWolf/ManagedStorage", SUPPORT / "Mozilla/ManagedStorage"):
+        write(folder / "{3c078156-979c-498b-8990-85f7987dd929}.json", json.dumps(managed, indent=2) + "\n")
+    wanted = {"uiTheme": scheme, "uiAccentCustom": "true", "uiAccentCustom0": c["mauve"]}
+    for folder in (SUPPORT / "LibreWolf/ManagedStorage", SUPPORT / "Mozilla/ManagedStorage"):
+        ublock = folder / "uBlock0@raymondhill.net.json"
+        if not ublock.exists():
+            continue
+        data = json.loads(ublock.read_text())
+        settings = data.setdefault("data", {}).setdefault("userSettings", [])
+        seen = set()
+        for pair in settings:
+            if pair and pair[0] in wanted:
+                pair[1] = wanted[pair[0]]
+                seen.add(pair[0])
+        for key, value in wanted.items():
+            if key not in seen:
+                settings.append([key, value])
+        write(ublock, json.dumps(data, indent=2) + "\n")
+    overrides = HOME / ".librewolf/librewolf.overrides.cfg"
+    overrides.parent.mkdir(exist_ok=True)
+    if not overrides.exists():
+        write(overrides, "// First line is discarded\n")
+    for key, value in (
+        ("toolkit.legacyUserProfileCustomizations.stylesheets", True),
+        ("extensions.activeThemeID", theme_id),
+        ("layout.css.prefers-color-scheme.content-override", override),
+        ("browser.theme.toolbar-theme", override),
+        ("browser.theme.content-theme", override),
+    ):
+        set_pref_line(overrides, key, value)
+        set_pref_line(profile / "user.js", key, value)
+    return "after you restart LibreWolf"
+
+
+def spotify(t, c, live, force=False):
+    keys = {"accent": "green", "accent-active": "green", "accent-inactive": "surface0", "banner": "mauve",
+            "border-active": "mauve", "border-inactive": "surface1", "header": "overlay1",
+            "highlight": "surface1", "main": "base", "notification": "blue", "notification-error": "red",
+            "subtext": "subtext0", "text": "text"}
+    rows = [f"{k:<18} = {c[v][1:]}" for k, v in keys.items()]
+    rows += [f"{n:<18} = {c[n][1:]}" for n in NEEDED if n not in keys]
+    changed = write(CONFIG / "spicetify/Themes/text/color.ini", f"; {BANNER}\n[current]\n" + "\n".join(rows) + "\n")
+    css = CONFIG / "spicetify/Themes/text/user.css"
+    mark = "/* ---- below: written by the `theme` command ---- */\n"
+    ours = css.read_text().split(mark)[0]
+    changed |= write(css, f'{ours}{mark}:root {{\n{css_fonts(t)}\n}}\n' + extras(t, "spotify"))
+    stale = GEN / ".spotify-needs-apply"
+    if changed:
+        stale.write_text("")
+    if not live or not (HOME / "Applications/Spotify TUI.app").exists():
+        return "skipped"
+    if not stale.exists() and not force:
+        return "already applied"
+    if running("Spotify") and not force:
+        return "waiting, it's open. Run `theme spotify` when a restart is fine"
+    was_open = running("Spotify")
+    result = subprocess.run([str(CONFIG / "spicetify/apply.sh")] + ([] if was_open else ["--no-open"]),
+                            capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError((result.stderr or result.stdout).strip()[-400:])
+    stale.unlink(missing_ok=True)
+    return "restarted" if was_open else "next time you open it"
+
+
+def obsidian(t, c, live):
+    vault = read_conf().get("OBSIDIAN_VAULT", "")
+    if not vault:
+        return "skipped"
+    dot = Path(vault).expanduser() / ".obsidian"
+    if not dot.is_dir():
+        raise RuntimeError(f"no Obsidian vault at {vault}")
+    rgb = lambda h: ", ".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+    colors = f"/* {BANNER} */\n.theme-dark, .theme-light {{\n{css_vars(c, 'ctp')}\n"
+    colors += "\n".join(f"  --ctp-{n}-rgb: {rgb(c[n])};" for n in NEEDED) + f"\n}}\nbody {{\n{css_fonts(t)}\n}}\n\n"
+    write(dot / "snippets/tui.css", colors + (CONFIG / "obsidian/tui.css").read_text() + extras(t, "obsidian"))
+    return "now"
+
+
+def t3code(t, c, live):
+    """T3 Code watches its themes folder. Picking "My theme" there is a one-time step; see README."""
+    home = HOME / ".t3/userdata"
+    if not home.is_dir():
+        return "skipped"
+    roles = dict(
+        canvas="base", chrome="base", surface="base", surfaceRaised="surface0", surfaceOverlay="mantle",
+        toolbar="base", toolbarForeground="text", toolbarBorder="surface0",
+        toolbarControl="surface0", toolbarControlForeground="text", toolbarControlHover="surface1",
+        text="text", textMuted="subtext1", border="surface1", input="surface1", focus="mauve",
+        accent="mauve", accentForeground="base", accentSurface="surface0", accentSurfaceForeground="text",
+        secondary="surface0", secondaryForeground="text", muted="surface0", mutedForeground="subtext1",
+        placeholder="overlay2", secondaryLabel="subtext1", iconMuted="overlay2",
+        messageSurface="surface0", messageForeground="text",
+        messageAction="mauve", messageActionForeground="base",
+        codeBackground="mantle", codeForeground="text",
+        searchMatchBackground="surface1", searchMatchForeground="text",
+        searchMatchActiveBackground="mauve", searchMatchActiveForeground="base",
+        sidebar="mantle", sidebarForeground="text", sidebarMutedForeground="subtext1", sidebarBorder="surface0",
+        sidebarControlSurface="surface0", sidebarRowHover="base", sidebarRowActive="surface0", sidebarRowSelected="surface0",
+        terminalBackground="base", terminalForeground="text", terminalCursor="rosewater", terminalSelection="surface1",
+        terminalScrollbar="surface1", terminalScrollbarHover="surface2")
+    colors = {k: c[v] for k, v in roles.items()}
+    mix = lambda a, b, part: "#" + "".join(  # this much of a, the rest b
+        f"{round(int(a[i:i + 2], 16) * part + int(b[i:i + 2], 16) * (1 - part)):02x}" for i in (1, 3, 5))
+    colors["messageActionHover"] = mix(c["text"], c["mauve"], .2)
+    for role, n in (("error", "red"), ("warning", "yellow"), ("update", "blue")):
+        # the words lean toward the text color, or light themes get yellow on cream
+        colors |= {role: c[n], f"{role}Foreground": mix(c["text"], c[n], .5), f"{role}Surface": mix(c[n], c["base"], .15)}
+    css = f"/* {BANNER} */\n"
+    if "text" in t["fonts"]:  # otherwise only the colors change and T3 Code keeps its own fonts
+        css += (f":root {{\n{css_fonts(t)}\n  --font-sans: var(--theme-mono);\n  --font-mono: var(--theme-mono);\n}}\n"
+                ".chat-markdown { font-family: var(--theme-text); }\n")
+    css += extras(t, "t3code")
+    # only one appearance, so T3 Code uses it whatever its light/dark setting says
+    write(home / "themes/my-theme.json", json.dumps({
+        "version": 1, "name": "My theme", "appearance": "dark" if t["dark"] else "light",
+        "canvas": c["base"], "accent": c["mauve"], "colors": colors, "css": css}, indent=2, ensure_ascii=False) + "\n")
+    return "now"
+
+
+APPS = [("Ghostty", ghostty), ("Alacritty", alacritty), ("tmux", tmux), ("Neovim", nvim),
+        ("herdr", herdr), ("btop", btop), ("cava", cava), ("Yazi", yazi), ("mactop", mactop), ("Borders and SketchyBar", bars), ("OmniWM bar", omniwm),
+        ("Cursor, Antigravity, VS Code", editors), ("Zed", zed), ("Zen", zen), ("LibreWolf", librewolf),
+        ("Helium, Chrome", browsers),
+        ("Obsidian", obsidian), ("imsg-tui, imsg-mcp", messages), ("T3 Code", t3code),
+        ("Spotify", spotify)]
+
+
+def apply(live):
+    name = find_theme(read_conf().get("THEME", ""))
+    theme = load(name)
+    colors = theme["colors"]
+    GEN.mkdir(exist_ok=True)
+    shared(theme, colors, live)
+    print(f"{theme['label']}\n")
+    failed = False
+    for app, change in APPS:
+        try:
+            print(f"  {app:<30} {change(theme, colors, live)}", flush=True)
+        except Exception as error:  # one broken app shouldn't stop the others
+            failed = True
+            print(f"  {app:<30} FAILED: {error}", flush=True)
+    return 1 if failed else 0
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--files-only"]
+    live = "--files-only" not in sys.argv
+    command = args[0] if args else "show"
+    if command == "show" and len(args) <= 1:
+        print(find_theme(read_conf().get("THEME", "")))
+    elif command == "list" and len(args) == 1:
+        current = read_conf().get("THEME")
+        for name in available():
+            print(("* " if name == current else "  ") + name)
+    elif command == "set" and len(args) == 2:
+        name = find_theme(args[1])
+        load(name)
+        swap(CONF, r"^(THEME=)\S*(.*)$", name)
+        sys.exit(apply(live))
+    elif command == "apply" and len(args) == 1:
+        sys.exit(apply(live))
+    elif command == "spotify" and len(args) == 1:
+        theme = load(find_theme(read_conf().get("THEME", "")))
+        try:
+            print("Spotify:", spotify(theme, theme["colors"], True, force=True))
+        except RuntimeError as error:
+            sys.exit(f"Spotify: FAILED: {error}")
+    else:
+        print(__doc__.strip())
+        sys.exit(0 if command in ("help", "-h", "--help") else 2)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,40 @@
+{
+  "label": "My site",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "extras": "site",
+  "fonts": {
+    "mono": "BlexMono Nerd Font Mono",
+    "text": "EB Garamond"
+  },
+  "colors": {
+    "rosewater": "#dfb56b",
+    "flamingo": "#e2b090",
+    "pink": "#dca065",
+    "mauve": "#dfb56b",
+    "red": "#ee6a55",
+    "maroon": "#e47a5a",
+    "peach": "#d98a5f",
+    "yellow": "#e6cc9c",
+    "green": "#98be8d",
+    "teal": "#94b7af",
+    "sky": "#b5c6d4",
+    "sapphire": "#91b4c0",
+    "blue": "#8fb0d1",
+    "lavender": "#c4cfd5",
+    "text": "#efe8d9",
+    "subtext1": "#cbc2b1",
+    "subtext0": "#a79d89",
+    "overlay2": "#968d7b",
+    "overlay1": "#867d6c",
+    "overlay0": "#70685a",
+    "surface2": "#544e42",
+    "surface1": "#38332a",
+    "surface0": "#1f1c16",
+    "base": "#15130f",
+    "mantle": "#110f0c",
+    "crust": "#0d0b09"
+  }
+}

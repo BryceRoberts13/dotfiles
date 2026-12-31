@@ -269,7 +269,7 @@ local function marker(ctx: Context, workspace: BarWorkspace, style: BarStyle, m:
             ui.box{ w = pad, h = 1 }, label, ui.box{ w = pad, h = 1 } }, width and pad * 2 + width
     end
     local minimal = m.indicator == "minimal"
-    local label = look.text{ text = workspace.name, size = look.px(ctx, "text"),
+    local label = look.text{ text = workspace.name, size = look.px(ctx, "text") * 0.85,
         weight = focused and "semibold" or "medium",
         color = if minimal and not focused then "mutedForeground"
             elseif minimal or (m.capsule and focused) then "foreground"
@@ -324,7 +324,9 @@ local function workspacePill(ctx: Context, workspace: BarWorkspace, bar: Bar, m:
     local columns: { [number]: number }? = nil
     if not m.compact and (workspace.focused or not m.hideInactiveIcons) then
         for _, item in ipairs(workspace.windows) do
-            if item.floating then
+            if appHidden(item) then
+                continue -- a hidden app (Cmd+H) leaves the bar until it's back
+            elseif item.floating then
                 floating[#floating + 1] = windowIcon(item, workspace, bar, m, 0)
             else
                 local index = #tiled + 1
@@ -453,6 +455,9 @@ local function strip(ctx: Context, bar: Bar, m: Metrics)
 end
 
 function render(ctx: Context)
+    if ctx.data.vars.spaces == "hidden" then -- Option+I, see ../../../init.luau
+        return ui.box{ w = 0, h = 0 }
+    end
     local bar = ctx.data.bar
     local m = metrics(ctx, bar.style, ctx.data.settings or {})
     local pills, cells, length = strip(ctx, bar, m)
@@ -472,6 +477,12 @@ function render(ctx: Context)
         pills.fill = "foreground/0.06"
         pills[if m.vertical then "w" else "h"] = m.across
         pills.pad = 2
+    end
+    -- Sit in the middle of the free space between the app's name and the song.
+    local spare = if bar.workspacesRoom and length then bar.workspacesRoom - length else 0
+    local left = math.floor(spare / 2) - pills.gap - 8 -- 8 because the first letter sits inside an invisible box
+    if not m.vertical then -- always there, or the spaces stay blank after Option+I brings them back
+        table.insert(pills, 1, ui.box{ key = "left", w = math.max(left, 0), h = 1 })
     end
     pills.scroll = not m.vertical
     return line(m.vertical, pills)

@@ -1,0 +1,42 @@
+{
+  "label": "Kanagawa Lotus",
+  "dark": false,
+  "editors": "Catppuccin Latte",
+  "catppuccin": "latte",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#8a5a45",
+    "flamingo": "#9c5148",
+    "pink": "#a24068",
+    "mauve": "#624c83",
+    "red": "#c84053",
+    "maroon": "#b34550",
+    "peach": "#a8501c",
+    "yellow": "#77713f",
+    "green": "#5a7135",
+    "teal": "#4e6f69",
+    "sky": "#4a708b",
+    "sapphire": "#4d699b",
+    "blue": "#4d699b",
+    "lavender": "#5d57a3",
+    "text": "#43436c",
+    "subtext1": "#545464",
+    "subtext0": "#63605a",
+    "overlay2": "#716e61",
+    "overlay1": "#807b6a",
+    "overlay0": "#8a8980",
+    "surface2": "#b0a87c",
+    "surface1": "#c7bf92",
+    "surface0": "#dcd5ac",
+    "base": "#f2ecbc",
+    "mantle": "#e7dba0",
+    "crust": "#dcd092"
+  }
+}

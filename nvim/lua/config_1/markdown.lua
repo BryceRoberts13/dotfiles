@@ -20,6 +20,11 @@ local function apply_prose_window_opts(buf)
   end
 
   local is_prose = PROSE_FILETYPES[vim.bo[buf].filetype] == true
+  -- Count "> " as a list marker, so wrapped quote lines are indented and the bar doesn't cover their text.
+  local quote = [[\|^\s*\%(>\s\?\)\+]]
+  if is_prose and not vim.bo[buf].formatlistpat:find(quote, 1, true) then
+    vim.bo[buf].formatlistpat = vim.bo[buf].formatlistpat .. quote
+  end
   for _, win in ipairs(vim.api.nvim_list_wins()) do
     if vim.api.nvim_win_get_buf(win) == buf then
       local is_float = vim.api.nvim_win_get_config(win).relative ~= ""

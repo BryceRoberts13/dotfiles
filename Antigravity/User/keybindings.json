@@ -1,20 +1,6 @@
 // Place your key bindings in this file to override the defaults
 [
     {
-        "key": "cmd+q",
-        "command": "-workbench.action.quit"
-    },
-    {
-        "key": "cmd+q",
-        "command": "workbench.action.hide",
-        "when": "isMac"
-    },
-    {
-        "key": "cmd+shift+q",
-        "command": "workbench.action.quit",
-        "when": "isMac"
-    },
-    {
         "key": "cmd+i",
         "command": "composerMode.agent"
     },

@@ -1,0 +1,241 @@
+/* Obsidian in the same style as my Spotify and Zen themes:
+   terminal-style panes. Edit this file, then run `theme apply` to copy it into
+   the vault. The --ctp-* colors and fonts above it are filled in from ~/.config/theme. */
+
+body {
+  --tui-font: var(--theme-mono);
+  --tui-line: var(--ctp-surface1);
+  --font-interface-theme: var(--tui-font);
+  --font-text-theme: var(--theme-text);
+  --font-monospace-theme: var(--tui-font);
+}
+
+/* ---- colors ---- */
+.theme-dark, .theme-light {
+  --background-primary: var(--ctp-base);
+  --background-primary-alt: var(--ctp-mantle);
+  --background-secondary: var(--ctp-base);
+  --background-secondary-alt: var(--ctp-base);
+  --background-modifier-border: var(--ctp-surface1);
+  --background-modifier-border-hover: var(--ctp-surface2);
+  --background-modifier-border-focus: var(--ctp-lavender);
+  --background-modifier-form-field: var(--ctp-mantle);
+  --background-modifier-hover: rgba(var(--ctp-text-rgb), 0.07);
+  --background-modifier-active-hover: rgba(var(--ctp-blue-rgb), 0.15);
+  --background-modifier-success: var(--ctp-green);
+  --background-modifier-error: var(--ctp-red);
+  --background-modifier-error-hover: var(--ctp-maroon);
+
+  --color-base-00: var(--ctp-base);
+  --color-base-05: var(--ctp-mantle);
+  --color-base-10: var(--ctp-mantle);
+  --color-base-20: var(--ctp-base);
+  --color-base-25: var(--ctp-surface0);
+  --color-base-30: var(--ctp-surface0);
+  --color-base-35: var(--ctp-surface1);
+  --color-base-40: var(--ctp-surface2);
+  --color-base-50: var(--ctp-overlay1);
+  --color-base-60: var(--ctp-overlay2);
+  --color-base-70: var(--ctp-subtext0);
+  --color-base-100: var(--ctp-text);
+
+  --color-red: var(--ctp-red);          --color-red-rgb: var(--ctp-red-rgb);
+  --color-orange: var(--ctp-peach);     --color-orange-rgb: var(--ctp-peach-rgb);
+  --color-yellow: var(--ctp-yellow);    --color-yellow-rgb: var(--ctp-yellow-rgb);
+  --color-green: var(--ctp-green);      --color-green-rgb: var(--ctp-green-rgb);
+  --color-cyan: var(--ctp-teal);        --color-cyan-rgb: var(--ctp-teal-rgb);
+  --color-blue: var(--ctp-blue);        --color-blue-rgb: var(--ctp-blue-rgb);
+  --color-purple: var(--ctp-mauve);     --color-purple-rgb: var(--ctp-mauve-rgb);
+  --color-pink: var(--ctp-pink);        --color-pink-rgb: var(--ctp-pink-rgb);
+
+  --color-accent: var(--ctp-mauve);
+  --color-accent-1: var(--ctp-mauve);
+  --color-accent-2: var(--ctp-lavender);
+  --interactive-normal: var(--ctp-surface0);
+  --interactive-hover: var(--ctp-surface1);
+  --interactive-accent: var(--ctp-mauve);
+  --interactive-accent-rgb: var(--ctp-mauve-rgb);
+  --interactive-accent-hover: var(--ctp-lavender);
+
+  --text-normal: var(--ctp-text);
+  --text-muted: var(--ctp-subtext0);
+  --text-faint: var(--ctp-overlay1);
+  --text-on-accent: var(--ctp-base);
+  --text-on-accent-inverted: var(--ctp-text);
+  --text-accent: var(--ctp-blue);
+  --text-accent-hover: var(--ctp-lavender);
+  --text-error: var(--ctp-red);
+  --text-warning: var(--ctp-yellow);
+  --text-success: var(--ctp-green);
+  --text-selection: rgba(var(--ctp-overlay2-rgb), 0.3);
+  --text-highlight-bg: rgba(var(--ctp-yellow-rgb), 0.25);
+  --caret-color: var(--ctp-rosewater);
+
+  /* headings: same order as nvim */
+  --h1-color: var(--ctp-mauve);
+  --h2-color: var(--ctp-blue);
+  --h3-color: var(--ctp-teal);
+  --h4-color: var(--ctp-peach);
+  --h5-color: var(--ctp-lavender);
+  --h6-color: var(--ctp-subtext1);
+  --inline-title-color: var(--ctp-mauve);
+
+  --italic-color: var(--ctp-lavender);
+  --link-color: var(--ctp-blue);
+  --link-color-hover: var(--ctp-lavender);
+  --link-external-color: var(--ctp-teal);
+  --link-external-color-hover: var(--ctp-sky);
+  --link-unresolved-color: var(--ctp-blue);
+  --tag-color: var(--ctp-peach);
+  --tag-background: transparent;
+  --tag-background-hover: var(--ctp-surface0);
+  --tag-border-color: var(--ctp-surface1);
+  --tag-border-width: 1px;
+  --list-marker-color: var(--ctp-overlay2);
+  --checkbox-color: var(--ctp-green);
+  --checkbox-color-hover: var(--ctp-teal);
+  --checkbox-border-color: var(--ctp-blue);
+  --checkbox-marker-color: var(--ctp-base);
+  --blockquote-color: var(--ctp-subtext0);
+  --blockquote-border-color: var(--ctp-mauve);
+  --hr-color: var(--ctp-surface1);
+  --table-header-color: var(--ctp-blue);
+
+  --code-normal: var(--ctp-peach);
+  --code-background: var(--ctp-mantle);
+  --code-comment: var(--ctp-overlay2);
+  --code-function: var(--ctp-blue);
+  --code-keyword: var(--ctp-mauve);
+  --code-string: var(--ctp-green);
+  --code-value: var(--ctp-peach);
+  --code-property: var(--ctp-teal);
+  --code-tag: var(--ctp-red);
+  --code-important: var(--ctp-yellow);
+  --code-operator: var(--ctp-sky);
+  --code-punctuation: var(--ctp-overlay2);
+
+  --graph-line: var(--ctp-surface1);
+  --graph-node: var(--ctp-blue);
+  --graph-node-focused: var(--ctp-mauve);
+  --graph-node-tag: var(--ctp-peach);
+  --graph-node-attachment: var(--ctp-teal);
+  --graph-node-unresolved: var(--ctp-overlay0);
+
+  --titlebar-background: var(--ctp-base);
+  --titlebar-background-focused: var(--ctp-base);
+  --ribbon-background: var(--ctp-base);
+  --ribbon-background-collapsed: var(--ctp-base);
+  --tab-container-background: var(--ctp-base);
+  --tab-background-active: var(--ctp-base);
+  --tab-outline-color: var(--ctp-surface0);
+  --tab-text-color: var(--ctp-overlay1);
+  --tab-text-color-active: var(--ctp-subtext0);
+  --tab-text-color-focused-active: var(--ctp-text);
+  --tab-text-color-focused-active-current: var(--ctp-mauve);
+  --status-bar-background: var(--ctp-base);
+  --status-bar-text-color: var(--ctp-subtext0);
+  --status-bar-border-color: transparent;
+  --divider-color: transparent;
+  --divider-color-hover: var(--ctp-lavender);
+  --prompt-border-color: var(--ctp-lavender);
+  --modal-border-color: var(--ctp-mauve);
+  --modal-background: var(--ctp-base);
+  --nav-item-color: var(--ctp-subtext0);
+  --nav-item-color-active: var(--ctp-text);
+  --nav-item-background-active: var(--ctp-surface0);
+  --nav-item-background-hover: rgba(var(--ctp-text-rgb), 0.05);
+  --icon-color: var(--ctp-overlay2);
+  --icon-color-hover: var(--ctp-text);
+  --icon-color-active: var(--ctp-blue);
+  --icon-color-focused: var(--ctp-text);
+
+  /* Calendar plugin */
+  --color-text-today: var(--ctp-peach);
+  --color-dot: var(--ctp-blue);
+  --color-arrow: var(--ctp-overlay2);
+  --color-background-day-active: var(--ctp-surface0);
+}
+
+/* square corners, like the other apps */
+body {
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --button-radius: 0px;
+  --input-radius: 0px;
+  --checkbox-radius: 0px;
+  --tag-radius: 0px;
+  --clickable-icon-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --tab-curve: 0px;
+}
+
+/* ---- panes: a thin box plus a label sitting on its top edge ---- */
+.workspace { background: var(--ctp-base); }
+.workspace-split.mod-left-split  { --pane: var(--ctp-blue);  --pane-name: "Files"; }
+.workspace-split.mod-root        { --pane: var(--ctp-mauve); --pane-name: "Notes"; }
+.workspace-split.mod-right-split { --pane: var(--ctp-peach); --pane-name: "Info"; }
+
+.mod-macos .workspace-split:is(.mod-left-split, .mod-root, .mod-right-split),
+.workspace-split:is(.mod-left-split, .mod-root, .mod-right-split) { background: var(--ctp-base); }
+
+.workspace-split:is(.mod-left-split, .mod-root, .mod-right-split):not(.is-sidedock-collapsed)::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--header-height) + 9px) 4px 30px 4px;
+  border: 1px solid var(--tui-line);
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.2s ease;
+}
+.workspace-split:is(.mod-left-split, .mod-root, .mod-right-split):not(.is-sidedock-collapsed)::after {
+  content: var(--pane-name);
+  position: absolute;
+  top: calc(var(--header-height) + 1px);
+  left: 14px;
+  padding: 0 5px;
+  background: var(--ctp-base);
+  color: var(--pane);
+  font: 12px/16px var(--tui-font);
+  pointer-events: none;
+  z-index: 3;
+}
+.workspace-split:is(.mod-left-split, .mod-root, .mod-right-split):hover::before,
+.workspace-split.mod-root:has(> * .workspace-leaf.mod-active)::before { border-color: var(--pane); }
+.workspace-split:is(.mod-left-split, .mod-root, .mod-right-split) { position: relative; }
+
+/* room for the boxes, so they never cover text */
+.workspace-split:is(.mod-left-split, .mod-root, .mod-right-split) .workspace-tab-container { padding: 18px 10px 38px; }
+/* the vault switcher sits below the Files box */
+.workspace-split.mod-left-split:has(.workspace-sidedock-vault-profile)::before { bottom: 46px !important; }
+.workspace-sidedock-vault-profile { border-top: 0 !important; background: var(--ctp-base) !important; }
+.workspace-ribbon, .workspace-ribbon::before,
+.workspace-tab-header-container { border-color: transparent !important; }
+.workspace-tab-header-container { --tab-outline-width: 0px; }
+.workspace-tab-header.is-active { box-shadow: inset 0 -2px 0 var(--ctp-surface2) !important; }
+.workspace-tab-header.is-active.mod-active { box-shadow: inset 0 -2px 0 var(--ctp-mauve) !important; }
+.workspace-tab-header::before, .workspace-tab-header::after { display: none !important; }
+.status-bar { border: 0; }
+
+/* ---- notes ---- */
+.nav-file-title.is-active { box-shadow: inset 2px 0 0 var(--ctp-blue); }
+.markdown-rendered pre, .cm-s-obsidian .HyperMD-codeblock { font-variant-ligatures: none; }
+.markdown-rendered pre { border: 1px solid var(--tui-line); }
+.markdown-rendered th { background: var(--ctp-mantle); }
+.prompt, .modal, .menu, .suggestion-container { border: 1px solid var(--ctp-lavender); box-shadow: none; }
+
+/* ---- banner on an empty tab ---- */
+.empty-state { flex-direction: column; }
+.empty-state-container::before {
+  content: "          __         _     ___           \A   ____  / /_  _____(_)___/ (_)___ _____ \A  / __ \\/ __ \\/ ___/ / __  / / __ `/ __ \\\A / /_/ / /_/ (__  ) / /_/ / / /_/ / / / /\A \\____/_.___/____/_/\\__,_/_/\\__,_/_/ /_/ ";
+  display: block;
+  margin-bottom: 28px;
+  white-space: pre;
+  text-align: left;
+  font: 14px/1.2 var(--tui-font);
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+  color: var(--ctp-mauve);
+}

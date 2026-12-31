@@ -1,0 +1,42 @@
+{
+  "label": "Nord",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#d8dee9",
+    "flamingo": "#d3a9a0",
+    "pink": "#b48ead",
+    "mauve": "#88c0d0",
+    "red": "#bf616a",
+    "maroon": "#cb7780",
+    "peach": "#d08770",
+    "yellow": "#ebcb8b",
+    "green": "#a3be8c",
+    "teal": "#8fbcbb",
+    "sky": "#9fd0de",
+    "sapphire": "#88c0d0",
+    "blue": "#81a1c1",
+    "lavender": "#b3c4dc",
+    "text": "#eceff4",
+    "subtext1": "#d8dee9",
+    "subtext0": "#c0c8d6",
+    "overlay2": "#a3adbf",
+    "overlay1": "#8a95a9",
+    "overlay0": "#6f7b91",
+    "surface2": "#5a657b",
+    "surface1": "#4c566a",
+    "surface0": "#3b4252",
+    "base": "#2e3440",
+    "mantle": "#292e39",
+    "crust": "#242933"
+  }
+}

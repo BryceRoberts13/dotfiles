@@ -3,10 +3,11 @@
 export CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 WM_DIR="$CONFIG_DIR/wm"
+source "$HOME/.config/theme/generated/colors.sh" # colors: ~/.config/theme/theme.conf
 
 # Shared popup chrome (parent items)
 POP=(
-  popup.background.color=0xee313244
+  popup.background.color=0xee$SURFACE0
   popup.background.corner_radius=10
   popup.background.padding_left=14
   popup.background.padding_right=14
@@ -17,7 +18,7 @@ POP=(
 )
 
 ##### Bar #####
-sketchybar --bar position=top height=38 blur_radius=30 color=0xcc1e1e2e sticky=on padding_left=12 padding_right=12
+sketchybar --bar position=top height=38 blur_radius=30 color=0xcc$BASE sticky=on padding_left=12 padding_right=12
 
 ##### Defaults (macOS system fonts — no Nerd Font dependency) #####
 default=(
@@ -25,8 +26,8 @@ default=(
   padding_right=6
   icon.font="Helvetica Neue:Bold:13.0"
   label.font="Helvetica Neue:Semibold:13.0"
-  icon.color=0xffcdd6f4
-  label.color=0xffcdd6f4
+  icon.color=0xff$TEXT
+  label.color=0xff$TEXT
   background.height=28
 )
 sketchybar --default "${default[@]}"

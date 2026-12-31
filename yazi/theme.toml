@@ -1,0 +1,17 @@
+# Written by the `theme` command. Change the theme in ~/.config/theme/theme.conf
+[mgr]
+cwd = { fg = "#94e2d5" }
+border_style = { fg = "#45475a" }
+
+[mode]
+normal_main = { fg = "#1e1e2e", bg = "#89b4fa", bold = true }
+normal_alt = { fg = "#89b4fa", bg = "#313244" }
+select_main = { fg = "#1e1e2e", bg = "#a6e3a1", bold = true }
+select_alt = { fg = "#a6e3a1", bg = "#313244" }
+unset_main = { fg = "#1e1e2e", bg = "#eba0ac", bold = true }
+unset_alt = { fg = "#eba0ac", bg = "#313244" }
+
+[indicator]
+current = { fg = "#1e1e2e", bg = "#cba6f7" }
+parent = { fg = "#cdd6f4", bg = "#45475a" }
+preview = { fg = "#cdd6f4", bg = "#45475a" }

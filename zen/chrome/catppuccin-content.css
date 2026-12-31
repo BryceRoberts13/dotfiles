@@ -1,0 +1,158 @@
+/* Catppuccin Mauve (colors from colors.css) userContent.css*/
+
+@media all {
+
+  /* Common variables affecting all pages */
+  @-moz-document url-prefix("about:") {
+    :root {
+      --in-content-page-color: var(--ctp-text) !important;
+      --color-accent-primary: var(--ctp-mauve) !important;
+      --color-accent-primary-hover: color-mix(in srgb, var(--ctp-mauve) 80%, var(--ctp-text)) !important;
+      --color-accent-primary-active: color-mix(in srgb, var(--ctp-mauve) 70%, var(--ctp-pink)) !important;
+      background-color: var(--ctp-base) !important;
+      --in-content-page-background: var(--ctp-base) !important;
+    }
+
+  }
+
+  /* Variables and styles specific to about:newtab and about:home */
+  @-moz-document url("about:newtab"), url("about:home") {
+
+    :root {
+      --newtab-background-color: var(--ctp-base) !important;
+      --newtab-background-color-secondary: var(--ctp-surface0) !important;
+      --newtab-element-hover-color: var(--ctp-surface0) !important;
+      --newtab-text-primary-color: var(--ctp-text) !important;
+      --newtab-wordmark-color: var(--ctp-text) !important;
+      --newtab-primary-action-background: var(--ctp-mauve) !important;
+    }
+
+    .icon {
+      color: var(--ctp-mauve) !important;
+    }
+
+    .search-wrapper .logo-and-wordmark .logo {
+      background: url("zen-logo.svg") no-repeat center !important;
+      display: inline-block !important;
+      height: 82px !important;
+      width: 82px !important;
+      background-size: 82px !important;
+    }
+
+    @media (max-width: 609px) {
+      .search-wrapper .logo-and-wordmark .logo {
+        background-size: 64px !important;
+        height: 64px !important;
+        width: 64px !important;
+      }
+    }
+
+    .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+      color: var(--ctp-mauve) !important;
+    }
+
+    .top-site-outer .search-topsite {
+      background-color: var(--ctp-blue) !important;
+    }
+
+    .compact-cards .card-outer .card-context .card-context-icon.icon-download {
+      fill: var(--ctp-green) !important;
+    }
+  }
+
+  /* Variables and styles specific to about:preferences */
+  @-moz-document url-prefix("about:preferences") {
+    :root {
+      --zen-colors-tertiary: var(--ctp-mantle) !important;
+      --in-content-text-color: var(--ctp-text) !important;
+      --link-color: var(--ctp-mauve) !important;
+      --link-color-hover: color-mix(in srgb, var(--ctp-mauve) 80%, var(--ctp-text)) !important;
+      --zen-colors-primary: var(--ctp-surface0) !important;
+      --in-content-box-background: var(--ctp-surface0) !important;
+      --zen-primary-color: var(--ctp-mauve) !important;
+    }
+
+    groupbox , moz-card{
+      background: var(--ctp-base) !important;
+    }
+
+    button,
+    groupbox menulist {
+      background: var(--ctp-surface0) !important;
+      color: var(--ctp-text) !important;
+    }
+
+    .main-content {
+      background-color: var(--ctp-crust) !important;
+    }
+
+    .identity-color-blue {
+      --identity-tab-color: var(--ctp-blue) !important;
+      --identity-icon-color: var(--ctp-blue) !important;
+    }
+
+    .identity-color-turquoise {
+      --identity-tab-color: var(--ctp-teal) !important;
+      --identity-icon-color: var(--ctp-teal) !important;
+    }
+
+    .identity-color-green {
+      --identity-tab-color: var(--ctp-green) !important;
+      --identity-icon-color: var(--ctp-green) !important;
+    }
+
+    .identity-color-yellow {
+      --identity-tab-color: var(--ctp-yellow) !important;
+      --identity-icon-color: var(--ctp-yellow) !important;
+    }
+
+    .identity-color-orange {
+      --identity-tab-color: var(--ctp-peach) !important;
+      --identity-icon-color: var(--ctp-peach) !important;
+    }
+
+    .identity-color-red {
+      --identity-tab-color: var(--ctp-red) !important;
+      --identity-icon-color: var(--ctp-red) !important;
+    }
+
+    .identity-color-pink {
+      --identity-tab-color: var(--ctp-pink) !important;
+      --identity-icon-color: var(--ctp-pink) !important;
+    }
+
+    .identity-color-purple {
+      --identity-tab-color: var(--ctp-mauve) !important;
+      --identity-icon-color: var(--ctp-mauve) !important;
+    }
+  }
+
+  /* Variables and styles specific to about:addons */
+  @-moz-document url-prefix("about:addons") {
+    :root {
+      --zen-dark-color-mix-base: var(--ctp-mantle) !important;
+      --background-color-box: var(--ctp-base) !important;
+    }
+  }
+
+  /* Variables and styles specific to about:protections */
+  @-moz-document url-prefix("about:protections") {
+    :root {
+      --zen-primary-color: var(--ctp-base) !important;
+      --social-color: var(--ctp-mauve) !important;
+      --coockie-color: var(--ctp-sky) !important;
+      --fingerprinter-color: var(--ctp-yellow) !important;
+      --cryptominer-color: var(--ctp-lavender) !important;
+      --tracker-color: var(--ctp-green) !important;
+      --in-content-primary-button-background-hover: var(--ctp-surface2) !important;
+      --in-content-primary-button-text-color-hover: var(--ctp-text) !important;
+      --in-content-primary-button-background: var(--ctp-surface1) !important;
+      --in-content-primary-button-text-color: var(--ctp-text) !important;
+    }
+
+
+    .card {
+      background-color: var(--ctp-surface0) !important;
+    }
+  }
+}

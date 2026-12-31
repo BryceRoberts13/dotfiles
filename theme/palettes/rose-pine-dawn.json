@@ -1,0 +1,42 @@
+{
+  "label": "Rosé Pine Dawn",
+  "dark": false,
+  "editors": "Catppuccin Latte",
+  "catppuccin": "latte",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#b2635f",
+    "flamingo": "#b2635f",
+    "pink": "#a8557f",
+    "mauve": "#7a63a0",
+    "red": "#a8516a",
+    "maroon": "#9f4a5e",
+    "peach": "#b0592e",
+    "yellow": "#94620f",
+    "green": "#3f7359",
+    "teal": "#286983",
+    "sky": "#3a7785",
+    "sapphire": "#2f7389",
+    "blue": "#286983",
+    "lavender": "#6b5a93",
+    "text": "#464261",
+    "subtext1": "#575279",
+    "subtext0": "#6a6586",
+    "overlay2": "#797593",
+    "overlay1": "#88839f",
+    "overlay0": "#9893a5",
+    "surface2": "#b5aeb5",
+    "surface1": "#cecacd",
+    "surface0": "#dfdad9",
+    "base": "#faf4ed",
+    "mantle": "#f4ede8",
+    "crust": "#ece4de"
+  }
+}

@@ -71,6 +71,26 @@ if [[ -x "$CONFIG_DIR/mpv/set-default-video-player.sh" ]]; then
   "$CONFIG_DIR/mpv/set-default-video-player.sh" || true
 fi
 
+# One theme for everything: theme/theme.conf (`theme set <name>` changes it)
+if [[ -x "$CONFIG_DIR/theme/theme" ]]; then
+  ln -sf "$CONFIG_DIR/theme/theme" "$HOME/.local/bin/theme"
+  "$CONFIG_DIR/theme/theme" apply --files-only || true
+fi
+
+# One place for sidebar and pane focus keys: keys/keys.conf (`keys set <NAME> <chord>`)
+if [[ -x "$CONFIG_DIR/keys/keys" ]]; then
+  ln -sf "$CONFIG_DIR/keys/keys" "$HOME/.local/bin/keys"
+  "$CONFIG_DIR/keys/keys" apply --files-only || true
+fi
+
+# Ghostty: animated 3D ASCII startup header + quiet login banner (macOS)
+if [[ "$(uname -s)" == "Darwin" ]] && [[ -f "$CONFIG_DIR/ghostty/carve.rs" ]] && command -v rustc >/dev/null 2>&1; then
+  if rustc -O -o "$CONFIG_DIR/ghostty/ghostty-carve" "$CONFIG_DIR/ghostty/carve.rs" 2>/dev/null; then
+    ln -sf "$CONFIG_DIR/ghostty/ghostty-carve" "$HOME/.local/bin/ghostty-carve"
+  fi
+fi
+touch "$HOME/.hushlogin"
+
 # Git: use XDG. Remove legacy ~/.gitconfig if config exists in repo
 if [[ -f "$CONFIG_DIR/git/config" ]] && [[ -f "$HOME/.gitconfig" ]]; then
   cp "$HOME/.gitconfig" "${HOME}/.gitconfig.backup.$(date +%Y%m%d)"

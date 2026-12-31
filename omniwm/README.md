@@ -48,6 +48,21 @@ Upstream multi-monitor behavior and caveats: [OmniWM discussion #81](https://git
 - Step-by-step: [`HOTPLUG-CHECKLIST.md`](./HOTPLUG-CHECKLIST.md).
 - Optional IPC automation: [`PHASE-B-IPC.md`](./PHASE-B-IPC.md).
 
+## Top bar
+
+OmniWM's own bar replaces the macOS menu bar. Colors and font come from `~/.config/theme`.
+
+- **Option+I** switches the space next to the app's name between your spaces and the app's menus (File, Edit, View…). The menus are the real ones, opened by `menus/menus`. On a new Mac, build it with `swiftc -O menus/menus.swift -o menus/menus`.
+- The clock opens your calendar. Google's events come through the Mac's Calendar sync; `shell/lib/hidden-calendars.luau` lists the calendars it leaves out.
+- Your next event shows up an hour before it starts and leaves five minutes in.
+- **Option+T** starts a 25-minute focus timer, then pauses and resumes it. The clock's panel also has 50 and 90. Click the timer to add time or stop it.
+- When the left side runs out of room, the song hides first, then the app's name (`priority` in `shell/shell.luau`).
+- **Option+Shift+I** brings back the real macOS menu bar; press it again to return.
+- To add, move or remove items, right-click the bar and choose **Edit Bar…**, or edit `shell/shell.luau`.
+- The shortcuts are in `init.luau`. Leave Option+I unassigned in OmniWM's settings, or it warns about a clash.
+- Window corners are a macOS setting, not OmniWM's: `defaults write -g NSConvolutionOverride1 -float 6`. `0.01` is square (`0` does nothing), and `defaults delete -g NSConvolutionOverride1` restores the default. Apps pick it up when they reopen.
+- If OmniWM crashes, macOS may keep its menu bar hidden. Reopen OmniWM to fix it.
+
 ## Hotkeys
 
 Do **not** hand-author `settings.json` in this repo. OmniWM owns the schema; configure in **OmniWM → Settings → Hotkeys** and align with the prior AeroSpace layout where it makes sense: **Option+hjkl** focus, **Option+Shift+hjkl** move, **Option+digit or letter** to switch workspace, **Option+Shift+digit or letter** to move the focused window. Decide deliberately how **Option+Tab** interacts with workspace back-and-forth so shortcuts do not collide. When satisfied, export or reveal settings from OmniWM; you may copy an export into this repo as a backup under a filename you choose.

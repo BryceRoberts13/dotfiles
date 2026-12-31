@@ -1,0 +1,42 @@
+{
+  "label": "Everforest",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#d3c6aa",
+    "flamingo": "#dba99a",
+    "pink": "#d699b6",
+    "mauve": "#a7c080",
+    "red": "#e67e80",
+    "maroon": "#e69875",
+    "peach": "#e69875",
+    "yellow": "#dbbc7f",
+    "green": "#a7c080",
+    "teal": "#83c092",
+    "sky": "#9cc9c0",
+    "sapphire": "#7fbbb3",
+    "blue": "#7fbbb3",
+    "lavender": "#b5c9c2",
+    "text": "#d3c6aa",
+    "subtext1": "#bfb79f",
+    "subtext0": "#9da9a0",
+    "overlay2": "#859289",
+    "overlay1": "#7a8478",
+    "overlay0": "#6c7a75",
+    "surface2": "#56635f",
+    "surface1": "#475258",
+    "surface0": "#343f44",
+    "base": "#2d353b",
+    "mantle": "#272e33",
+    "crust": "#232a2e"
+  }
+}

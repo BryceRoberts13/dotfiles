@@ -1,0 +1,143 @@
+/* Zen in the same style as my Spotify theme: one font and palette from the `theme` command,
+   terminal-style panes. Base colors: github.com/catppuccin/zen-browser (MIT). */
+@import url("colors.css"); /* written by the `theme` command */
+@import url("catppuccin-chrome.css");
+
+:root {
+  --tui-font: var(--theme-mono);
+  --tui-bg: var(--ctp-base);
+  --tui-line: var(--ctp-surface1);
+  --tui-search: var(--ctp-lavender);
+  --tui-tabs: var(--ctp-blue);
+  --tui-main: var(--ctp-mauve);
+
+  --zen-border-radius: 0px !important;
+  --zen-native-inner-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --panel-border-color: var(--tui-main) !important;
+  --zen-main-browser-background: var(--tui-bg) !important;
+  --zen-main-browser-background-toolbar: var(--tui-bg) !important;
+  --zen-themed-toolbar-bg: var(--tui-bg) !important;
+}
+
+#main-window, #main-window * { font-family: var(--tui-font) !important; }
+
+/* one flat background */
+#zen-main-app-wrapper,
+#zen-browser-background,
+#zen-toolbar-background,
+#navigator-toolbox,
+#TabsToolbar,
+hbox#titlebar,
+#zen-appcontent-navbar-container {
+  background: var(--tui-bg) !important;
+}
+#zen-browser-background::before, #zen-browser-background::after,
+#zen-toolbar-background::before, #zen-toolbar-background::after {
+  display: none !important;
+}
+
+/* ---- panes: a thin box plus a label sitting on its top edge ---- */
+#nav-bar, #titlebar, #tabbrowser-tabbox { position: relative !important; }
+
+#nav-bar::before, #titlebar::before, #tabbrowser-tabbox::before {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--tui-line);
+  pointer-events: none;
+  z-index: 1;
+  transition: border-color 0.2s ease;
+}
+#nav-bar::after, #titlebar::after, #tabbrowser-tabbox::after {
+  position: absolute;
+  padding: 0 4px;
+  background: var(--tui-bg);
+  font: 12px/14px var(--tui-font);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Search */
+:root[zen-single-toolbar="true"] #nav-bar { margin-top: 8px !important; }
+:root:not([zen-single-toolbar="true"]) #nav-bar::before,
+:root:not([zen-single-toolbar="true"]) #nav-bar::after { display: none; }
+#nav-bar::before { inset: 0; }
+#nav-bar::after  { content: "Search"; top: -7px; left: 8px; color: var(--tui-search); }
+#nav-bar:hover::before { border-color: var(--tui-search); }
+
+/* Tabs */
+#titlebar { margin-top: 14px !important; }
+#titlebar::before { inset: 0 0 36px 0; }
+#titlebar::after  { content: "Tabs"; top: -7px; left: 8px; color: var(--tui-tabs); }
+#titlebar:hover::before { border-color: var(--tui-tabs); }
+
+/* Main: the box sits just outside the page, so it never covers a website */
+#zen-tabbox-wrapper { margin: 16px 14px 14px 8px !important; }
+#tabbrowser-tabbox::before { inset: -6px; }
+#tabbrowser-tabbox::after  { content: "Main"; top: -13px; left: 4px; color: var(--tui-main); }
+#tabbrowser-tabbox:hover::before { border-color: var(--tui-main); }
+.browserSidebarContainer { border-radius: 0 !important; box-shadow: none !important; }
+
+/* full-screen video gets the whole screen back */
+:root[inDOMFullscreen="true"] #zen-tabbox-wrapper { margin: 0 !important; }
+:root[inDOMFullscreen="true"] #tabbrowser-tabbox::before,
+:root[inDOMFullscreen="true"] #tabbrowser-tabbox::after { display: none; }
+
+/* icons-only sidebar has no room for labels */
+:root:not([zen-sidebar-expanded="true"]) :is(#nav-bar, #titlebar)::after { display: none; }
+
+/* ---- tabs ---- */
+.tab-background { border-radius: 0 !important; box-shadow: none !important; }
+.tabbrowser-tab[selected] .tab-background {
+  background: var(--ctp-surface0) !important;
+  border-left: 2px solid var(--tui-tabs) !important;
+}
+.tabbrowser-tab[selected] .tab-label { color: var(--ctp-text) !important; }
+.tabbrowser-tab:not([selected]) .tab-label { color: var(--ctp-subtext0) !important; }
+.zen-current-workspace-indicator-name { color: var(--tui-tabs) !important; }
+
+/* ---- address bar ---- */
+#urlbar, .urlbar-background, .urlbar-input-container { border-radius: 0 !important; }
+.urlbar-background { background: transparent !important; box-shadow: none !important; outline: none !important; }
+#urlbar:is([open], [breakout-extend]) .urlbar-background,
+#urlbar[zen-floating-urlbar="true"] .urlbar-background {
+  background: var(--tui-bg) !important;
+  outline: 1px solid var(--tui-search) !important;
+}
+.urlbarView-row { border-radius: 0 !important; }
+.urlbarView-row[selected] .urlbarView-row-inner { background: var(--ctp-surface0) !important; }
+
+/* ---- menus ---- */
+menupopup, panel {
+  --panel-background: var(--tui-bg) !important;
+  --panel-background-color: var(--tui-bg) !important;
+  --panel-border-radius: 0px !important;
+}
+
+/* ---- banner on an empty new tab ---- */
+:root[zen-has-empty-tab] #tabbrowser-tabpanels { background: var(--tui-bg) !important; }
+:root[zen-has-empty-tab] #tabbrowser-tabpanels::before {
+  content: "                         __        _ \A  ____  ___  ____        / /___  __(_)\A /_  / / _ \\/ __ \\______/ __/ / / / / \A  / /_/  __/ / / /_____/ /_/ /_/ / /  \A /___/\\___/_/ /_/      \\__/\\__,_/_/   ";
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  white-space: pre;
+  font: 14px/1.2 var(--tui-font);
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+  color: var(--tui-main);
+  pointer-events: none;
+}
+/* the empty page itself is a see-through white layer; clear it */
+:root[zen-has-empty-tab="true"] #tabbrowser-tabpanels browser { background: transparent !important; }
+
+/* New Tab button while a new tab is open */
+#tabs-newtab-button, #tabs-newtab-button * { border-radius: 0 !important; }
+:root[zen-has-empty-tab="true"] #tabs-newtab-button { background: var(--ctp-surface0) !important; }

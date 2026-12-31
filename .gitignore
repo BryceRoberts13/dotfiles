@@ -120,6 +120,7 @@ herdr/.plugins.lock
 # OmniWM backup
 omniwm/settings.toml.pre-restore
 omniwm/settings.toml.pre-v5
+omniwm/shell/fonts/
 
 # Codex local state
 .codex/
@@ -152,3 +153,21 @@ gemini/state.json
 gemini/config/mcp_config.json
 gemini/config/.remote_plugin_sync_state.lock
 gemini/config/remote_plugin_sync_state.json
+
+# imsg-tui: favorites are names of people I text
+imsg-tui/
+
+# theme: "Spotify still needs restarting" marker
+theme/generated/.spotify-needs-apply
+
+# theme: browser colors, rebuilt by the `theme` command
+theme/browser/*/Cached Theme.pak
+
+# omniwm: built from menus.swift
+omniwm/menus/menus
+
+# spotify-keys: built from spotify-keys.swift
+spotify-keys/spotify-keys
+
+# ghostty: built from carve.rs
+ghostty/ghostty-carve

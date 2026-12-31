@@ -10,11 +10,19 @@
                                 "from": {
                                     "key_code": "spacebar",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -26,11 +34,19 @@
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -42,14 +58,19 @@
                                 "from": {
                                     "key_code": "q",
                                     "modifiers": {
-                                        "mandatory": ["command", "shift"],
+                                        "mandatory": [
+                                            "command",
+                                            "shift"
+                                        ],
                                         "optional": []
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "q",
-                                        "modifiers": ["left_command"]
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -58,14 +79,18 @@
                                 "from": {
                                     "key_code": "q",
                                     "modifiers": {
-                                        "mandatory": ["command"],
+                                        "mandatory": [
+                                            "command"
+                                        ],
                                         "optional": []
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "h",
-                                        "modifiers": ["left_command"]
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -79,22 +104,38 @@
                                 "from": {
                                     "key_code": "n",
                                     "modifiers": {
-                                        "mandatory": ["option"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" next'" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" next'"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "p",
                                     "modifiers": {
-                                        "mandatory": ["option"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" prev'" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" prev'"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -105,7 +146,11 @@
                             {
                                 "from": {
                                     "key_code": "caps_lock",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -113,7 +158,11 @@
                                         "lazy": true
                                     }
                                 ],
-                                "to_if_alone": [{ "key_code": "escape" }],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -125,44 +174,76 @@
                                 "from": {
                                     "key_code": "h",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "left_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "left_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "j",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "down_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "down_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "k",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "up_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "up_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "l",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "right_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "right_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -182,11 +263,306 @@
                                 "from": {
                                     "key_code": "o",
                                     "modifiers": {
-                                        "mandatory": ["command"],
+                                        "mandatory": [
+                                            "command"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/open-finder-selection-in-cursor.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/open-finder-selection-in-cursor.sh"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Zen: Ctrl+H/L → previous/next tab, Cmd+K → toggle sidebar",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^app\\.zen-browser\\.zen$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "page_up",
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^app\\.zen-browser\\.zen$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "page_down",
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^app\\.zen-browser\\.zen$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "h",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_option"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Chrome: Cmd+Opt+H → collapse/expand vertical tabs, Cmd+Opt+L → toggle Claude sidebar, Cmd+Opt+K → search tabs",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.google\\.Chrome$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "l",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.google\\.Chrome$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "e",
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.google\\.Chrome$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "a",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "LibreWolf: Cmd+Opt+H → toggle sidebar, Ctrl+H/Ctrl+L → focus sidebar/page",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^net\\.librewolf\\.librewolf$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "z",
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^net\\.librewolf\\.librewolf$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f6",
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^net\\.librewolf\\.librewolf$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f6"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -195,11 +571,19 @@
             },
             "devices": [
                 {
-                    "identifiers": { "is_keyboard": true },
+                    "identifiers": {
+                        "is_keyboard": true
+                    },
                     "simple_modifications": [
                         {
-                            "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
-                            "to": [{ "key_code": "caps_lock" }]
+                            "from": {
+                                "apple_vendor_top_case_key_code": "keyboard_fn"
+                            },
+                            "to": [
+                                {
+                                    "key_code": "caps_lock"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -207,11 +591,19 @@
             "name": "Default profile",
             "simple_modifications": [
                 {
-                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
-                    "to": [{ "key_code": "caps_lock" }]
+                    "from": {
+                        "apple_vendor_top_case_key_code": "keyboard_fn"
+                    },
+                    "to": [
+                        {
+                            "key_code": "caps_lock"
+                        }
+                    ]
                 }
             ],
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            "virtual_hid_keyboard": {
+                "keyboard_type_v2": "ansi"
+            }
         },
         {
             "complex_modifications": {
@@ -223,10 +615,20 @@
                                 "description": "Tap Left Shift to activate Shift Leader mode, hold for normal shift",
                                 "from": {
                                     "key_code": "left_shift",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
-                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 1000 },
-                                "to": [{ "key_code": "left_shift" }],
+                                "parameters": {
+                                    "basic.to_delayed_action_delay_milliseconds": 1000
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_shift"
+                                    }
+                                ],
                                 "to_delayed_action": {
                                     "to_if_invoked": [
                                         {
@@ -251,10 +653,20 @@
                                 "description": "Tap Right Shift to activate Shift Leader mode, hold for normal shift",
                                 "from": {
                                     "key_code": "right_shift",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
-                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 1000 },
-                                "to": [{ "key_code": "right_shift" }],
+                                "parameters": {
+                                    "basic.to_delayed_action_delay_milliseconds": 1000
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "right_shift"
+                                    }
+                                ],
                                 "to_delayed_action": {
                                     "to_if_invoked": [
                                         {
@@ -286,8 +698,12 @@
                                 "description": "Shift Leader + JK -> Maximize",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "j" },
-                                        { "key_code": "k" }
+                                        {
+                                            "key_code": "j"
+                                        },
+                                        {
+                                            "key_code": "k"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -299,7 +715,10 @@
                                     },
                                     {
                                         "key_code": "f",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -315,8 +734,12 @@
                                 "description": "Shift Leader + KL -> Top Right",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "k" },
-                                        { "key_code": "l" }
+                                        {
+                                            "key_code": "k"
+                                        },
+                                        {
+                                            "key_code": "l"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -328,7 +751,11 @@
                                     },
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -344,8 +771,12 @@
                                 "description": "Shift Leader + JL -> Lower Right",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "j" },
-                                        { "key_code": "l" }
+                                        {
+                                            "key_code": "j"
+                                        },
+                                        {
+                                            "key_code": "l"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -357,7 +788,11 @@
                                     },
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -373,8 +808,12 @@
                                 "description": "Shift Leader + JH -> Lower Left",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "j" },
-                                        { "key_code": "h" }
+                                        {
+                                            "key_code": "j"
+                                        },
+                                        {
+                                            "key_code": "h"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -386,7 +825,11 @@
                                     },
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -402,8 +845,12 @@
                                 "description": "Shift Leader + KH -> Top Left",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "k" },
-                                        { "key_code": "h" }
+                                        {
+                                            "key_code": "k"
+                                        },
+                                        {
+                                            "key_code": "h"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -415,7 +862,11 @@
                                     },
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_option", "left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -431,8 +882,12 @@
                                 "description": "Shift Leader + F + D -> Open Finder to Downloads",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "f" },
-                                        { "key_code": "d" }
+                                        {
+                                            "key_code": "f"
+                                        },
+                                        {
+                                            "key_code": "d"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -442,7 +897,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open ~/Downloads" }
+                                    {
+                                        "shell_command": "open ~/Downloads"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -457,8 +914,12 @@
                                 "description": "Shift Leader + F + G -> Open Finder to Documents",
                                 "from": {
                                     "simultaneous": [
-                                        { "key_code": "f" },
-                                        { "key_code": "g" }
+                                        {
+                                            "key_code": "f"
+                                        },
+                                        {
+                                            "key_code": "g"
+                                        }
                                     ]
                                 },
                                 "to": [
@@ -468,7 +929,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open ~/Documents" }
+                                    {
+                                        "shell_command": "open ~/Documents"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -481,7 +944,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + H -> Left Half",
-                                "from": { "key_code": "h" },
+                                "from": {
+                                    "key_code": "h"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -491,7 +956,10 @@
                                     },
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -505,7 +973,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + L -> Right Half",
-                                "from": { "key_code": "l" },
+                                "from": {
+                                    "key_code": "l"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -515,7 +985,10 @@
                                     },
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -529,7 +1002,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + K -> Top Half",
-                                "from": { "key_code": "k" },
+                                "from": {
+                                    "key_code": "k"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -539,7 +1014,10 @@
                                     },
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -553,7 +1031,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + J -> Bottom Half",
-                                "from": { "key_code": "j" },
+                                "from": {
+                                    "key_code": "j"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -563,7 +1043,10 @@
                                     },
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -577,7 +1060,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + T -> Open Ghostty",
-                                "from": { "key_code": "t" },
+                                "from": {
+                                    "key_code": "t"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -585,7 +1070,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a Ghostty" }
+                                    {
+                                        "shell_command": "open -a Ghostty"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -598,7 +1085,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + S -> Open Spotify",
-                                "from": { "key_code": "s" },
+                                "from": {
+                                    "key_code": "s"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -606,7 +1095,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'Spotify'" }
+                                    {
+                                        "shell_command": "open ~/'Applications/Spotify TUI.app'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -619,7 +1110,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Z -> Deactivate",
-                                "from": { "key_code": "z" },
+                                "from": {
+                                    "key_code": "z"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -639,7 +1132,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + O -> Deactivate",
-                                "from": { "key_code": "o" },
+                                "from": {
+                                    "key_code": "o"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -659,7 +1154,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + F -> Open Finder to Desktop",
-                                "from": { "key_code": "f" },
+                                "from": {
+                                    "key_code": "f"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -667,7 +1164,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open ~/Desktop" }
+                                    {
+                                        "shell_command": "open ~/Desktop"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -680,7 +1179,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + C -> Open Clock",
-                                "from": { "key_code": "c" },
+                                "from": {
+                                    "key_code": "c"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -688,7 +1189,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'Clock'" }
+                                    {
+                                        "shell_command": "open -a 'Clock'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -701,7 +1204,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + M -> Open Messages",
-                                "from": { "key_code": "m" },
+                                "from": {
+                                    "key_code": "m"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -709,7 +1214,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'Messages'" }
+                                    {
+                                        "shell_command": "open -a 'Messages'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -722,7 +1229,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 1 -> Deactivate",
-                                "from": { "key_code": "1" },
+                                "from": {
+                                    "key_code": "1"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -742,7 +1251,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 2 -> Desktop 2",
-                                "from": { "key_code": "2" },
+                                "from": {
+                                    "key_code": "2"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -752,7 +1263,10 @@
                                     },
                                     {
                                         "key_code": "2",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -766,7 +1280,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 3 -> Desktop 3",
-                                "from": { "key_code": "3" },
+                                "from": {
+                                    "key_code": "3"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -776,7 +1292,10 @@
                                     },
                                     {
                                         "key_code": "3",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -790,7 +1309,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 4 -> Desktop 4",
-                                "from": { "key_code": "4" },
+                                "from": {
+                                    "key_code": "4"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -800,7 +1321,10 @@
                                     },
                                     {
                                         "key_code": "4",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -814,7 +1338,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 5 -> Desktop 5",
-                                "from": { "key_code": "5" },
+                                "from": {
+                                    "key_code": "5"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -824,7 +1350,10 @@
                                     },
                                     {
                                         "key_code": "5",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -838,7 +1367,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 6 -> Desktop 6",
-                                "from": { "key_code": "6" },
+                                "from": {
+                                    "key_code": "6"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -848,7 +1379,10 @@
                                     },
                                     {
                                         "key_code": "6",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -862,7 +1396,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 7 -> Desktop 7",
-                                "from": { "key_code": "7" },
+                                "from": {
+                                    "key_code": "7"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -872,7 +1408,10 @@
                                     },
                                     {
                                         "key_code": "7",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -886,7 +1425,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 8 -> Desktop 8",
-                                "from": { "key_code": "8" },
+                                "from": {
+                                    "key_code": "8"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -896,7 +1437,10 @@
                                     },
                                     {
                                         "key_code": "8",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -910,7 +1454,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 9 -> Desktop 9",
-                                "from": { "key_code": "9" },
+                                "from": {
+                                    "key_code": "9"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -920,7 +1466,10 @@
                                     },
                                     {
                                         "key_code": "9",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -934,7 +1483,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + 0 -> Desktop 10",
-                                "from": { "key_code": "0" },
+                                "from": {
+                                    "key_code": "0"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -944,7 +1495,10 @@
                                     },
                                     {
                                         "key_code": "0",
-                                        "modifiers": ["left_option", "left_command"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -960,7 +1514,11 @@
                                 "description": "Shift Leader + Shift + 1 -> Run workspace-1.sh",
                                 "from": {
                                     "key_code": "1",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -969,7 +1527,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-1.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-1.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -984,7 +1544,11 @@
                                 "description": "Shift Leader + Shift + 2 -> Run workspace-2.sh",
                                 "from": {
                                     "key_code": "2",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -993,7 +1557,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-2.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-2.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1008,7 +1574,11 @@
                                 "description": "Shift Leader + Shift + 3 -> Run workspace-3.sh",
                                 "from": {
                                     "key_code": "3",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1017,7 +1587,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-3.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-3.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1032,7 +1604,11 @@
                                 "description": "Shift Leader + Shift + 4 -> Run workspace-4.sh",
                                 "from": {
                                     "key_code": "4",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1041,7 +1617,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-4.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-4.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1056,7 +1634,11 @@
                                 "description": "Shift Leader + Shift + 5 -> Run workspace-5.sh",
                                 "from": {
                                     "key_code": "5",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1065,7 +1647,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-5.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-5.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1080,7 +1664,11 @@
                                 "description": "Shift Leader + Shift + 6 -> Run workspace-6.sh",
                                 "from": {
                                     "key_code": "6",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1089,7 +1677,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-6.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-6.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1104,7 +1694,11 @@
                                 "description": "Shift Leader + Shift + 7 -> Run workspace-7.sh",
                                 "from": {
                                     "key_code": "7",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1113,7 +1707,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-7.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-7.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1128,7 +1724,11 @@
                                 "description": "Shift Leader + Shift + 8 -> Run workspace-8.sh",
                                 "from": {
                                     "key_code": "8",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1137,7 +1737,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-8.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-8.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1152,7 +1754,11 @@
                                 "description": "Shift Leader + Shift + 9 -> Run workspace-9.sh",
                                 "from": {
                                     "key_code": "9",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1161,7 +1767,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-9.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-9.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1176,7 +1784,11 @@
                                 "description": "Shift Leader + Shift + 0 -> Run workspace-10.sh",
                                 "from": {
                                     "key_code": "0",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1185,7 +1797,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-10.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/workspaces/workspace-10.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1198,7 +1812,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + A -> Deactivate",
-                                "from": { "key_code": "a" },
+                                "from": {
+                                    "key_code": "a"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1218,7 +1834,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + B -> Deactivate",
-                                "from": { "key_code": "b" },
+                                "from": {
+                                    "key_code": "b"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1238,7 +1856,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + D -> Deactivate",
-                                "from": { "key_code": "d" },
+                                "from": {
+                                    "key_code": "d"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1258,7 +1878,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + E -> Open Zen",
-                                "from": { "key_code": "e" },
+                                "from": {
+                                    "key_code": "e"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1266,7 +1888,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'Zen'" }
+                                    {
+                                        "shell_command": "open -a 'Zen'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1279,7 +1903,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + G -> Open Grok Build IDE",
-                                "from": { "key_code": "g" },
+                                "from": {
+                                    "key_code": "g"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1287,7 +1913,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "/Users/bryceroberts/.config/karabiner/open-cursor-ide.sh" }
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/open-cursor-ide.sh"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1300,7 +1928,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + I -> Deactivate",
-                                "from": { "key_code": "i" },
+                                "from": {
+                                    "key_code": "i"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1320,7 +1950,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + N -> Deactivate",
-                                "from": { "key_code": "n" },
+                                "from": {
+                                    "key_code": "n"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1340,7 +1972,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + P -> Deactivate",
-                                "from": { "key_code": "p" },
+                                "from": {
+                                    "key_code": "p"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1359,8 +1993,10 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Shift Leader + Q -> Open Comet",
-                                "from": { "key_code": "q" },
+                                "description": "Shift Leader + Q -> Open Google Chrome",
+                                "from": {
+                                    "key_code": "q"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1368,7 +2004,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'Comet'" }
+                                    {
+                                        "shell_command": "open -a 'Google Chrome'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1381,7 +2019,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + R -> Deactivate",
-                                "from": { "key_code": "r" },
+                                "from": {
+                                    "key_code": "r"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1401,7 +2041,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + U -> Deactivate",
-                                "from": { "key_code": "u" },
+                                "from": {
+                                    "key_code": "u"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1421,7 +2063,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + V -> Open T3 Code",
-                                "from": { "key_code": "v" },
+                                "from": {
+                                    "key_code": "v"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1429,7 +2073,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'T3 Code (Beta)'" }
+                                    {
+                                        "shell_command": "open -a 'T3 Code (Beta)'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1442,7 +2088,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + W -> Open Helium",
-                                "from": { "key_code": "w" },
+                                "from": {
+                                    "key_code": "w"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1450,7 +2098,9 @@
                                             "value": 0
                                         }
                                     },
-                                    { "shell_command": "open -a 'Helium'" }
+                                    {
+                                        "shell_command": "open -a 'Helium'"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -1463,7 +2113,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + X -> Deactivate",
-                                "from": { "key_code": "x" },
+                                "from": {
+                                    "key_code": "x"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1483,7 +2135,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Y -> Deactivate",
-                                "from": { "key_code": "y" },
+                                "from": {
+                                    "key_code": "y"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1503,7 +2157,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Space -> Deactivate",
-                                "from": { "key_code": "spacebar" },
+                                "from": {
+                                    "key_code": "spacebar"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1523,7 +2179,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Enter -> Deactivate",
-                                "from": { "key_code": "return_or_enter" },
+                                "from": {
+                                    "key_code": "return_or_enter"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1543,7 +2201,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Escape -> Deactivate",
-                                "from": { "key_code": "escape" },
+                                "from": {
+                                    "key_code": "escape"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1563,7 +2223,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Tab -> Deactivate",
-                                "from": { "key_code": "tab" },
+                                "from": {
+                                    "key_code": "tab"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1583,7 +2245,9 @@
                                     }
                                 ],
                                 "description": "Shift Leader + Backspace -> Deactivate",
-                                "from": { "key_code": "delete_or_backspace" },
+                                "from": {
+                                    "key_code": "delete_or_backspace"
+                                },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -1606,7 +2270,11 @@
                             {
                                 "from": {
                                     "key_code": "tab",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1614,7 +2282,11 @@
                                         "lazy": true
                                     }
                                 ],
-                                "to_if_alone": [{ "key_code": "tab" }],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "tab"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1625,7 +2297,11 @@
                             {
                                 "from": {
                                     "key_code": "caps_lock",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -1633,15 +2309,27 @@
                                         "lazy": true
                                     }
                                 ],
-                                "to_if_alone": [{ "key_code": "escape" }],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "fn",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "caps_lock" }],
+                                "to": [
+                                    {
+                                        "key_code": "caps_lock"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1653,44 +2341,76 @@
                                 "from": {
                                     "key_code": "h",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "left_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "left_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "j",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "down_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "down_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "k",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "up_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "up_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "l",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "right_command"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "key_code": "right_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "right_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1703,22 +2423,38 @@
                                 "from": {
                                     "key_code": "n",
                                     "modifiers": {
-                                        "mandatory": ["option"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" next'" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" next'"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "from": {
                                     "key_code": "p",
                                     "modifiers": {
-                                        "mandatory": ["option"],
-                                        "optional": ["any"]
+                                        "mandatory": [
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
                                     }
                                 },
-                                "to": [{ "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" prev'" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/bin/sh -c 'exec \"$HOME/.config/omniwm/scripts/workspace-cycle-global.sh\" prev'"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1730,11 +2466,19 @@
                                 "from": {
                                     "key_code": "spacebar",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1746,11 +2490,184 @@
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Media keys → Spotify, never Apple Music (see spotify-keys/)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "f7",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys previous"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "f8",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys toggle"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "f9",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys next"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "consumer_key_code": "play_or_pause",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys toggle"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "consumer_key_code": "rewind",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys previous"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "consumer_key_code": "scan_previous_track",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys previous"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "consumer_key_code": "fast_forward",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys next"
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "consumer_key_code": "scan_next_track",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "~/.config/spotify-keys/spotify-keys next"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Grok Build: Cmd+Q → Hide (the app has no hide command to bind)",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.todesktop\\.230313mzl4w4u92$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "h",
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1770,11 +2687,306 @@
                                 "from": {
                                     "key_code": "o",
                                     "modifiers": {
-                                        "mandatory": ["command"],
+                                        "mandatory": [
+                                            "command"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/open-finder-selection-in-cursor.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/open-finder-selection-in-cursor.sh"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Zen: Ctrl+H/L → previous/next tab, Cmd+K → toggle sidebar",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^app\\.zen-browser\\.zen$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "page_up",
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^app\\.zen-browser\\.zen$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "page_down",
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^app\\.zen-browser\\.zen$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "h",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_option"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Chrome: Cmd+Opt+H → collapse/expand vertical tabs, Cmd+Opt+L → toggle Claude sidebar, Cmd+Opt+K → search tabs",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.google\\.Chrome$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "l",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.google\\.Chrome$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "e",
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.google\\.Chrome$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "a",
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "LibreWolf: Cmd+Opt+H → toggle sidebar, Ctrl+H/Ctrl+L → focus sidebar/page",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^net\\.librewolf\\.librewolf$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "z",
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^net\\.librewolf\\.librewolf$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f6",
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^net\\.librewolf\\.librewolf$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f6"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1783,7 +2995,9 @@
             },
             "name": "Shift Leader",
             "selected": true,
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            "virtual_hid_keyboard": {
+                "keyboard_type_v2": "ansi"
+            }
         },
         {
             "complex_modifications": {
@@ -1795,11 +3009,19 @@
                                 "from": {
                                     "key_code": "spacebar",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1811,11 +3033,19 @@
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -1823,7 +3053,9 @@
                 ]
             },
             "name": "Off",
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            "virtual_hid_keyboard": {
+                "keyboard_type_v2": "ansi"
+            }
         },
         {
             "complex_modifications": {
@@ -1841,12 +3073,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f1",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f1",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1861,12 +3103,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f2",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f2",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1881,12 +3133,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f3",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f3",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1901,12 +3163,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f4",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f4",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1921,12 +3193,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f5",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f5",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1941,12 +3223,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f6",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f6",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1961,12 +3253,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f7",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f7",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -1981,12 +3283,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f8",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f8",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -2001,12 +3313,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f9",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f9",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -2021,12 +3343,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f10",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f10",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -2041,12 +3373,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f11",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f11",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -2061,12 +3403,22 @@
                                 ],
                                 "from": {
                                     "key_code": "f12",
-                                    "modifiers": { "optional": ["caps_lock", "command", "control", "option", "shift"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock",
+                                            "command",
+                                            "control",
+                                            "option",
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "f12",
-                                        "modifiers": ["fn"]
+                                        "modifiers": [
+                                            "fn"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -2080,11 +3432,19 @@
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-league-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -2096,11 +3456,19 @@
                                 "from": {
                                     "key_code": "spacebar",
                                     "modifiers": {
-                                        "mandatory": ["command", "option", "control"],
+                                        "mandatory": [
+                                            "command",
+                                            "option",
+                                            "control"
+                                        ],
                                         "optional": []
                                     }
                                 },
-                                "to": [{ "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh" }],
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/bryceroberts/.config/karabiner/toggle-off-profile.sh"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -2108,7 +3476,9 @@
                 ]
             },
             "name": "League",
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            "virtual_hid_keyboard": {
+                "keyboard_type_v2": "ansi"
+            }
         }
     ]
 }

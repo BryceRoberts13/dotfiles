@@ -1,0 +1,640 @@
+#!/usr/bin/env python3
+"""One place for sidebar toggle, pane focus, and tab search keys. Settings live in ~/.config/keys/keys.conf.
+
+  keys                      show the current bindings
+  keys apply                apply keys.conf everywhere
+  keys set <NAME> <chord>   change one binding in keys.conf and apply it everywhere
+
+  --files-only              only write files, skip macOS defaults
+"""
+import json
+import re
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+HOME = Path.home()
+CONFIG = HOME / ".config"
+ROOT = CONFIG / "keys"
+CONF = ROOT / "keys.conf"
+STATE = ROOT / "current.json"
+
+NAMES = ("SIDEBAR_LEFT", "SIDEBAR_RIGHT", "FOCUS_LEFT", "FOCUS_RIGHT", "TAB_SEARCH")
+MOD_ALIASES = {
+    "cmd": "cmd", "command": "cmd", "meta": "cmd", "super": "cmd", "mod": "cmd",
+    "opt": "opt", "option": "opt", "alt": "opt",
+    "ctrl": "ctrl", "control": "ctrl",
+    "shift": "shift",
+}
+MOD_ORDER = ("cmd", "ctrl", "opt", "shift")
+
+
+@dataclass(frozen=True)
+class Chord:
+    mods: frozenset[str]
+    key: str
+
+    @classmethod
+    def parse(cls, raw: str) -> "Chord":
+        parts = [p.strip().lower() for p in raw.strip().split("+") if p.strip()]
+        if not parts:
+            sys.exit(f"Empty key chord: {raw!r}")
+        key = parts[-1]
+        if key in MOD_ALIASES:
+            sys.exit(f"Chord {raw!r} is missing a non-modifier key")
+        mods = set()
+        for p in parts[:-1]:
+            if p not in MOD_ALIASES:
+                sys.exit(f"Unknown modifier {p!r} in chord {raw!r}")
+            mods.add(MOD_ALIASES[p])
+        return cls(frozenset(mods), key)
+
+    def canonical(self) -> str:
+        ms = [m for m in MOD_ORDER if m in self.mods]
+        return "+".join([*ms, self.key])
+
+    def vscode(self) -> str:
+        m_map = {"cmd": "cmd", "ctrl": "ctrl", "opt": "alt", "shift": "shift"}
+        ms = [m_map[m] for m in MOD_ORDER if m in self.mods]
+        return "+".join([*ms, self.key])
+
+    def t3(self) -> str:
+        m_map = {"cmd": "mod", "ctrl": "ctrl", "opt": "alt", "shift": "shift"}
+        ms = [m_map[m] for m in MOD_ORDER if m in self.mods]
+        return "+".join([*ms, self.key])
+
+    def zed(self) -> str:
+        m_map = {"cmd": "cmd", "ctrl": "ctrl", "opt": "alt", "shift": "shift"}
+        ms = [m_map[m] for m in MOD_ORDER if m in self.mods]
+        return "-".join([*ms, self.key])
+
+    def ghostty(self) -> str:
+        m_map = {"cmd": "super", "ctrl": "ctrl", "opt": "alt", "shift": "shift"}
+        ms = [m_map[m] for m in MOD_ORDER if m in self.mods]
+        return "+".join([*ms, self.key])
+
+    def alacritty(self) -> tuple[str, str]:
+        m_map = {"cmd": "Super", "ctrl": "Control", "opt": "Alt", "shift": "Shift"}
+        ms = [m_map[m] for m in MOD_ORDER if m in self.mods]
+        key = self.key.upper() if len(self.key) == 1 else self.key
+        return key, "|".join(ms)
+
+    def nvim(self) -> str:
+        m_map = {"cmd": "D", "ctrl": "C", "opt": "M", "shift": "S"}
+        ms = [m_map[m] for m in ("ctrl", "cmd", "opt", "shift") if m in self.mods]
+        return f"<{'-'.join([*ms, self.key])}>" if ms else self.key
+
+    def tmux(self) -> str:
+        m_map = {"ctrl": "C", "opt": "M", "shift": "S"}
+        if "cmd" in self.mods:
+            return ""
+        ms = [m_map[m] for m in ("ctrl", "opt", "shift") if m in self.mods]
+        return f"{'-'.join([*ms, self.key])}" if ms else self.key
+
+    def karabiner_from(self) -> dict:
+        m_map = {"cmd": "command", "opt": "option", "ctrl": "control", "shift": "shift"}
+        ms = [m_map[m] for m in ("cmd", "opt", "ctrl", "shift") if m in self.mods]
+        res: dict = {"key_code": self.key}
+        if ms:
+            res["modifiers"] = {"mandatory": ms, "optional": ["caps_lock"]}
+        return res
+
+    def obsidian(self) -> dict:
+        m_map = {"cmd": "Mod", "ctrl": "Ctrl", "opt": "Alt", "shift": "Shift"}
+        ms = [m_map[m] for m in ("cmd", "ctrl", "opt", "shift") if m in self.mods]
+        key = self.key.upper() if len(self.key) == 1 else self.key
+        return {"modifiers": ms, "key": key}
+
+    def js_spec(self) -> dict:
+        if len(self.key) == 1 and self.key.isalpha():
+            code = f"Key{self.key.upper()}"
+        elif len(self.key) == 1 and self.key.isdigit():
+            code = f"Digit{self.key}"
+        else:
+            code = self.key
+        return {
+            "code": code,
+            "meta": "cmd" in self.mods,
+            "alt": "opt" in self.mods,
+            "ctrl": "ctrl" in self.mods,
+            "shift": "shift" in self.mods,
+            "label": self.pretty(),
+        }
+
+    def pretty(self) -> str:
+        m_map = {"cmd": "Cmd", "opt": "Opt", "ctrl": "Ctrl", "shift": "Shift"}
+        ms = [m_map[m] for m in ("cmd", "opt", "ctrl", "shift") if m in self.mods]
+        k = self.key.upper() if len(self.key) == 1 else self.key
+        return "+".join([*ms, k])
+
+
+# ---- config / state ---------------------------------------------------------
+
+def read_conf() -> dict[str, Chord]:
+    raw: dict[str, str] = {}
+    for line in CONF.read_text().splitlines():
+        line = line.split("#")[0].strip()
+        if "=" in line:
+            k, v = line.split("=", 1)
+            raw[k.strip()] = v.strip().strip("\"'")
+    missing = [n for n in NAMES if n not in raw]
+    if missing:
+        sys.exit(f"{CONF} is missing: {', '.join(missing)}")
+    return {n: Chord.parse(raw[n]) for n in NAMES}
+
+
+def read_prev() -> dict[str, Chord]:
+    if not STATE.exists():
+        return {}
+    try:
+        data = json.loads(STATE.read_text())
+        return {k: Chord.parse(v) for k, v in data.items() if k in NAMES}
+    except Exception:
+        return {}
+
+
+def write_text(path: Path, text: str) -> bool:
+    if path.exists() and path.read_text() == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return True
+
+
+def strip_jsonc_comments(text: str) -> tuple[list[str], str]:
+    """Split leading // comment header and strip // comments outside strings."""
+    lines = text.splitlines()
+    header: list[str] = []
+    i = 0
+    while i < len(lines) and (lines[i].lstrip().startswith("//") or not lines[i].strip()):
+        header.append(lines[i])
+        i += 1
+    body = "\n".join(lines[i:])
+    out: list[str] = []
+    in_str = False
+    esc = False
+    idx = 0
+    while idx < len(body):
+        ch = body[idx]
+        if in_str:
+            out.append(ch)
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            idx += 1
+        elif ch == '"':
+            in_str = True
+            out.append(ch)
+            idx += 1
+        elif ch == "/" and idx + 1 < len(body) and body[idx + 1] == "/":
+            while idx < len(body) and body[idx] != "\n":
+                idx += 1
+        else:
+            out.append(ch)
+            idx += 1
+    cleaned = re.sub(r",(\s*[}\]])", r"\1", "".join(out))
+    return header, cleaned
+
+
+# ---- targets ----------------------------------------------------------------
+
+def apply_vscode_family(path: Path, keys: dict[str, Chord], prev: dict[str, Chord], mode: str) -> bool:
+    if not path.exists():
+        return False
+    header, cleaned = strip_jsonc_comments(path.read_text())
+    items = json.loads(cleaned)
+    left_k = keys["SIDEBAR_LEFT"].vscode()
+    right_k = keys["SIDEBAR_RIGHT"].vscode()
+    fl_k = keys["FOCUS_LEFT"].vscode()
+    fr_k = keys["FOCUS_RIGHT"].vscode()
+    prev_left = prev.get("SIDEBAR_LEFT", keys["SIDEBAR_LEFT"]).vscode()
+    prev_right = prev.get("SIDEBAR_RIGHT", keys["SIDEBAR_RIGHT"]).vscode()
+
+    found_left = False
+    found_fl = False
+    found_fr = False
+    for entry in items:
+        cmd = entry.get("command")
+        key = entry.get("key")
+        when = entry.get("when")
+        if cmd == "workbench.action.toggleSidebarVisibility" and key != "cmd+k":
+            entry["key"] = left_k
+            found_left = True
+        elif mode == "cursor" and cmd == "workbench.action.toggleAgentsFromKeyboard":
+            entry["key"] = right_k
+        elif mode == "code" and key == prev_right and cmd in (
+            "claude-vscode.editor.openLast",
+            "runCommands",
+            "workbench.action.toggleMaximizeEditorGroup",
+        ):
+            entry["key"] = right_k
+        elif cmd == "workbench.action.navigateLeft" and when == "!terminalFocus":
+            entry["key"] = fl_k
+            found_fl = True
+        elif cmd == "workbench.action.navigateRight" and when == "!terminalFocus":
+            entry["key"] = fr_k
+            found_fr = True
+
+    if not found_left:
+        items.append({"key": left_k, "command": "workbench.action.toggleSidebarVisibility"})
+    if not found_fl:
+        items.append({"key": fl_k, "command": "workbench.action.navigateLeft", "when": "!terminalFocus"})
+    if not found_fr:
+        items.append({"key": fr_k, "command": "workbench.action.navigateRight", "when": "!terminalFocus"})
+
+    prefix = ("\n".join(header) + "\n") if header else ""
+    text = prefix + json.dumps(items, indent=4) + "\n"
+    return write_text(path, text)
+
+
+def apply_t3(keys: dict[str, Chord], prev: dict[str, Chord]) -> bool:
+    path = HOME / ".t3/userdata/keybindings.json"
+    if not path.exists():
+        return False
+    items = json.loads(path.read_text())
+    left_k = keys["SIDEBAR_LEFT"].t3()
+    right_k = keys["SIDEBAR_RIGHT"].t3()
+    fl_k = keys["FOCUS_LEFT"].t3()
+    fr_k = keys["FOCUS_RIGHT"].t3()
+    prev_fl = prev.get("FOCUS_LEFT", keys["FOCUS_LEFT"]).t3()
+    prev_fr = prev.get("FOCUS_RIGHT", keys["FOCUS_RIGHT"]).t3()
+
+    found = {"left": False, "right": False, "fl": False, "fr": False}
+    for entry in items:
+        cmd = entry.get("command")
+        key = entry.get("key")
+        when = entry.get("when")
+        if cmd == "sidebar.toggle" and key not in ("mod+b", "mod+k"):
+            entry["key"] = left_k
+            found["left"] = True
+        elif cmd == "rightPanel.toggle" and key != "mod+alt+b":
+            entry["key"] = right_k
+            found["right"] = True
+        elif cmd == "workspace.focusPrevious" and when == "!terminalFocus" and key == prev_fl:
+            entry["key"] = fl_k
+            found["fl"] = True
+        elif cmd == "workspace.focusNext" and when == "!terminalFocus" and key == prev_fr:
+            entry["key"] = fr_k
+            found["fr"] = True
+
+    if not found["left"]:
+        items.append({"key": left_k, "command": "sidebar.toggle"})
+    if not found["right"]:
+        items.append({"key": right_k, "command": "rightPanel.toggle"})
+    if not found["fl"]:
+        items.append({"key": fl_k, "command": "workspace.focusPrevious", "when": "!terminalFocus"})
+    if not found["fr"]:
+        items.append({"key": fr_k, "command": "workspace.focusNext", "when": "!terminalFocus"})
+
+    return write_text(path, json.dumps(items, indent=2) + "\n")
+
+
+def apply_karabiner(keys: dict[str, Chord]) -> bool:
+    path = CONFIG / "karabiner/karabiner.json"
+    if not path.exists():
+        return False
+    data = json.loads(path.read_text())
+
+    lw_desc = (
+        f"LibreWolf: {keys['SIDEBAR_LEFT'].pretty()} → toggle sidebar, "
+        f"{keys['FOCUS_LEFT'].pretty()}/{keys['FOCUS_RIGHT'].pretty()} → focus sidebar/page"
+    )
+    lw_cond = [{"bundle_identifiers": [r"^net\.librewolf\.librewolf$"], "type": "frontmost_application_if"}]
+    lw_rule = {
+        "description": lw_desc,
+        "manipulators": [
+            {
+                "conditions": lw_cond,
+                "from": keys["SIDEBAR_LEFT"].karabiner_from(),
+                "to": [{"key_code": "z", "modifiers": ["left_control"]}],
+                "type": "basic",
+            },
+            {
+                "conditions": lw_cond,
+                "from": keys["FOCUS_LEFT"].karabiner_from(),
+                "to": [{"key_code": "f6", "modifiers": ["left_shift"]}],
+                "type": "basic",
+            },
+            {
+                "conditions": lw_cond,
+                "from": keys["FOCUS_RIGHT"].karabiner_from(),
+                "to": [{"key_code": "f6"}],
+                "type": "basic",
+            },
+        ],
+    }
+
+    chrome_cond = [{"bundle_identifiers": [r"^com\.google\.Chrome$"], "type": "frontmost_application_if"}]
+    chrome_desc = (
+        f"Chrome: {keys['SIDEBAR_LEFT'].pretty()} → collapse/expand vertical tabs, "
+        f"{keys['SIDEBAR_RIGHT'].pretty()} → toggle Claude sidebar, "
+        f"{keys['TAB_SEARCH'].pretty()} → search tabs"
+    )
+    chrome_rule = {
+        "description": chrome_desc,
+        "manipulators": [
+            {
+                "conditions": chrome_cond,
+                "from": keys["SIDEBAR_LEFT"].karabiner_from(),
+                "to": [{"key_code": "l", "modifiers": ["left_command", "left_shift"]}],
+                "type": "basic",
+            },
+            {
+                "conditions": chrome_cond,
+                "from": keys["SIDEBAR_RIGHT"].karabiner_from(),
+                "to": [{"key_code": "e", "modifiers": ["left_command"]}],
+                "type": "basic",
+            },
+            {
+                "conditions": chrome_cond,
+                "from": keys["TAB_SEARCH"].karabiner_from(),
+                "to": [{"key_code": "a", "modifiers": ["left_command", "left_shift"]}],
+                "type": "basic",
+            },
+        ],
+    }
+
+    for profile in data.get("profiles", []):
+        if profile.get("name") not in ("Default profile", "Shift Leader"):
+            continue
+        rules = profile.setdefault("complex_modifications", {}).setdefault("rules", [])
+
+        def upsert(prefix: str, rule: dict) -> None:
+            for i, existing in enumerate(rules):
+                if existing.get("description", "").startswith(prefix):
+                    rules[i] = rule
+                    return
+            rules.append(rule)
+
+        upsert("Chrome: ", chrome_rule)
+        upsert("LibreWolf: ", lw_rule)
+
+    return write_text(path, json.dumps(data, indent=4, ensure_ascii=False) + "\n")
+
+
+def apply_ghostty(keys: dict[str, Chord]) -> bool:
+    path = CONFIG / "ghostty/config"
+    if not path.exists():
+        return False
+    text = path.read_text()
+    new, n = re.subn(
+        r"^(keybind\s*=\s*)[^=\n]+(=csi:999;204u\s*)$",
+        rf"\g<1>{keys['SIDEBAR_LEFT'].ghostty()}\g<2>",
+        text,
+        flags=re.M,
+    )
+    if n != 1:
+        return False
+    return write_text(path, new)
+
+
+def apply_alacritty(keys: dict[str, Chord]) -> bool:
+    path = CONFIG / "alacritty/alacritty.toml"
+    if not path.exists():
+        return False
+    text = path.read_text()
+    key, mods = keys["SIDEBAR_LEFT"].alacritty()
+    pattern = (
+        r'(\[\[keyboard\.bindings\]\]\nkey = ")[^"]+("\nmods = ")[^"]+("\nchars = "\\u001b\[999;204u")'
+    )
+    new, n = re.subn(pattern, rf"\g<1>{key}\g<2>{mods}\g<3>", text)
+    if n != 1:
+        return False
+    return write_text(path, new)
+
+
+def apply_nvim(keys: dict[str, Chord], prev: dict[str, Chord]) -> bool:
+    path = CONFIG / "nvim/lua/config_1/remaps.lua"
+    if not path.exists():
+        return False
+    text = path.read_text()
+    prev_left = re.escape(prev.get("SIDEBAR_LEFT", keys["SIDEBAR_LEFT"]).nvim())
+    new, _ = re.subn(
+        rf'(map_neotree_sidebar\("){prev_left}("\))',
+        rf"\g<1>{keys['SIDEBAR_LEFT'].nvim()}\g<2>",
+        text,
+    )
+    new, _ = re.subn(
+        r'(vim\.keymap\.set\("n",\s*")[^"]+(",\s*"<cmd>TmuxNavigateLeft<CR>")',
+        rf"\g<1>{keys['FOCUS_LEFT'].nvim()}\g<2>",
+        new,
+    )
+    new, _ = re.subn(
+        r'(vim\.keymap\.set\("n",\s*")[^"]+(",\s*"<cmd>TmuxNavigateRight<CR>")',
+        rf"\g<1>{keys['FOCUS_RIGHT'].nvim()}\g<2>",
+        new,
+    )
+    return write_text(path, new)
+
+
+def apply_tmux(keys: dict[str, Chord]) -> bool:
+    path = CONFIG / "tmux/tmux.conf"
+    if not path.exists():
+        return False
+    fl = keys["FOCUS_LEFT"].tmux()
+    fr = keys["FOCUS_RIGHT"].tmux()
+    if not fl or not fr:
+        return False
+    text = path.read_text()
+    new = re.sub(
+        r'^(set -g @vim_navigator_mapping_left "C-Left )[^"]+(")$',
+        rf"\g<1>{fl}\g<2>",
+        text,
+        flags=re.M,
+    )
+    new = re.sub(
+        r'^(set -g @vim_navigator_mapping_right "C-Right )[^"]+(")$',
+        rf"\g<1>{fr}\g<2>",
+        new,
+        flags=re.M,
+    )
+    return write_text(path, new)
+
+
+def apply_spotify(keys: dict[str, Chord]) -> bool:
+    path = CONFIG / "spicetify/Extensions/panes.js"
+    if not path.exists():
+        return False
+    text = path.read_text()
+    if "// keys:start" not in text or "// keys:end" not in text:
+        return False
+    payload = {
+        "sidebarLeft": keys["SIDEBAR_LEFT"].js_spec(),
+        "sidebarRight": keys["SIDEBAR_RIGHT"].js_spec(),
+        "focusLeft": keys["FOCUS_LEFT"].js_spec(),
+        "focusRight": keys["FOCUS_RIGHT"].js_spec(),
+    }
+    block = (
+        "  // keys:start — written by `keys apply` from ~/.config/keys/keys.conf\n"
+        f"  const PANE_KEYS = {json.dumps(payload, separators=(', ', ': '))};\n"
+        "  // keys:end"
+    )
+    new, n = re.subn(
+        r"  // keys:start.*?  // keys:end",
+        block,
+        text,
+        flags=re.S,
+    )
+    if n != 1:
+        return False
+    return write_text(path, new)
+
+
+def apply_zed(keys: dict[str, Chord], prev: dict[str, Chord]) -> bool:
+    path = CONFIG / "zed/keymap.json"
+    if not path.exists():
+        return False
+    header, cleaned = strip_jsonc_comments(path.read_text())
+    items = json.loads(cleaned)
+    ws = next((b for b in items if b.get("context") == "Workspace"), None)
+    if ws is None:
+        ws = {"context": "Workspace", "bindings": {}}
+        items.insert(0, ws)
+    bindings = ws.setdefault("bindings", {})
+
+    # Remove previously managed keys before setting the current ones (leave cmd-k untouched)
+    managed_actions = {
+        "project_panel::Toggle",
+        "workspace::ToggleRightDock",
+        "workspace::ActivatePaneLeft",
+        "workspace::ActivatePaneRight",
+    }
+    prev_keys = {prev[n].zed() for n in NAMES if n in prev}
+    for k in list(bindings):
+        if k != "cmd-k" and bindings[k] in managed_actions and (not prev_keys or k in prev_keys):
+            del bindings[k]
+
+    bindings[keys["SIDEBAR_LEFT"].zed()] = "project_panel::Toggle"
+    bindings[keys["SIDEBAR_RIGHT"].zed()] = "workspace::ToggleRightDock"
+    bindings[keys["FOCUS_LEFT"].zed()] = "workspace::ActivatePaneLeft"
+    bindings[keys["FOCUS_RIGHT"].zed()] = "workspace::ActivatePaneRight"
+
+    prefix = ("\n".join(header) + "\n") if header else ""
+    text = prefix + json.dumps(items, indent=2) + "\n"
+    return write_text(path, text)
+
+
+def apply_obsidian(keys: dict[str, Chord], prev: dict[str, Chord]) -> bool:
+    obs_cfg = HOME / "Library/Application Support/obsidian/obsidian.json"
+    if not obs_cfg.exists():
+        return False
+    vaults = json.loads(obs_cfg.read_text()).get("vaults", {})
+    changed = False
+    mapping = [
+        ("app:toggle-left-sidebar", "SIDEBAR_LEFT"),
+        ("app:toggle-right-sidebar", "SIDEBAR_RIGHT"),
+        ("editor:focus-left", "FOCUS_LEFT"),
+        ("editor:focus-right", "FOCUS_RIGHT"),
+    ]
+    for vault in vaults.values():
+        hotkeys_path = Path(vault["path"]) / ".obsidian/hotkeys.json"
+        if not hotkeys_path.parent.exists():
+            continue
+        data = json.loads(hotkeys_path.read_text()) if hotkeys_path.exists() else {}
+        for cmd, name in mapping:
+            target = keys[name].obsidian()
+            old = prev.get(name, keys[name]).obsidian()
+            lst = list(data.get(cmd, []))
+            lst = [h for h in lst if h != old and h != target]
+            lst.append(target)
+            data[cmd] = lst
+        if write_text(hotkeys_path, json.dumps(data, indent=2) + "\n"):
+            changed = True
+    return changed
+
+
+def apply_macos_hide_others(keys: dict[str, Chord]) -> bool:
+    # Keep macOS "Hide Others" off Cmd+Option+H globally whenever Cmd+Option+H is used.
+    target = "@~^$h"
+    cur = subprocess.run(
+        ["defaults", "read", "-g", "NSUserKeyEquivalents"],
+        capture_output=True, text=True,
+    )
+    if '"Hide Others" = "@~^$h";' in cur.stdout:
+        return False
+    subprocess.run(
+        ["defaults", "write", "-g", "NSUserKeyEquivalents", "-dict-add", "Hide Others", target],
+        check=True,
+    )
+    return True
+
+
+def apply_all(files_only: bool = False) -> None:
+    keys = read_conf()
+    prev = read_prev()
+    updated: list[str] = []
+
+    checks = [
+        ("Cursor", lambda: apply_vscode_family(CONFIG / "Cursor/User/keybindings.json", keys, prev, "cursor")),
+        ("Antigravity", lambda: apply_vscode_family(CONFIG / "Antigravity/User/keybindings.json", keys, prev, "cursor")),
+        ("VS Code", lambda: apply_vscode_family(CONFIG / "Code/User/keybindings.json", keys, prev, "code")),
+        ("T3 Code", lambda: apply_t3(keys, prev)),
+        ("Karabiner (LibreWolf, Chrome)", lambda: apply_karabiner(keys)),
+        ("Ghostty", lambda: apply_ghostty(keys)),
+        ("Alacritty", lambda: apply_alacritty(keys)),
+        ("Neovim", lambda: apply_nvim(keys, prev)),
+        ("tmux", lambda: apply_tmux(keys)),
+        ("Spotify", lambda: apply_spotify(keys)),
+        ("Zed", lambda: apply_zed(keys, prev)),
+        ("Obsidian", lambda: apply_obsidian(keys, prev)),
+    ]
+    if not files_only:
+        checks.insert(0, ("macOS Hide Others", lambda: apply_macos_hide_others(keys)))
+
+    for label, fn in checks:
+        if fn():
+            updated.append(label)
+
+    write_text(STATE, json.dumps({n: keys[n].canonical() for n in NAMES}, indent=2) + "\n")
+
+    if updated:
+        print("Updated:", ", ".join(updated))
+        if "Spotify" in updated:
+            print("Note: run ~/.config/spicetify/apply.sh to push Spotify key changes.")
+    else:
+        print("Already up to date.")
+
+
+def set_key(name: str, chord_str: str, files_only: bool = False) -> None:
+    name = name.upper()
+    if name not in NAMES:
+        sys.exit(f"Unknown key name {name!r}. Choose from: {', '.join(NAMES)}")
+    chord = Chord.parse(chord_str)
+    text = CONF.read_text()
+    new, n = re.subn(
+        rf"^({re.escape(name)}\s*=\s*).*$",
+        rf"\g<1>{chord.canonical()}",
+        text,
+        flags=re.M,
+    )
+    if n != 1:
+        sys.exit(f"Could not find {name} in {CONF}")
+    write_text(CONF, new)
+    apply_all(files_only=files_only)
+
+
+def show() -> None:
+    for name, chord in read_conf().items():
+        print(f"{name:14} = {chord.canonical()}  ({chord.pretty()})")
+
+
+def main(argv: list[str]) -> None:
+    files_only = "--files-only" in argv
+    args = [a for a in argv if a != "--files-only"]
+    if not args:
+        show()
+    elif args[0] == "apply" and len(args) == 1:
+        apply_all(files_only=files_only)
+    elif args[0] == "set" and len(args) == 3:
+        set_key(args[1], args[2], files_only=files_only)
+    else:
+        print(__doc__.strip())
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

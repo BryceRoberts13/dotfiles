@@ -1,0 +1,39 @@
+/* Built-in pages and square corners. Colors come from colors.css. */
+@import url("colors.css");
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-color: var(--ctp-text) !important;
+    --in-content-page-background: var(--ctp-base) !important;
+    --color-accent-primary: var(--ctp-mauve) !important;
+    --color-accent-primary-hover: var(--ctp-lavender) !important;
+    --color-accent-primary-active: var(--ctp-pink) !important;
+    --background-color-canvas: var(--ctp-base) !important;
+    --background-color-box: var(--ctp-surface0) !important;
+    --background-color-box-info: var(--ctp-surface0) !important;
+    --background-color-information: var(--ctp-surface0) !important;
+    --border-color: var(--ctp-surface1) !important;
+    --border-color-deemphasized: var(--ctp-surface1) !important;
+    --button-background-color-muted: var(--ctp-surface0) !important;
+    --newtab-background-color: var(--ctp-base) !important;
+    --newtab-text-primary-color: var(--ctp-text) !important;
+    --newtab-primary-action-background: var(--ctp-mauve) !important;
+  }
+
+  body {
+    background-color: var(--ctp-base) !important;
+    color: var(--ctp-text) !important;
+    font-family: var(--theme-mono) !important;
+  }
+
+  * { border-radius: 0px !important; }
+
+  button:hover, .button:hover {
+    background-color: var(--ctp-mauve) !important;
+    color: var(--ctp-base) !important;
+  }
+}
+
+@-moz-document url-prefix("http://"), url-prefix("https://"), url-prefix("file://") {
+  * { border-radius: 0px !important; }
+}

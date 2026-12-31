@@ -1,0 +1,42 @@
+{
+  "label": "Kanagawa",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#dcd7ba",
+    "flamingo": "#d8a48f",
+    "pink": "#d27e99",
+    "mauve": "#957fb8",
+    "red": "#e46876",
+    "maroon": "#e67c80",
+    "peach": "#ffa066",
+    "yellow": "#e6c384",
+    "green": "#98bb6c",
+    "teal": "#7aa89f",
+    "sky": "#a3d4d5",
+    "sapphire": "#7fb4ca",
+    "blue": "#7e9cd8",
+    "lavender": "#9cabca",
+    "text": "#dcd7ba",
+    "subtext1": "#c8c093",
+    "subtext0": "#a6a69c",
+    "overlay2": "#938f88",
+    "overlay1": "#817f79",
+    "overlay0": "#727169",
+    "surface2": "#54546d",
+    "surface1": "#363646",
+    "surface0": "#2a2a37",
+    "base": "#1f1f28",
+    "mantle": "#181820",
+    "crust": "#16161d"
+  }
+}

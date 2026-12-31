@@ -1,0 +1,39 @@
+/* LibreWolf chrome. Colors come from colors.css, written by the `theme` command. */
+@import url("colors.css");
+
+#TabsToolbar { display: none !important; }
+#sidebar-panel-header { display: none !important; }
+#sidebar-box { padding-inline-start: 0px !important; }
+#PersonalToolbar { display: none !important; }
+
+* { border-radius: 0px !important; }
+
+:root {
+  --toolbar-bgcolor: var(--ctp-surface0) !important;
+  --toolbar-color: var(--ctp-text) !important;
+  --lwt-accent-color: var(--ctp-base) !important;
+  --lwt-text-color: var(--ctp-text) !important;
+  --toolbar-field-background-color: var(--ctp-base) !important;
+  --toolbar-field-color: var(--ctp-text) !important;
+  --toolbar-field-focus-background-color: var(--ctp-base) !important;
+  --toolbar-field-focus-color: var(--ctp-text) !important;
+  --arrowpanel-background: var(--ctp-surface0) !important;
+  --arrowpanel-color: var(--ctp-text) !important;
+  --tab-selected-bgcolor: var(--ctp-surface0) !important;
+  --lwt-tab-line-color: var(--ctp-mauve) !important;
+  --chrome-content-separator-color: var(--ctp-base) !important;
+  --sidebar-background-color: var(--ctp-mantle) !important;
+  --sidebar-text-color: var(--ctp-text) !important;
+}
+
+#navigator-toolbox, #nav-bar, #PersonalToolbar, #sidebar-box, #sidebar-header {
+  background-color: var(--ctp-surface0) !important;
+  color: var(--ctp-text) !important;
+}
+#urlbar, #urlbar-background {
+  background-color: var(--ctp-base) !important;
+  color: var(--ctp-text) !important;
+}
+#main-window, #navigator-toolbox, #sidebar-box {
+  font-family: var(--theme-mono) !important;
+}

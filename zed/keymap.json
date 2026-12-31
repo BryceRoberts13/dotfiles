@@ -9,13 +9,15 @@
   {
     "context": "Workspace",
     "bindings": {
-      "cmd-k": "project_panel::Toggle"
+      "cmd-k": "project_panel::Toggle",
+      "cmd-alt-h": "project_panel::Toggle",
+      "cmd-alt-l": "workspace::ToggleRightDock",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight"
     }
   },
   {
     "context": "Editor",
-    "bindings": {
-      // "j k": ["workspace::SendKeystrokes", "escape"]
-    }
+    "bindings": {}
   }
 ]

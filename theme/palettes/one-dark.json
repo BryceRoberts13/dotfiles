@@ -1,0 +1,42 @@
+{
+  "label": "One Dark",
+  "dark": true,
+  "editors": "Catppuccin Mocha",
+  "catppuccin": "mocha",
+  "custom": true,
+  "fonts": {
+    "mono": "FiraCode Nerd Font Mono",
+    "editor": "Source Code Pro",
+    "editor-terminal": "MesloLGS NF",
+    "ghostty": "MesloLGS Nerd Font Mono",
+    "alacritty": "MesloLGS Nerd Font Mono"
+  },
+  "colors": {
+    "rosewater": "#d7dae0",
+    "flamingo": "#d9a2a6",
+    "pink": "#d48cc4",
+    "mauve": "#c678dd",
+    "red": "#e06c75",
+    "maroon": "#e68088",
+    "peach": "#d19a66",
+    "yellow": "#e5c07b",
+    "green": "#98c379",
+    "teal": "#56b6c2",
+    "sky": "#7ccbd6",
+    "sapphire": "#56b6c2",
+    "blue": "#61afef",
+    "lavender": "#a9b8e8",
+    "text": "#c8ccd4",
+    "subtext1": "#abb2bf",
+    "subtext0": "#9da5b4",
+    "overlay2": "#828997",
+    "overlay1": "#737a88",
+    "overlay0": "#636d83",
+    "surface2": "#4b5263",
+    "surface1": "#3e4451",
+    "surface0": "#31353f",
+    "base": "#282c34",
+    "mantle": "#21252b",
+    "crust": "#1b1f23"
+  }
+}

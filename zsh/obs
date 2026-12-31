@@ -1,0 +1,23 @@
+#!/bin/zsh -f
+# obs note.md   open a file in Obsidian: in its vault if it has one, else standalone
+# obs           just bring Obsidian up
+# Linked from ~/.local/bin/obs.
+
+app=/Applications/Obsidian.app
+
+if (( $# > 1 )); then
+  print -u2 "usage: obs [file]   (quote names with spaces)"
+  exit 2
+fi
+(( $# )) || exec open -a $app
+
+if [[ ! -e $1 ]]; then
+  print -u2 "obs: no such file: $1"
+  exit 1
+elif [[ ! -f $1 ]]; then
+  print -u2 "obs: not a file: $1"
+  exit 1
+fi
+
+# Obsidian matches vaults by path, so follow symlinks to the real file.
+exec open -a $app ${1:A}

@@ -2,12 +2,14 @@
 # JankyBorders — https://github.com/FelixKratz/JankyBorders
 # Read when the primary borders process is started with no args (e.g. brew services).
 
+source "$HOME/.config/theme/generated/colors.sh" # colors: ~/.config/theme/theme.conf
+
 options=(
 	style=round
-	width=6.0
-	hidpi=off
-	active_color=0xffe2e2e3
-	inactive_color=0xff414550
+	width=3.0
+	hidpi=on
+	active_color=0xff$MAUVE
+	inactive_color=0xff$SURFACE1
 )
 
 borders "${options[@]}"
